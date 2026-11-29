@@ -31,3 +31,6 @@ water budget and actual registered engineer execution.
 depletion bias and common policy accounting through actual engineer tools.
 
 The continuous ramp energy example audits energy hidden between setpoints.
+
+The standby-reserve example adds continuous standing-loss and auxiliary-load
+readiness screening with an actual existing-agent trace.

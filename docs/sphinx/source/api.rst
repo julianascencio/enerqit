@@ -239,3 +239,9 @@ Continuous-ramp accounting
 
 .. automodule:: enerqit.ramp_energy
    :members:
+
+Standby reserve envelopes
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.standby
+   :members:

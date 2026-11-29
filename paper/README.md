@@ -153,3 +153,5 @@ concave hypograph LP and common policy accounting. Independent tiny enumeration
 and default-API regression tests; no algorithmic novelty or field valuation claim.
 
 Continuous ramp energy uses trapezoid/triangle integration with explicit zero crossings, independently checked by adaptive quadrature. See `enerqit/ramp_energy.py`; no algorithmic novelty or quantum claim.
+
+Standby reserve envelopes integrate constant-forcing DC energy dynamics exactly, then intersect robust affine preimages. The guide derives the method and distinguishes automated tests from field validation: `docs/sphinx/source/standby_reserve.rst`.
