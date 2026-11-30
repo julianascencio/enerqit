@@ -239,3 +239,9 @@ Continuous-ramp accounting
 
 .. automodule:: enerqit.ramp_energy
    :members:
+
+Complete-path envelopes
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.path_reserve
+   :members:

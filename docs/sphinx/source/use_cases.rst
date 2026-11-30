@@ -158,3 +158,5 @@ Continuous ramp energy reconciliation
 --------------------------------------
 
 See :doc:`/ramp_energy`: exact shortage/spill integration and feasibility auditing.
+
+See :doc:`path_reserve` for complete-path reserve sizing and omitted-path risk.

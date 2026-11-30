@@ -153,3 +153,5 @@ concave hypograph LP and common policy accounting. Independent tiny enumeration
 and default-API regression tests; no algorithmic novelty or field valuation claim.
 
 Continuous ramp energy uses trapezoid/triangle integration with explicit zero crossings, independently checked by adaptive quadrature. See `enerqit/ramp_energy.py`; no algorithmic novelty or quantum claim.
+
+Finite complete-path reserve envelopes intersect shared-initial-inventory constraints across trajectories. Independent state LPs and omitted-path replay are documented in `docs/sphinx/source/path_reserve.rst`.

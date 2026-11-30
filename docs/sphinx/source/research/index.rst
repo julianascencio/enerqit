@@ -193,3 +193,6 @@ Continuous ramp accounting
 
 See :doc:`/ramp_energy` for the 26 November NESO context, analytical integration,
 synthetic evidence and independent quadrature validation.
+
+:doc:`/path_reserve` records finite-path versus box guarantees, 29 November NESO
+context and independent state-LP/physical-replay validation.

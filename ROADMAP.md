@@ -81,3 +81,5 @@ Implemented single-reservoir constant-head allocation with minimum releases and 
 Implemented optional concave terminal-water valuation. Estimation using pre-decision data and untouched rolling-horizon field validation remain open.
 
 Implemented exact continuous piecewise-linear ramp energy audit; continuous optimization and telemetry calibration remain open.
+
+Implemented finite complete-path reserve envelopes. Calibrating admissible paths and statistical coverage remains open; finite-path guarantees do not establish out-of-sample reliability.
