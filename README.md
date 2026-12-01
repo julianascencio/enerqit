@@ -357,4 +357,8 @@ extends reservoir dispatch with explicit continuation-value accounting.
 
 [Continuous-ramp energy audit](docs/examples/plot_continuous_ramp_energy.py): exact shortage accounting between instantaneous boundaries.
 
+[Reserve recharge planning](docs/examples/plot_reserve_recharge.py): constrained recovery between service windows.
+
+[Standby reserve readiness](docs/examples/plot_standby_reserve.py): loss-aware initial-energy screening with the existing QML Engineer.
+
 [Complete-path reserve readiness](docs/examples/plot_path_reserve.py) compares finite service guarantees with hourly worst-case bounds.

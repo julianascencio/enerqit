@@ -656,5 +656,29 @@
       "missing-support validation",
       "coupled standby/recharge"
     ]
+  },
+  "standby_20261129": {
+    "status": "proposed_contribution",
+    "selection": "research/standby-selection-20261129.md",
+    "fixture": "enerqit/data/standby_20261129.json",
+    "results": "benchmarks/results/standby-20261129.json",
+    "prior_published_checkpoint": {
+      "pr": 20,
+      "head": "ad4578a18068a10b7f5f91284c6d21ded548f642",
+      "state": "open; unchanged; no branch edits"
+    },
+    "new_source": "https://www.neso.energy/document/390851/download",
+    "source_publication": "2026-11-28",
+    "unprocessed": [
+      "field-calibrated auxiliary/temperature loss",
+      "correlated service paths",
+      "coupled standby/recharge optimization"
+    ]
+  },
+  "recharge_20261128": {
+    "selection": "research/recharge-selection-20261128.md",
+    "fixture": "enerqit/data/recharge_20261128.json",
+    "classification": "synthetic",
+    "status": "proposed_contribution"
   }
 }
