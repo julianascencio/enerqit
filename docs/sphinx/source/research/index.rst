@@ -201,3 +201,6 @@ See :doc:`/recharge` for dated sources, classical LP and synthetic validation.
 
 See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 28 November NESO context, PyPSA balance reference and independent LP/ODE checks.
+
+:doc:`/path_reserve` records finite-path versus box guarantees, 29 November NESO
+context and independent state-LP/physical-replay validation.

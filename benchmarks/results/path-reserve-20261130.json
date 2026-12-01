@@ -1,0 +1,415 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs; no source data copied",
+      "start_utc": "2026-11-30T00:00:00Z",
+      "inputs": {
+        "lower_mw": [
+          0,
+          0
+        ],
+        "upper_mw": [
+          1,
+          1
+        ],
+        "hours": [
+          1,
+          1
+        ],
+        "charge_mw": 1,
+        "discharge_mw": 1,
+        "capacity_dc_mwh": 1.5,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.9
+      },
+      "paths_mw": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "omitted_stress_path_mw": [
+        1,
+        1
+      ],
+      "assumed_capacity_eur_per_dc_mwh": 100000,
+      "source": "https://www.neso.energy/document/390856/download",
+      "source_date": "2026-11-29",
+      "source_role": "Status/forecast context only; not service calibration",
+      "source_response_sha256": null,
+      "agent_commit": "142e941b879f746a3187fadb040640e1cd5f5726",
+      "edi_commit": "0f3c90cbb13b8ecc72f5d6c6b44beb319a7d4aaf"
+    },
+    "benchmark_methods": {
+      "finite_paths": {
+        "status": "feasible",
+        "initial_lower_dc_mwh": 1.1111111111111112,
+        "initial_upper_dc_mwh": 1.5,
+        "required_capacity_dc_mwh": 1.1111111111111112,
+        "lower_binding": [
+          0,
+          1
+        ],
+        "upper_binding": [
+          0,
+          0
+        ],
+        "power_feasible": true,
+        "paths": 2,
+        "runtime_s": 0.00019071799761150032
+      },
+      "cartesian_box": {
+        "status": "infeasible",
+        "initial_lower_dc_mwh": null,
+        "initial_upper_dc_mwh": null,
+        "energy_interval_width_mwh": -0.7222222222222223,
+        "required_capacity_dc_mwh": 2.2222222222222223,
+        "lower_binding_boundary": 2,
+        "upper_binding_boundary": 0,
+        "power_feasible": true,
+        "runtime_s": 7.168800220824778e-05
+      },
+      "classical_lp": {
+        "status": "feasible",
+        "initial_lower_dc_mwh": 1.1111111111111112,
+        "initial_upper_dc_mwh": 1.5,
+        "runtime_s": 0.005549063003854826
+      },
+      "lp_gap_mwh": 0.0,
+      "declared_replays": [
+        {
+          "actual_ac_mw": [
+            1.0,
+            0.0
+          ],
+          "energy_dc_mwh": [
+            1.1111111111111112,
+            0.0,
+            0.0
+          ],
+          "missed_absorption_ac_mwh": 0.0,
+          "missed_discharge_ac_mwh": 0.0,
+          "conversion_loss_mwh": 0.11111111111111116,
+          "max_balance_residual_mwh": 0.0
+        },
+        {
+          "actual_ac_mw": [
+            0.0,
+            1.0
+          ],
+          "energy_dc_mwh": [
+            1.1111111111111112,
+            1.1111111111111112,
+            0.0
+          ],
+          "missed_absorption_ac_mwh": 0.0,
+          "missed_discharge_ac_mwh": 0.0,
+          "conversion_loss_mwh": 0.11111111111111116,
+          "max_balance_residual_mwh": 0.0
+        }
+      ],
+      "omitted_path_replay": {
+        "actual_ac_mw": [
+          1.0,
+          0.0
+        ],
+        "energy_dc_mwh": [
+          1.1111111111111112,
+          0.0,
+          0.0
+        ],
+        "missed_absorption_ac_mwh": 0.0,
+        "missed_discharge_ac_mwh": 1.0,
+        "conversion_loss_mwh": 0.11111111111111116,
+        "max_balance_residual_mwh": 0.0
+      },
+      "conditional_capacity_cost_difference_eur": 111111.11111111111,
+      "economic_limit": "Different service guarantees; not like-for-like savings or procurement advice"
+    },
+    "assess_sensitivity": {
+      "added_missing_path": {
+        "status": "infeasible",
+        "initial_lower_dc_mwh": null,
+        "initial_upper_dc_mwh": null,
+        "required_capacity_dc_mwh": 2.2222222222222223,
+        "lower_binding": [
+          2,
+          2
+        ],
+        "upper_binding": [
+          0,
+          0
+        ],
+        "power_feasible": true,
+        "paths": 3,
+        "runtime_s": 9.543399937683716e-05
+      },
+      "efficiencies": {
+        "0.8": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.25,
+          "initial_upper_dc_mwh": 1.5,
+          "required_capacity_dc_mwh": 1.25,
+          "lower_binding": [
+            0,
+            1
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 5.4241005273070186e-05
+        },
+        "0.9": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.1111111111111112,
+          "initial_upper_dc_mwh": 1.5,
+          "required_capacity_dc_mwh": 1.1111111111111112,
+          "lower_binding": [
+            0,
+            1
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 4.669999907491729e-05
+        },
+        "1": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.0,
+          "initial_upper_dc_mwh": 1.5,
+          "required_capacity_dc_mwh": 1.0,
+          "lower_binding": [
+            0,
+            1
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 4.657999670598656e-05
+        }
+      },
+      "capacities": {
+        "1": {
+          "status": "infeasible",
+          "initial_lower_dc_mwh": null,
+          "initial_upper_dc_mwh": null,
+          "required_capacity_dc_mwh": 1.1111111111111112,
+          "lower_binding": [
+            0,
+            1
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 4.3845997424796224e-05
+        },
+        "1.5": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.1111111111111112,
+          "initial_upper_dc_mwh": 1.5,
+          "required_capacity_dc_mwh": 1.1111111111111112,
+          "lower_binding": [
+            0,
+            1
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 4.272500518709421e-05
+        },
+        "2.5": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.1111111111111112,
+          "initial_upper_dc_mwh": 2.5,
+          "required_capacity_dc_mwh": 1.1111111111111112,
+          "lower_binding": [
+            0,
+            1
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 4.175299545750022e-05
+        }
+      },
+      "scaling": {
+        "2": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.1111111111111112,
+          "initial_upper_dc_mwh": 2.0,
+          "required_capacity_dc_mwh": 1.1111111111111112,
+          "lower_binding": [
+            1,
+            2
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 4.3104999349452555e-05
+        },
+        "24": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.111111111111111,
+          "initial_upper_dc_mwh": 2.0,
+          "required_capacity_dc_mwh": 1.111111111111111,
+          "lower_binding": [
+            1,
+            24
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 0.00013744700117968023
+        },
+        "168": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.1111111111111112,
+          "initial_upper_dc_mwh": 2.0,
+          "required_capacity_dc_mwh": 1.1111111111111112,
+          "lower_binding": [
+            1,
+            168
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 0.00014317499881144613
+        },
+        "8760": {
+          "status": "feasible",
+          "initial_lower_dc_mwh": 1.1111111111111733,
+          "initial_upper_dc_mwh": 2.0,
+          "required_capacity_dc_mwh": 1.1111111111111733,
+          "lower_binding": [
+            1,
+            8760
+          ],
+          "upper_binding": [
+            0,
+            0
+          ],
+          "power_feasible": true,
+          "paths": 2,
+          "runtime_s": 0.002599917999759782
+        }
+      },
+      "uncertainty": "Finite deterministic scenarios, not statistical coverage or calibrated correlation"
+    },
+    "prepare_handoff": {
+      "quantum_used": false,
+      "next_action": "Validate admissible complete paths with operator; retain missing-path stress test",
+      "limits": "No unseen-path, standby, ramp, thermal or probability guarantee"
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "0dbc333d9bb52042a771fc2a23772a5751104fe6f817aa67a85b1d369e5f6769",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "142e941b879f746a3187fadb040640e1cd5f5726",
+      "requested_revision": "142e941b879f746a3187fadb040640e1cd5f5726",
+      "vcs": "git"
+    }
+  }
+}

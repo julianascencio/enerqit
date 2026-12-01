@@ -80,3 +80,6 @@ jobs:
 
       - run: python -m pytest tests/test_standby.py
       - run: python -m enerqit.standby_study
+
+      - run: python -m pytest tests/test_path_reserve.py
+      - run: python -m enerqit.path_reserve_study

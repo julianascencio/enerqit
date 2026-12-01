@@ -249,4 +249,9 @@ Standby reserve envelopes
 ----------------------------------------------------------------------
 
 .. automodule:: enerqit.standby
+
+Complete-path envelopes
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.path_reserve
    :members:

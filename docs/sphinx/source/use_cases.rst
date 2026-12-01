@@ -169,3 +169,5 @@ Standby reserve readiness
 
 :doc:`standby_reserve` screens initial battery energy after auxiliary consumption
 and standing losses. Synthetic, offline; no field execution or quantum claim.
+
+See :doc:`path_reserve` for complete-path reserve sizing and omitted-path risk.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-29",
+  "updated_on": "2026-11-30",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -642,6 +642,20 @@
     "fixture": "enerqit/data/ramp_energy_20261127.json",
     "classification": "synthetic",
     "status": "proposed"
+  },
+  "path_reserve_20261130": {
+    "status": "proposed_contribution",
+    "selection": "research/path-reserve-20261130.md",
+    "fixture": "enerqit/data/path_reserve_20261130.json",
+    "pending_prior_prs": [
+      20,
+      21
+    ],
+    "unprocessed": [
+      "operator-approved paths",
+      "missing-support validation",
+      "coupled standby/recharge"
+    ]
   },
   "standby_20261129": {
     "status": "proposed_contribution",

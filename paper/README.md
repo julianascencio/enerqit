@@ -157,3 +157,5 @@ Continuous ramp energy uses trapezoid/triangle integration with explicit zero cr
 Reserve recharge extends chronological energy balance with nonnegative purchase costs, import caps and terminal inventory; independent enumeration and activation replay audit the LP. See the recharge guide.
 
 Standby reserve envelopes integrate constant-forcing DC energy dynamics exactly, then intersect robust affine preimages. The guide derives the method and distinguishes automated tests from field validation: `docs/sphinx/source/standby_reserve.rst`.
+
+Finite complete-path reserve envelopes intersect shared-initial-inventory constraints across trajectories. Independent state LPs and omitted-path replay are documented in `docs/sphinx/source/path_reserve.rst`.

@@ -93,3 +93,5 @@ papers and technical sources behind the implementation, see the
    /recharge
 
    /standby_reserve
+
+   /path_reserve
