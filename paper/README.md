@@ -154,4 +154,6 @@ and default-API regression tests; no algorithmic novelty or field valuation clai
 
 Continuous ramp energy uses trapezoid/triangle integration with explicit zero crossings, independently checked by adaptive quadrature. See `enerqit/ramp_energy.py`; no algorithmic novelty or quantum claim.
 
+Reserve recharge extends chronological energy balance with nonnegative purchase costs, import caps and terminal inventory; independent enumeration and activation replay audit the LP. See the recharge guide.
+
 Standby reserve envelopes integrate constant-forcing DC energy dynamics exactly, then intersect robust affine preimages. The guide derives the method and distinguishes automated tests from field validation: `docs/sphinx/source/standby_reserve.rst`.

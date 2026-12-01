@@ -660,5 +660,11 @@
       "correlated service paths",
       "coupled standby/recharge optimization"
     ]
+  },
+  "recharge_20261128": {
+    "selection": "research/recharge-selection-20261128.md",
+    "fixture": "enerqit/data/recharge_20261128.json",
+    "classification": "synthetic",
+    "status": "proposed_contribution"
   }
 }

@@ -194,5 +194,10 @@ Continuous ramp accounting
 See :doc:`/ramp_energy` for the 26 November NESO context, analytical integration,
 synthetic evidence and independent quadrature validation.
 
+Recharge between services
+----------------------------
+
+See :doc:`/recharge` for dated sources, classical LP and synthetic validation.
+
 See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 28 November NESO context, PyPSA balance reference and independent LP/ODE checks.

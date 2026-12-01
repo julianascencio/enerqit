@@ -82,4 +82,6 @@ Implemented optional concave terminal-water valuation. Estimation using pre-deci
 
 Implemented exact continuous piecewise-linear ramp energy audit; continuous optimization and telemetry calibration remain open.
 
+Implemented least-cost inter-window recharge with import caps and terminal inventory; forecast uncertainty, degradation and connection calibration remain open.
+
 Implemented exact standby-aware activation envelopes with physical reserved-energy losses and terminal inventory. Calibrated auxiliary/temperature models and coupled recharge integration remain open.

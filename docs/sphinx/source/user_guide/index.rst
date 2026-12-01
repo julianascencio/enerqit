@@ -90,4 +90,6 @@ papers and technical sources behind the implementation, see the
 .. toctree::
    :maxdepth: 1
 
+   /recharge
+
    /standby_reserve
