@@ -244,3 +244,9 @@ Recharge planning
 --------------------
 
 See :doc:`recharge` for the reusable planning API.
+
+Standby reserve envelopes
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.standby
+   :members:

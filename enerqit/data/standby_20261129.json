@@ -1,0 +1,41 @@
+{
+  "classification": "synthetic",
+  "license": "MIT: authored engineering scenario, no source dataset copied",
+  "start_utc": "2026-11-29T00:00:00Z",
+  "hours": [
+    10,
+    1
+  ],
+  "lower_mw": [
+    0,
+    0
+  ],
+  "upper_mw": [
+    0,
+    1
+  ],
+  "charge_mw": 1,
+  "discharge_mw": 1,
+  "capacity_dc_mwh": 2,
+  "charge_efficiency": 0.9,
+  "discharge_efficiency": 0.9,
+  "auxiliary_dc_mw": [
+    0.02,
+    0.02
+  ],
+  "loss_rate_per_hour": [
+    0.001,
+    0.001
+  ],
+  "reserved_dc_mwh": 0.5,
+  "terminal_usable_dc_mwh": 0,
+  "preparation_eur_mwh": 100,
+  "context": "NESO 28 November status is motivation only, not calibration or evidence of a blackout",
+  "primary_url": "https://www.neso.energy/document/390851/download",
+  "agent_commit": "142e941b879f746a3187fadb040640e1cd5f5726",
+  "edi_commit": "0f3c90cbb13b8ecc72f5d6c6b44beb319a7d4aaf",
+  "source_date": "2026-11-28",
+  "source_event_window": "28 November status; next 24h risk forecast and longer weather forecasts",
+  "source_response_sha256": null,
+  "source_hash_limit": "Raw response bytes not retained by web retrieval; fixture bytes are hashed separately"
+}

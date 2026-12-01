@@ -198,3 +198,6 @@ Recharge between services
 ----------------------------
 
 See :doc:`/recharge` for dated sources, classical LP and synthetic validation.
+
+See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
+28 November NESO context, PyPSA balance reference and independent LP/ODE checks.

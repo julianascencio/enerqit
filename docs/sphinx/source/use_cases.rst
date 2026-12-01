@@ -163,3 +163,9 @@ Recharge recovery
 ---------------------
 
 See :doc:`/recharge` for minimum-cost recovery between reserve services.
+
+Standby reserve readiness
+----------------------------------------------------------------------
+
+:doc:`standby_reserve` screens initial battery energy after auxiliary consumption
+and standing losses. Synthetic, offline; no field execution or quantum claim.
