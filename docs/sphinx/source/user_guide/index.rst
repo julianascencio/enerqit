@@ -95,3 +95,8 @@ papers and technical sources behind the implementation, see the
    /standby_reserve
 
    /path_reserve
+
+.. toctree::
+   :maxdepth: 1
+
+   /auxiliary_recharge

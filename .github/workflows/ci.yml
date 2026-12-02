@@ -83,3 +83,6 @@ jobs:
 
       - run: python -m pytest tests/test_path_reserve.py
       - run: python -m enerqit.path_reserve_study
+
+      - run: python -m pytest tests/test_aux_recharge.py
+      - run: python -m enerqit.aux_recharge_study
