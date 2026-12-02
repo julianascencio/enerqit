@@ -204,3 +204,5 @@ See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 
 :doc:`/path_reserve` records finite-path versus box guarantees, 29 November NESO
 context and independent state-LP/physical-replay validation.
+
+:doc:`/auxiliary_recharge` joins merged recharge/standby models with independent enumeration and physical replay; source context is dated, not calibration.
