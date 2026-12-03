@@ -255,3 +255,9 @@ Complete-path envelopes
 
 .. automodule:: enerqit.path_reserve
    :members:
+
+Common recharge
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.common_recharge
+   :members:
