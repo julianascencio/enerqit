@@ -255,3 +255,9 @@ Complete-path envelopes
 
 .. automodule:: enerqit.path_reserve
    :members:
+
+Shared import
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.shared_import
+   :members:

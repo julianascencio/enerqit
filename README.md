@@ -362,3 +362,5 @@ extends reservoir dispatch with explicit continuation-value accounting.
 [Standby reserve readiness](docs/examples/plot_standby_reserve.py): loss-aware initial-energy screening with the existing QML Engineer.
 
 [Complete-path reserve readiness](docs/examples/plot_path_reserve.py) compares finite service guarantees with hourly worst-case bounds.
+
+[Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.
