@@ -159,3 +159,5 @@ Reserve recharge extends chronological energy balance with nonnegative purchase 
 Standby reserve envelopes integrate constant-forcing DC energy dynamics exactly, then intersect robust affine preimages. The guide derives the method and distinguishes automated tests from field validation: `docs/sphinx/source/standby_reserve.rst`.
 
 Finite complete-path reserve envelopes intersect shared-initial-inventory constraints across trajectories. Independent state LPs and omitted-path replay are documented in `docs/sphinx/source/path_reserve.rst`.
+
+Shared import adds aggregate charging inequalities to asset inventory LPs. Accounting, physical replay and enumeration references: docs/sphinx/source/shared_import.rst.

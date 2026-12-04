@@ -1,0 +1,322 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs; no third-party observations copied",
+      "start_utc": "2026-12-04T00:00:00Z",
+      "source": "https://ember-energy.org/latest-insights/battery-storage-is-plugging-in-at-a-third-of-britains-retired-coal-power-sites/",
+      "source_date": "2026-12-03",
+      "source_role": "Context, not import permission or plant calibration",
+      "source_response_sha256": null,
+      "agent_commit": "02130676bf97949840b9bb716457cf6686b097bc",
+      "edi_commit": "c0b71c24cce5cb9244b7d7295cdd40643078c0e4",
+      "inputs": {
+        "assets": [
+          {
+            "discharge_mw": [
+              0,
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              1,
+              1,
+              0
+            ],
+            "capacity_dc_mwh": 1,
+            "initial_dc_mwh": 0,
+            "discharge_limit_mw": 1,
+            "charge_efficiency": 1,
+            "discharge_efficiency": 1
+          },
+          {
+            "discharge_mw": [
+              0,
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              1,
+              1,
+              0
+            ],
+            "capacity_dc_mwh": 1,
+            "initial_dc_mwh": 0,
+            "discharge_limit_mw": 1,
+            "charge_efficiency": 1,
+            "discharge_efficiency": 1
+          }
+        ],
+        "hours": [
+          1,
+          1,
+          1
+        ],
+        "price_eur_mwh": [
+          1,
+          10,
+          10
+        ],
+        "site_import_mw": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "benchmark_methods": {
+      "status": "optimal",
+      "charge_mw": [
+        [
+          0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          1.0,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "site_charge_mw": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "cost_eur": 11.0,
+      "individual": [
+        {
+          "status": "optimal",
+          "charge_mw": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "energy_dc_mwh": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "purchase_ac_mwh": 1.0,
+          "cost_eur": 1.0,
+          "audit": {
+            "actual_ac_mw": [
+              -1.0,
+              0.0,
+              1.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.0,
+            "max_balance_residual_mwh": 0.0
+          },
+          "variables": 7,
+          "runtime_s": 0.01756457400188083
+        },
+        {
+          "status": "optimal",
+          "charge_mw": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "energy_dc_mwh": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "purchase_ac_mwh": 1.0,
+          "cost_eur": 1.0,
+          "audit": {
+            "actual_ac_mw": [
+              -1.0,
+              0.0,
+              1.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.0,
+            "max_balance_residual_mwh": 0.0
+          },
+          "variables": 7,
+          "runtime_s": 0.0022252830021898262
+        }
+      ],
+      "audits": [
+        {
+          "actual_ac_mw": [
+            0.0,
+            -1.0,
+            1.0
+          ],
+          "energy_dc_mwh": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "missed_absorption_ac_mwh": 0.0,
+          "missed_discharge_ac_mwh": 0.0,
+          "conversion_loss_mwh": 0.0,
+          "max_balance_residual_mwh": 0.0
+        },
+        {
+          "actual_ac_mw": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "energy_dc_mwh": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "missed_absorption_ac_mwh": 0.0,
+          "missed_discharge_ac_mwh": 0.0,
+          "conversion_loss_mwh": 0.0,
+          "max_balance_residual_mwh": 0.0
+        }
+      ],
+      "variables": 14,
+      "runtime_s": 0.02264139999897452
+    },
+    "assess_sensitivity": {
+      "caps": {
+        "0.4": {
+          "status": "infeasible",
+          "runtime_s": 0.006585112001630478
+        },
+        "1": {
+          "status": "optimal",
+          "cost_eur": 11.0,
+          "variables": 14,
+          "runtime_s": 0.007045332000416238
+        },
+        "2": {
+          "status": "optimal",
+          "cost_eur": 2.0,
+          "variables": 14,
+          "runtime_s": 0.0067732169991359115
+        }
+      },
+      "scaling": {
+        "2": {
+          "status": "optimal",
+          "cost_eur": 11.0,
+          "variables": 14,
+          "runtime_s": 0.006219524999323767
+        },
+        "8": {
+          "status": "optimal",
+          "cost_eur": 44.0,
+          "variables": 56,
+          "runtime_s": 0.0213906520002638
+        },
+        "32": {
+          "status": "optimal",
+          "cost_eur": 176.0,
+          "variables": 224,
+          "runtime_s": 0.0897953929961659
+        }
+      },
+      "uncertainty": "Deterministic sensitivity, not probabilistic field reliability"
+    },
+    "prepare_handoff": {
+      "quantum_used": false,
+      "next_action": "Confirm contracted import limits, service obligations and metering boundaries",
+      "limits": "No network/security study, auxiliary losses, degradation or dispatch authority"
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "1091aa293a79043a9a2d6542b2bafde4551ce3bb4da480eed5c4dd57ac4c5739",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "02130676bf97949840b9bb716457cf6686b097bc",
+      "requested_revision": "02130676bf97949840b9bb716457cf6686b097bc",
+      "vcs": "git"
+    }
+  }
+}
