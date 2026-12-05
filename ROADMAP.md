@@ -87,3 +87,5 @@ Implemented least-cost inter-window recharge with import caps and terminal inven
 Implemented exact standby-aware activation envelopes with physical reserved-energy losses and terminal inventory. Calibrated auxiliary/temperature models and coupled recharge integration remain open.
 
 Implemented finite complete-path reserve envelopes. Calibrating admissible paths and statistical coverage remains open; finite-path guarantees do not establish out-of-sample reliability.
+
+Signed-price recharge with terminal upper bounds implemented; tariff, settlement and degradation calibration remain open.
