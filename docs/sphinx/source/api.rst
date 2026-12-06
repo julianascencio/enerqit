@@ -255,3 +255,9 @@ Complete-path envelopes
 
 .. automodule:: enerqit.path_reserve
    :members:
+
+Firm service power
+------------------------
+
+.. automodule:: enerqit.firm_duration
+   :members:

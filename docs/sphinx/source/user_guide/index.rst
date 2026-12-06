@@ -95,3 +95,5 @@ papers and technical sources behind the implementation, see the
    /standby_reserve
 
    /path_reserve
+
+   /firm_duration

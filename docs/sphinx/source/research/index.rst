@@ -204,3 +204,6 @@ See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 
 :doc:`/path_reserve` records finite-path versus box guarantees, 29 November NESO
 context and independent state-LP/physical-replay validation.
+
+Firm-duration screening uses continuous standby physics; see :doc:`/firm_duration`
+and the dated research/firm-duration-20261206.md candidate record.

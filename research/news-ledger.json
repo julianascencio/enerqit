@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-30",
+  "updated_on": "2026-12-06",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -32,6 +32,11 @@
       "id": "adequacy-20261114",
       "status": "proposed",
       "fixture": "enerqit/data/adequacy_20261114.json"
+    },
+    {
+      "id": "firm-duration-20261206",
+      "fixture": "enerqit/data/firm_duration_20261206.json",
+      "status": "proposed; publication and checks recorded on PR"
     }
   ],
   "latest_selection": {
@@ -216,7 +221,7 @@
       "as_of": "2026-11-11",
       "candidates": [
         {
-          "case": "Türkiye interconnection report",
+          "case": "T\u00fcrkiye interconnection report",
           "date": "2026-11-10",
           "impact": "Secure transfer and regional electricity value",
           "evidence": "Primary analysis, historical trade totals not topology",
@@ -680,5 +685,11 @@
     "fixture": "enerqit/data/recharge_20261128.json",
     "classification": "synthetic",
     "status": "proposed_contribution"
+  },
+  "pending_pr_checkpoints": {
+    "23": "b3f6cfa79f0be3ce9850d00dd340e65c1de8565c",
+    "24": "104e18101446844ca2952ee64efbc175ac903093",
+    "25": "00149ddeb60d187ab1b564f0555f4df90b602f78",
+    "26": "d75e5201180c51367decaa1b79fe211e3f256025"
   }
 }

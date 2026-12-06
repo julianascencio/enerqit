@@ -1,0 +1,29 @@
+{
+  "classification": "authored synthetic MIT; not project specifications",
+  "utc_start": "2026-12-06T00:00:00Z",
+  "source": "https://www.gov.uk/government/news/britain-backs-super-batteries-and-first-pumped-hydro-in-40-years",
+  "publication_date": "2026-12-04",
+  "source_response_sha256": null,
+  "inputs": {
+    "hours": [
+      24,
+      8
+    ],
+    "service": [
+      false,
+      true
+    ],
+    "auxiliary_dc_mw": [
+      0.02,
+      0.02
+    ],
+    "loss_rate_per_hour": [
+      0.001,
+      0.001
+    ],
+    "capacity_dc_mwh": 8,
+    "initial_dc_mwh": 8,
+    "discharge_limit_mw": 1,
+    "discharge_efficiency": 0.9
+  }
+}
