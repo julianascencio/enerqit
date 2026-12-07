@@ -39,10 +39,15 @@ r = run_firm_duration_study()
 b = r["reports"]["benchmark_methods"]
 print(r["trace"], r["fixture_sha256"], r["agent_install"])
 print(b)
-fig, ax = plt.subplots()
+fig, ax = plt.subplots(figsize=(9, 4))
 ax.bar(
-    ["DC MWh / hours", "Efficiency only", "Loss + auxiliaries"],
-    [b["nameplate_ratio_mw"], b["lossless"]["firm_ac_mw"], b["physical"]["firm_ac_mw"]],
+    ["DC MWh / hours", "Efficiency only", "Loss + auxiliaries", "Two-scenario robust"],
+    [
+        b["nameplate_ratio_mw"],
+        b["lossless"]["firm_ac_mw"],
+        b["physical"]["firm_ac_mw"],
+        b["robust"]["firm_ac_mw"],
+    ],
 )
 ax.set_ylabel("Illustrative constant AC MW")
 fig.tight_layout()
@@ -60,3 +65,8 @@ fig.tight_layout()
 # before an independently reviewed pilot. No field operation is authorized.
 print(r["reports"]["assess_sensitivity"])
 plt.show()
+
+# The robust result is one common commitment before the scenario is known.
+# It covers only the two declared stress cases, not a probability distribution.
+# Scenario 2 uses 7 MWh initial inventory, 85% efficiency, 0.03 MW auxiliary
+# draw and 0.002/hour loss. Measure credible bounds before commercial use.

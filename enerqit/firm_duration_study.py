@@ -7,7 +7,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from enerqit.benchmarking import environment
-from enerqit.firm_duration import firm_service_power
+from enerqit.firm_duration import firm_service_power, firm_service_scenarios
 
 
 def run_firm_duration_study() -> dict:
@@ -21,6 +21,7 @@ def run_firm_duration_study() -> dict:
     def benchmark(_):
         return dict(
             physical=firm_service_power(**a),
+            robust=firm_service_scenarios(data["uncertainty_scenarios"]),
             lossless=firm_service_power(
                 **dict(a, auxiliary_dc_mw=[0, 0], loss_rate_per_hour=[0, 0])
             ),

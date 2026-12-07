@@ -73,3 +73,55 @@ def test_agent():
 
     r = run_firm_duration_study()
     assert r["success"] and r["human_review_required"] and not r["execution_authorized"]
+
+
+def test_robust_scenarios_independent_reference():
+    from enerqit.firm_duration import firm_service_scenarios
+
+    scenarios = [
+        dict(
+            arguments(),
+            initial_dc_mwh=e,
+            discharge_efficiency=eta,
+            auxiliary_dc_mw=[0, 0],
+            loss_rate_per_hour=[0, 0],
+            terminal_dc_mwh=terminal,
+        )
+        for e, eta, terminal in [(8, 0.9, 0), (7, 0.8, 1), (6, 1, 0)]
+    ]
+    r = firm_service_scenarios(scenarios)
+    # Independent lossless energy accounting, not calls to the individual solver.
+    assert r["firm_ac_mw"] == pytest.approx(
+        min((e - t) * eta / 8 for e, eta, t in [(8, 0.9, 0), (7, 0.8, 1), (6, 1, 0)])
+    )
+    assert r["binding_scenario"] == 1
+    for a in r["common_commitment_audits"]:
+        assert a["audit"]["lower_violation_dc_mwh"] < 1e-9
+
+
+def test_robust_invalid_and_infeasible():
+    from enerqit.firm_duration import firm_service_scenarios
+
+    a = arguments()
+    with pytest.raises(ValueError):
+        firm_service_scenarios([])
+    with pytest.raises(ValueError):
+        firm_service_scenarios([a] * 129)
+    with pytest.raises(ValueError):
+        firm_service_scenarios([a, dict(a, hours=[12, 8])])
+    bad = dict(a, initial_dc_mwh=0)
+    assert firm_service_scenarios([a, bad])["failed_scenarios"] == [1]
+    with pytest.raises(ValueError):
+        firm_service_scenarios([bad, dict(a, initial_dc_mwh=-1)])
+
+
+def test_robust_permutation_and_singleton():
+    from enerqit.firm_duration import firm_service_scenarios
+
+    a = arguments()
+    b = dict(a, initial_dc_mwh=7, auxiliary_dc_mw=[0.03, 0.03])
+    assert firm_service_scenarios([a])["firm_ac_mw"] == firm_service_power(**a)["firm_ac_mw"]
+    assert (
+        firm_service_scenarios([a, b])["firm_ac_mw"]
+        == firm_service_scenarios([b, a])["firm_ac_mw"]
+    )

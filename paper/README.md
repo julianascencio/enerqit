@@ -161,3 +161,5 @@ Standby reserve envelopes integrate constant-forcing DC energy dynamics exactly,
 Finite complete-path reserve envelopes intersect shared-initial-inventory constraints across trajectories. Independent state LPs and omitted-path replay are documented in `docs/sphinx/source/path_reserve.rst`.
 
 Firm-duration screening intersects affine inventory constraints from existing standby physics; independently tested by ODE integration/root finding. No quantum execution or project certification.
+
+Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.

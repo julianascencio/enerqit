@@ -207,3 +207,5 @@ context and independent state-LP/physical-replay validation.
 
 Firm-duration screening uses continuous standby physics; see :doc:`/firm_duration`
 and the dated research/firm-duration-20261206.md candidate record.
+
+The firm-duration study now includes finite-scenario robust commitments; see :doc:`/firm_duration`.

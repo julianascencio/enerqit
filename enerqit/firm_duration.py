@@ -90,3 +90,55 @@ def firm_service_power(
         audit=replay,
         runtime_s=perf_counter() - start,
     )
+
+
+def firm_service_scenarios(scenarios: Sequence[dict]) -> dict:
+    """Find one constant AC MW commitment feasible in every declared scenario.
+
+    Each of 1..128 mappings contains arguments for :func:`firm_service_power`.
+    Hours and service flags must be identical: a common service obligation is
+    required. Physical parameters, initial inventory and terminal floors may vary.
+    No probabilities, scenario selection after observing outcomes, or recourse.
+
+    Feasible power sets are intervals [0, P_i] because there is no charging and
+    all losses are nonnegative. Their intersection is [0, min(P_i)]. This exact
+    finite-scenario robust solution does not guarantee unlisted conditions. All
+    scenarios are validated, including those after an infeasible one. Runtime is
+    O(sum(interval counts)); audits report delivery at the common commitment.
+    """
+    if not 1 <= len(scenarios) <= 128:
+        raise ValueError("Need 1..128 scenarios")
+    start = perf_counter()
+    results = [firm_service_power(**s) for s in scenarios]
+    first = scenarios[0]
+    if any(
+        tuple(s["hours"]) != tuple(first["hours"])
+        or tuple(s["service"]) != tuple(first["service"])
+        for s in scenarios
+    ):
+        raise ValueError("Scenarios must share elapsed hours and service flags")
+    failed = [i for i, r in enumerate(results) if r["status"] != "optimal"]
+    if failed:
+        return dict(
+            status="infeasible",
+            firm_ac_mw=None,
+            failed_scenarios=failed,
+            scenario_results=results,
+            runtime_s=perf_counter() - start,
+        )
+    binding = min(range(len(results)), key=lambda i: results[i]["firm_ac_mw"])
+    power = results[binding]["firm_ac_mw"]
+    common = [firm_service_power(**dict(s, discharge_limit_mw=power)) for s in scenarios]
+    if any(
+        r["status"] != "optimal" or not np.isclose(r["firm_ac_mw"], power, atol=1e-9, rtol=1e-9)
+        for r in common
+    ):
+        raise RuntimeError("Common commitment audit failed")
+    return dict(
+        status="optimal",
+        firm_ac_mw=power,
+        binding_scenario=binding,
+        scenario_results=results,
+        common_commitment_audits=common,
+        runtime_s=perf_counter() - start,
+    )

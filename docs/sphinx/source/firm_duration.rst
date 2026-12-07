@@ -15,3 +15,13 @@ failure is infeasible rather than a feasible zero-power offer.
 This screens declared operating assumptions; it is not capacity accreditation,
 a hydro hydraulic model or a commercial bid recommendation. All example values
 are synthetic. Measure real conditions and settlement terms before asset use.
+
+Finite-scenario uncertainty
+-----------------------------
+
+:func:`enerqit.firm_duration.firm_service_scenarios` intersects the feasible
+power intervals of 1–128 declared scenarios with identical service timing.
+The binding scenario and physical audits at the common commitment are returned.
+Any infeasible zero-service case makes the common obligation infeasible.
+This is an exact classical finite-scenario solution, not a guarantee for unseen
+conditions or a statistical confidence bound.
