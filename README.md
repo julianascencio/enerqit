@@ -363,4 +363,6 @@ extends reservoir dispatch with explicit continuation-value accounting.
 
 [Complete-path reserve readiness](docs/examples/plot_path_reserve.py) compares finite service guarantees with hourly worst-case bounds.
 
+[Auxiliary-aware recharge](docs/examples/plot_auxiliary_recharge.py) includes DC consumption in minimum-cost service preparation.
+
 [Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.

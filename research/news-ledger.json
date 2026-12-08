@@ -216,7 +216,7 @@
       "as_of": "2026-11-11",
       "candidates": [
         {
-          "case": "T\u00fcrkiye interconnection report",
+          "case": "Türkiye interconnection report",
           "date": "2026-11-10",
           "impact": "Secure transfer and regional electricity value",
           "evidence": "Primary analysis, historical trade totals not topology",
@@ -680,6 +680,21 @@
     "fixture": "enerqit/data/recharge_20261128.json",
     "classification": "synthetic",
     "status": "proposed_contribution"
+  },
+  "aux_recharge_20261202": {
+    "status": "proposed_contribution",
+    "selection": "research/aux-recharge-20261202.md",
+    "fixture": "enerqit/data/aux_recharge_20261202.json",
+    "prior_prs_now_merged": [
+      20,
+      21,
+      22
+    ],
+    "unprocessed": [
+      "proportional loss during recharge",
+      "uncertain auxiliaries",
+      "field calibration"
+    ]
   },
   "shared_import_20261204": {
     "status": "proposed_contribution",
