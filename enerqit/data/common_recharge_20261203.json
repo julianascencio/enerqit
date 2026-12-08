@@ -1,0 +1,50 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored inputs, no third-party observations copied",
+  "start_utc": "2026-12-03T00:00:00Z",
+  "source": "https://www.neso.energy/document/391026/download",
+  "source_date": "2026-12-02",
+  "source_role": "Context only; not path calibration",
+  "source_response_sha256": null,
+  "agent_commit": "02130676bf97949840b9bb716457cf6686b097bc",
+  "edi_commit": "c0b71c24cce5cb9244b7d7295cdd40643078c0e4",
+  "paths_mw": [
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "inputs": {
+    "charge_limit_mw": [
+      2,
+      0,
+      2,
+      0
+    ],
+    "hours": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "price_eur_mwh": [
+      10,
+      10,
+      1,
+      1
+    ],
+    "capacity_dc_mwh": 2,
+    "initial_dc_mwh": 0,
+    "discharge_limit_mw": 2,
+    "charge_efficiency": 1,
+    "discharge_efficiency": 1
+  }
+}

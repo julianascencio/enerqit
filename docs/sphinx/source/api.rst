@@ -256,6 +256,11 @@ Complete-path envelopes
 .. automodule:: enerqit.path_reserve
    :members:
 
+Common recharge
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.common_recharge
+
 See :doc:`auxiliary_recharge` for the optional DC auxiliary input to the recharge API.
 
 Shared import
