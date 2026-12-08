@@ -179,6 +179,8 @@ The firm-duration study now includes finite-scenario robust commitments; see :do
 Firm-duration validation also covers cancellation-resistant power response and
 exact terminal obligations; see :doc:`/firm_duration`.
 
+:doc:`/gallery/plot_signed_recharge` separates purchase credits from surplus assumptions.
+
 :doc:`/gallery/plot_common_recharge` compares fixed recharge commitments with perfect-foresight path optima.
 
 :doc:`auxiliary_recharge` funds battery DC auxiliaries between mandatory services.

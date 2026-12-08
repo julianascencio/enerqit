@@ -742,5 +742,20 @@
       "adaptive information sets",
       "auxiliary integration"
     ]
+  },
+  "signed_recharge_20261205": {
+    "status": "proposed_contribution",
+    "selection": "research/signed-recharge-20261205.md",
+    "pending_prior_prs": [
+      23,
+      24,
+      25
+    ],
+    "unprocessed": [
+      "settlement calibration",
+      "tariffs",
+      "forecast uncertainty",
+      "degradation"
+    ]
   }
 }

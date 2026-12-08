@@ -21,6 +21,8 @@ def plan_recharge(
     initial_dc_mwh: float,
     discharge_limit_mw: float,
     terminal_dc_mwh: float = 0,
+    allow_negative_prices: bool = False,
+    terminal_max_dc_mwh: float | None = None,
     auxiliary_dc_mw: Sequence[float] | None = None,
     charge_efficiency: float = 0.9,
     discharge_efficiency: float = 0.9,
@@ -30,8 +32,11 @@ def plan_recharge(
     Consecutive piecewise-constant UTC intervals, elapsed hours. Usable DC MWh
     exclude minimum SOC and other reservations. Import limits must be zero in
     every positive-discharge interval: split mixed intervals explicitly. All
-    costs are nonnegative scenario EUR/MWh; negative-price arbitrage is excluded.
-    Terminal inventory is a lower bound, not a value credited as revenue.
+    costs are nonnegative by default. Explicit allow_negative_prices=True admits
+    bounded signed purchase EUR/MWh; negative cost is a modeled purchase credit.
+    Terminal inventory is a lower bound, not a value credited as revenue. Optional
+    terminal_max_dc_mwh adds an upper bound (default capacity). Equal terminal
+    bounds enforce an exact inventory obligation. No sale/salvage credit is used.
     Returns optimal/infeasible status, AC charging MW, DC states, purchase MWh,
     cost EUR and an independent replay audit. Perfect foresight; no startup,
     ramp, proportional standing loss, degradation, network model or dispatch authorization.
@@ -41,9 +46,11 @@ def plan_recharge(
     Auxiliary-aware audit reports an unclipped requested trajectory, validated
     feasible before returning; the legacy zero-auxiliary audit is unchanged.
     Bounds: 1..8760 intervals, powers/energy <=1e6, durations 1e-6..8760 hours,
-    prices <=1e7 EUR/MWh, efficiencies .01..1. Sparse O(n) LP.
+    absolute prices <=1e7 EUR/MWh, efficiencies .01..1. Sparse O(n) LP.
     """
     start = perf_counter()
+    if type(allow_negative_prices) is not bool:
+        raise ValueError("allow_negative_prices must be bool")
     d, c, h, price = [
         np.asarray(x, float) for x in (discharge_mw, charge_limit_mw, hours, price_eur_mwh)
     ]
@@ -57,8 +64,8 @@ def plan_recharge(
         or np.any(c > 1e6)
         or np.any(h < 1e-6)
         or np.any(h > 8760)
-        or np.any(price < 0)
-        or np.any(price > 1e7)
+        or (not allow_negative_prices and np.any(price < 0))
+        or np.any(np.abs(price) > 1e7)
         or np.any((d > 0) & (c > 0))
     ):
         raise ValueError("Invalid aligned service, recharge, hour or price inputs")
@@ -89,6 +96,14 @@ def plan_recharge(
             "reason": "discharge_power",
             "runtime_s": perf_counter() - start,
         }
+    terminal_max = capacity_dc_mwh if terminal_max_dc_mwh is None else terminal_max_dc_mwh
+    if (
+        isinstance(terminal_max, (bool, np.bool_))
+        or not np.isscalar(terminal_max)
+        or not np.isfinite(terminal_max)
+        or not terminal_dc_mwh <= terminal_max <= capacity_dc_mwh
+    ):
+        raise ValueError("Invalid terminal inventory upper bound")
     n = len(d)
     a = lil_matrix((n, 2 * n + 1))
     for t in range(n):
@@ -96,7 +111,7 @@ def plan_recharge(
         a[t, n + t] = -1
         a[t, n + t + 1] = 1
     bounds = list(zip(np.zeros(n), c)) + [(initial_dc_mwh, initial_dc_mwh)]
-    bounds += [(0, capacity_dc_mwh)] * (n - 1) + [(terminal_dc_mwh, capacity_dc_mwh)]
+    bounds += [(0, capacity_dc_mwh)] * (n - 1) + [(terminal_dc_mwh, terminal_max)]
     sol = linprog(
         np.r_[h * price, np.zeros(n + 1)],
         A_eq=a.tocsr(),
@@ -139,6 +154,7 @@ def plan_recharge(
         or replay.get("missed_discharge_ac_mwh", 0) > 1e-7
         or replay.get("missed_absorption_ac_mwh", 0) > 1e-7
         or states[-1] < terminal_dc_mwh - 1e-7
+        or states[-1] > terminal_max + 1e-7
         or not np.allclose(states, sol.x[n:], atol=1e-7, rtol=1e-9)
         or not np.isclose(cost, sol.fun, atol=1e-7, rtol=1e-9)
     ):

@@ -166,6 +166,8 @@ Firm-duration extension: one common commitment across declared finite scenarios;
 
 Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
 
+Signed recharge preserves bounded inventory LP physics and adds an explicit terminal maximum; see docs/sphinx/source/signed_recharge.rst.
+
 Common recharge uses shared controls and path-specific inventory LP constraints; see docs/sphinx/source/common_recharge.rst for accounting and limitations.
 
 Auxiliary-aware recharge adds constant DC consumption to the sparse inventory LP and uses the independent standby audit. See `docs/sphinx/source/auxiliary_recharge.rst`.

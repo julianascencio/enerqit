@@ -213,6 +213,8 @@ The firm-duration study now includes finite-scenario robust commitments; see :do
 Firm-duration validation also covers cancellation-resistant power response and
 exact terminal obligations; see :doc:`/firm_duration`.
 
+:doc:`/signed_recharge` documents signed costs and terminal-inventory accounting.
+
 Common recharge: :doc:`/common_recharge` documents finite-path information constraints and independent enumeration checks.
 
 :doc:`/auxiliary_recharge` joins merged recharge/standby models with independent enumeration and physical replay; source context is dated, not calibration.

@@ -261,6 +261,8 @@ Firm service power
 
 .. automodule:: enerqit.firm_duration
 
+Recharge price and terminal semantics are detailed in :doc:`signed_recharge`.
+
 Common recharge
 ----------------------------------------------------------------------
 
