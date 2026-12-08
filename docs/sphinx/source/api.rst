@@ -261,6 +261,8 @@ Firm service power
 
 .. automodule:: enerqit.firm_duration
 
+See :doc:`auxiliary_recharge` for the optional DC auxiliary input to the recharge API.
+
 Shared import
 ----------------------------------------------------------------------
 

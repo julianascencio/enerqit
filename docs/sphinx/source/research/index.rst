@@ -213,4 +213,6 @@ The firm-duration study now includes finite-scenario robust commitments; see :do
 Firm-duration validation also covers cancellation-resistant power response and
 exact terminal obligations; see :doc:`/firm_duration`.
 
+:doc:`/auxiliary_recharge` joins merged recharge/standby models with independent enumeration and physical replay; source context is dated, not calibration.
+
 :doc:`/shared_import` documents coordinated recharge and its gross import boundary.

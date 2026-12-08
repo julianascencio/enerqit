@@ -179,4 +179,6 @@ The firm-duration study now includes finite-scenario robust commitments; see :do
 Firm-duration validation also covers cancellation-resistant power response and
 exact terminal obligations; see :doc:`/firm_duration`.
 
+:doc:`auxiliary_recharge` funds battery DC auxiliaries between mandatory services.
+
 :doc:`/gallery/plot_shared_import` screens recharge feasibility behind shared connections.

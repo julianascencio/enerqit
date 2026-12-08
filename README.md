@@ -369,4 +369,6 @@ Firm-duration extension: one common commitment across declared finite scenarios;
 
 Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
 
+[Auxiliary-aware recharge](docs/examples/plot_auxiliary_recharge.py) includes DC consumption in minimum-cost service preparation.
+
 [Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.

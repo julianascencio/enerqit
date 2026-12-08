@@ -101,4 +101,5 @@ papers and technical sources behind the implementation, see the
 .. toctree::
    :maxdepth: 1
 
+   /auxiliary_recharge
    /shared_import
