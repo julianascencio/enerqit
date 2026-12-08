@@ -165,3 +165,5 @@ Firm-duration screening intersects affine inventory constraints from existing st
 Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.
 
 Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
+
+Shared import adds aggregate charging inequalities to asset inventory LPs. Accounting, physical replay and enumeration references: docs/sphinx/source/shared_import.rst.

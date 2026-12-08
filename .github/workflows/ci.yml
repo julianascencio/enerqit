@@ -86,3 +86,5 @@ jobs:
 
       - run: python -m pytest tests/test_firm_duration.py
       - run: python -m enerqit.firm_duration_study
+      - run: python -m pytest tests/test_shared_import.py
+      - run: python -m enerqit.shared_import_study

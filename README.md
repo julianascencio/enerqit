@@ -368,3 +368,5 @@ Firm-duration screening: [offline agent example](docs/examples/plot_firm_duratio
 Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.
 
 Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
+
+[Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.

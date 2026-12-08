@@ -260,4 +260,9 @@ Firm service power
 ------------------------
 
 .. automodule:: enerqit.firm_duration
+
+Shared import
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.shared_import
    :members:
