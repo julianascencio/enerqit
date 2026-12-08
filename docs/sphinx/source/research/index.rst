@@ -206,3 +206,5 @@ See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 context and independent state-LP/physical-replay validation.
 
 :doc:`/auxiliary_recharge` joins merged recharge/standby models with independent enumeration and physical replay; source context is dated, not calibration.
+
+:doc:`/shared_import` documents coordinated recharge and its gross import boundary.
