@@ -206,3 +206,5 @@ See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 context and independent state-LP/physical-replay validation.
 
 Common recharge: :doc:`/common_recharge` documents finite-path information constraints and independent enumeration checks.
+
+:doc:`/shared_import` documents coordinated recharge and its gross import boundary.

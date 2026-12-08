@@ -161,3 +161,5 @@ Standby reserve envelopes integrate constant-forcing DC energy dynamics exactly,
 Finite complete-path reserve envelopes intersect shared-initial-inventory constraints across trajectories. Independent state LPs and omitted-path replay are documented in `docs/sphinx/source/path_reserve.rst`.
 
 Common recharge uses shared controls and path-specific inventory LP constraints; see docs/sphinx/source/common_recharge.rst for accounting and limitations.
+
+Shared import adds aggregate charging inequalities to asset inventory LPs. Accounting, physical replay and enumeration references: docs/sphinx/source/shared_import.rst.

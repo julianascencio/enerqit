@@ -89,3 +89,5 @@ Implemented exact standby-aware activation envelopes with physical reserved-ener
 Implemented finite complete-path reserve envelopes. Calibrating admissible paths and statistical coverage remains open; finite-path guarantees do not establish out-of-sample reliability.
 
 Implemented finite-path open-loop recharge. Adaptive information sets, operator path calibration and coupling to pending auxiliary work remain open.
+
+Shared gross-import recharge implemented; net connection flows, measured import rights and auxiliary coupling remain open.

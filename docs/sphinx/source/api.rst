@@ -260,4 +260,9 @@ Common recharge
 ----------------------------------------------------------------------
 
 .. automodule:: enerqit.common_recharge
+
+Shared import
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.shared_import
    :members:
