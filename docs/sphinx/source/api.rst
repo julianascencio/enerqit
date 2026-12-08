@@ -257,3 +257,9 @@ Complete-path envelopes
    :members:
 
 Recharge price and terminal semantics are detailed in :doc:`signed_recharge`.
+
+Shared import
+----------------------------------------------------------------------
+
+.. automodule:: enerqit.shared_import
+   :members:

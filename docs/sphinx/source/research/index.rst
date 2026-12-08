@@ -206,3 +206,5 @@ See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 context and independent state-LP/physical-replay validation.
 
 :doc:`/signed_recharge` documents signed costs and terminal-inventory accounting.
+
+:doc:`/shared_import` documents coordinated recharge and its gross import boundary.

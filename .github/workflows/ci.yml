@@ -86,3 +86,5 @@ jobs:
 
       - run: python -m pytest tests/test_signed_recharge.py
       - run: python -m enerqit.signed_recharge_study
+      - run: python -m pytest tests/test_shared_import.py
+      - run: python -m enerqit.shared_import_study

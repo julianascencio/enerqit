@@ -216,7 +216,7 @@
       "as_of": "2026-11-11",
       "candidates": [
         {
-          "case": "T\u00fcrkiye interconnection report",
+          "case": "Türkiye interconnection report",
           "date": "2026-11-10",
           "impact": "Secure transfer and regional electricity value",
           "evidence": "Primary analysis, historical trade totals not topology",
@@ -694,6 +694,20 @@
       "tariffs",
       "forecast uncertainty",
       "degradation"
+    ]
+  },
+  "shared_import_20261204": {
+    "status": "proposed_contribution",
+    "selection": "research/shared-import-20261204.md",
+    "pending_prior_prs": [
+      23,
+      24
+    ],
+    "unprocessed": [
+      "net connection flows",
+      "measured import rights",
+      "uncertainty",
+      "auxiliary coupling"
     ]
   }
 }
