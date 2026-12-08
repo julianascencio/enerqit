@@ -171,3 +171,5 @@ Standby reserve readiness
 and standing losses. Synthetic, offline; no field execution or quantum claim.
 
 See :doc:`path_reserve` for complete-path reserve sizing and omitted-path risk.
+
+:doc:`/gallery/plot_shared_import` screens recharge feasibility behind shared connections.
