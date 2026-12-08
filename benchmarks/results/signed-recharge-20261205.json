@@ -1,0 +1,296 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored assumptions; no observations copied",
+      "start_utc": "2026-12-05T00:00:00Z",
+      "source": "https://incommodities.com/news/maxsolar-signs-long-term-hybrid-ppa-incommodities-grossenwiehe-energy-infrastructure",
+      "source_date": "2026-12-03",
+      "source_role": "Context only; no settlement calibration",
+      "source_response_sha256": null,
+      "agent_commit": "02130676bf97949840b9bb716457cf6686b097bc",
+      "edi_commit": "c0b71c24cce5cb9244b7d7295cdd40643078c0e4",
+      "inputs": {
+        "discharge_mw": [
+          0,
+          0,
+          1
+        ],
+        "charge_limit_mw": [
+          2,
+          2,
+          0
+        ],
+        "hours": [
+          1,
+          1,
+          1
+        ],
+        "price_eur_mwh": [
+          -20,
+          10,
+          10
+        ],
+        "capacity_dc_mwh": 2,
+        "initial_dc_mwh": 0,
+        "discharge_limit_mw": 1,
+        "charge_efficiency": 1,
+        "discharge_efficiency": 1
+      }
+    },
+    "benchmark_methods": {
+      "surplus_allowed": {
+        "status": "optimal",
+        "charge_mw": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "energy_dc_mwh": [
+          0.0,
+          2.0,
+          2.0,
+          1.0
+        ],
+        "purchase_ac_mwh": 2.0,
+        "cost_eur": -40.0,
+        "audit": {
+          "actual_ac_mw": [
+            -2.0,
+            0.0,
+            1.0
+          ],
+          "energy_dc_mwh": [
+            0.0,
+            2.0,
+            2.0,
+            1.0
+          ],
+          "missed_absorption_ac_mwh": 0.0,
+          "missed_discharge_ac_mwh": 0.0,
+          "conversion_loss_mwh": 0.0,
+          "max_balance_residual_mwh": 0.0
+        },
+        "variables": 7,
+        "runtime_s": 0.017043083003954962
+      },
+      "exact_terminal": {
+        "status": "optimal",
+        "charge_mw": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "energy_dc_mwh": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "purchase_ac_mwh": 1.0,
+        "cost_eur": -20.0,
+        "audit": {
+          "actual_ac_mw": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "energy_dc_mwh": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "missed_absorption_ac_mwh": 0.0,
+          "missed_discharge_ac_mwh": 0.0,
+          "conversion_loss_mwh": 0.0,
+          "max_balance_residual_mwh": 0.0
+        },
+        "variables": 7,
+        "runtime_s": 0.002623201005917508
+      },
+      "clipped_prices": {
+        "status": "optimal",
+        "charge_mw": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "energy_dc_mwh": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "purchase_ac_mwh": 1.0,
+        "cost_eur": 0.0,
+        "audit": {
+          "actual_ac_mw": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "energy_dc_mwh": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "missed_absorption_ac_mwh": 0.0,
+          "missed_discharge_ac_mwh": 0.0,
+          "conversion_loss_mwh": 0.0,
+          "max_balance_residual_mwh": 0.0
+        },
+        "variables": 7,
+        "runtime_s": 0.0020943290001014248
+      }
+    },
+    "assess_sensitivity": {
+      "prices": {
+        "-20": {
+          "status": "optimal",
+          "cost_eur": -20.0,
+          "purchase_ac_mwh": 1.0,
+          "variables": 7,
+          "runtime_s": 0.0024911939981393516
+        },
+        "-5": {
+          "status": "optimal",
+          "cost_eur": -5.0,
+          "purchase_ac_mwh": 1.0,
+          "variables": 7,
+          "runtime_s": 0.002331871000933461
+        },
+        "0": {
+          "status": "optimal",
+          "cost_eur": 0.0,
+          "purchase_ac_mwh": 1.0,
+          "variables": 7,
+          "runtime_s": 0.002235539002867881
+        },
+        "5": {
+          "status": "optimal",
+          "cost_eur": 5.0,
+          "purchase_ac_mwh": 1.0,
+          "variables": 7,
+          "runtime_s": 0.0026885060069616884
+        }
+      },
+      "scaling": {
+        "3": {
+          "status": "optimal",
+          "cost_eur": -1.2345679012345678,
+          "purchase_ac_mwh": 1.2345679012345678,
+          "variables": 7,
+          "runtime_s": 0.002198909998696763
+        },
+        "24": {
+          "status": "optimal",
+          "cost_eur": -1.2345679012345678,
+          "purchase_ac_mwh": 1.2345679012345678,
+          "variables": 49,
+          "runtime_s": 0.0033484340019640513
+        },
+        "168": {
+          "status": "optimal",
+          "cost_eur": -1.2345679012345678,
+          "purchase_ac_mwh": 1.2345679012345678,
+          "variables": 337,
+          "runtime_s": 0.005826984997838736
+        },
+        "8760": {
+          "status": "optimal",
+          "cost_eur": -1.2345679012345678,
+          "purchase_ac_mwh": 1.2345679012345678,
+          "variables": 17521,
+          "runtime_s": 0.2821106119954493
+        }
+      },
+      "uncertainty": "Deterministic assumptions; no forecast confidence or settlement validation"
+    },
+    "prepare_handoff": {
+      "quantum_used": false,
+      "next_action": "Confirm import settlement, tariffs and terminal obligations",
+      "limits": "No PPA valuation, PV origin tracing, degradation or dispatch authority"
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "a055175c06825c9792888bea347b003342ed69c1f45a6332a75ff8b2c76c2db3",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "02130676bf97949840b9bb716457cf6686b097bc",
+      "requested_revision": "02130676bf97949840b9bb716457cf6686b097bc",
+      "vcs": "git"
+    }
+  }
+}

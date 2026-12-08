@@ -256,6 +256,8 @@ Complete-path envelopes
 .. automodule:: enerqit.path_reserve
    :members:
 
+Recharge price and terminal semantics are detailed in :doc:`signed_recharge`.
+
 Common recharge
 ----------------------------------------------------------------------
 

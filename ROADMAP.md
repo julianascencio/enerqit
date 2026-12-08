@@ -88,6 +88,8 @@ Implemented exact standby-aware activation envelopes with physical reserved-ener
 
 Implemented finite complete-path reserve envelopes. Calibrating admissible paths and statistical coverage remains open; finite-path guarantees do not establish out-of-sample reliability.
 
+Signed-price recharge with terminal upper bounds implemented; tariff, settlement and degradation calibration remain open.
+
 Implemented finite-path open-loop recharge. Adaptive information sets, operator path calibration and coupling to pending auxiliary work remain open.
 
 Implemented constant DC auxiliary-aware recharge. Proportional self-discharge, uncertain auxiliary demand and field calibration remain open.

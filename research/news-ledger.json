@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-04",
+  "updated_on": "2026-12-05",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -681,16 +681,19 @@
     "classification": "synthetic",
     "status": "proposed_contribution"
   },
-  "common_recharge_20261203": {
+  "signed_recharge_20261205": {
     "status": "proposed_contribution",
-    "selection": "research/common-recharge-20261203.md",
+    "selection": "research/signed-recharge-20261205.md",
     "pending_prior_prs": [
-      23
+      23,
+      24,
+      25
     ],
     "unprocessed": [
-      "operator-approved paths",
-      "adaptive information sets",
-      "auxiliary integration"
+      "settlement calibration",
+      "tariffs",
+      "forecast uncertainty",
+      "degradation"
     ]
   },
   "shared_import_20261204": {
@@ -720,6 +723,18 @@
       "proportional loss during recharge",
       "uncertain auxiliaries",
       "field calibration"
+    ]
+  },
+  "common_recharge_20261203": {
+    "status": "proposed_contribution",
+    "selection": "research/common-recharge-20261203.md",
+    "pending_prior_prs": [
+      23
+    ],
+    "unprocessed": [
+      "operator-approved paths",
+      "adaptive information sets",
+      "auxiliary integration"
     ]
   }
 }
