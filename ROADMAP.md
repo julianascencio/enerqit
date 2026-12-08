@@ -88,6 +88,12 @@ Implemented exact standby-aware activation envelopes with physical reserved-ener
 
 Implemented finite complete-path reserve envelopes. Calibrating admissible paths and statistical coverage remains open; finite-path guarantees do not establish out-of-sample reliability.
 
+- Proposed: firm-duration screening after waiting. Open: measured losses, temperature, recharge and commercial accreditation.
+
+Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.
+
+Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
+
 Signed-price recharge with terminal upper bounds implemented; tariff, settlement and degradation calibration remain open.
 
 Implemented finite-path open-loop recharge. Adaptive information sets, operator path calibration and coupling to pending auxiliary work remain open.

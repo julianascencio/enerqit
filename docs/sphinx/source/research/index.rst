@@ -205,6 +205,14 @@ See :doc:`/standby_reserve` for exact continuous standing-loss transitions, the
 :doc:`/path_reserve` records finite-path versus box guarantees, 29 November NESO
 context and independent state-LP/physical-replay validation.
 
+Firm-duration screening uses continuous standby physics; see :doc:`/firm_duration`
+and the dated research/firm-duration-20261206.md candidate record.
+
+The firm-duration study now includes finite-scenario robust commitments; see :doc:`/firm_duration`.
+
+Firm-duration validation also covers cancellation-resistant power response and
+exact terminal obligations; see :doc:`/firm_duration`.
+
 :doc:`/signed_recharge` documents signed costs and terminal-inventory accounting.
 
 Common recharge: :doc:`/common_recharge` documents finite-path information constraints and independent enumeration checks.

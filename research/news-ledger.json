@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-05",
+  "updated_on": "2026-12-08",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -32,6 +32,21 @@
       "id": "adequacy-20261114",
       "status": "proposed",
       "fixture": "enerqit/data/adequacy_20261114.json"
+    },
+    {
+      "id": "firm-duration-20261206",
+      "fixture": "enerqit/data/firm_duration_20261206.json",
+      "status": "proposed; publication and checks recorded on PR"
+    },
+    {
+      "id": "firm-scenarios-20261207",
+      "pr": "https://github.com/julianascencio/enerqit/pull/27",
+      "status": "proposed extension; finite-scenario uncertainty only"
+    },
+    {
+      "id": "firm-stability-20261208",
+      "pr": "https://github.com/julianascencio/enerqit/pull/27",
+      "status": "proposed numerical correctness fix; exact-head checks recorded on PR"
     }
   ],
   "latest_selection": {
@@ -681,20 +696,11 @@
     "classification": "synthetic",
     "status": "proposed_contribution"
   },
-  "signed_recharge_20261205": {
-    "status": "proposed_contribution",
-    "selection": "research/signed-recharge-20261205.md",
-    "pending_prior_prs": [
-      23,
-      24,
-      25
-    ],
-    "unprocessed": [
-      "settlement calibration",
-      "tariffs",
-      "forecast uncertainty",
-      "degradation"
-    ]
+  "pending_pr_checkpoints": {
+    "23": "b3f6cfa79f0be3ce9850d00dd340e65c1de8565c",
+    "24": "104e18101446844ca2952ee64efbc175ac903093",
+    "25": "00149ddeb60d187ab1b564f0555f4df90b602f78",
+    "26": "d75e5201180c51367decaa1b79fe211e3f256025"
   },
   "shared_import_20261204": {
     "status": "proposed_contribution",
@@ -735,6 +741,21 @@
       "operator-approved paths",
       "adaptive information sets",
       "auxiliary integration"
+    ]
+  },
+  "signed_recharge_20261205": {
+    "status": "proposed_contribution",
+    "selection": "research/signed-recharge-20261205.md",
+    "pending_prior_prs": [
+      23,
+      24,
+      25
+    ],
+    "unprocessed": [
+      "settlement calibration",
+      "tariffs",
+      "forecast uncertainty",
+      "degradation"
     ]
   }
 }

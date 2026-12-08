@@ -96,6 +96,8 @@ papers and technical sources behind the implementation, see the
 
    /path_reserve
 
+   /firm_duration
+
 .. toctree::
    :maxdepth: 1
 

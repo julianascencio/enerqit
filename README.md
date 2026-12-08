@@ -363,6 +363,12 @@ extends reservoir dispatch with explicit continuation-value accounting.
 
 [Complete-path reserve readiness](docs/examples/plot_path_reserve.py) compares finite service guarantees with hourly worst-case bounds.
 
+Firm-duration screening: [offline agent example](docs/examples/plot_firm_duration.py).
+
+Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.
+
+Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
+
 [Signed recharge prices](docs/examples/plot_signed_recharge.py): explicit purchase credits and terminal bounds.
 
 [Common recharge commitments](docs/examples/plot_common_recharge.py): one schedule before the service path is known.

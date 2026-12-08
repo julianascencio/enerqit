@@ -1,0 +1,362 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "authored synthetic MIT; not project specifications",
+      "utc_start": "2026-12-06T00:00:00Z",
+      "source": "https://www.gov.uk/government/news/britain-backs-super-batteries-and-first-pumped-hydro-in-40-years",
+      "publication_date": "2026-12-04",
+      "source_response_sha256": null,
+      "inputs": {
+        "hours": [
+          24,
+          8
+        ],
+        "service": [
+          false,
+          true
+        ],
+        "auxiliary_dc_mw": [
+          0.02,
+          0.02
+        ],
+        "loss_rate_per_hour": [
+          0.001,
+          0.001
+        ],
+        "capacity_dc_mwh": 8,
+        "initial_dc_mwh": 8,
+        "discharge_limit_mw": 1,
+        "discharge_efficiency": 0.9
+      },
+      "uncertainty_scenarios": [
+        {
+          "hours": [
+            24,
+            8
+          ],
+          "service": [
+            false,
+            true
+          ],
+          "auxiliary_dc_mw": [
+            0.02,
+            0.02
+          ],
+          "loss_rate_per_hour": [
+            0.001,
+            0.001
+          ],
+          "capacity_dc_mwh": 8,
+          "initial_dc_mwh": 8,
+          "discharge_limit_mw": 1,
+          "discharge_efficiency": 0.9
+        },
+        {
+          "hours": [
+            24,
+            8
+          ],
+          "service": [
+            false,
+            true
+          ],
+          "auxiliary_dc_mw": [
+            0.03,
+            0.03
+          ],
+          "loss_rate_per_hour": [
+            0.002,
+            0.002
+          ],
+          "capacity_dc_mwh": 8,
+          "initial_dc_mwh": 7,
+          "discharge_limit_mw": 1,
+          "discharge_efficiency": 0.85
+        }
+      ],
+      "uncertainty_note": "Two authored stress scenarios, no probability or empirical confidence claim",
+      "numerical_regression": {
+        "hours": [
+          1e-06
+        ],
+        "service": [
+          true
+        ],
+        "auxiliary_dc_mw": [
+          0
+        ],
+        "loss_rate_per_hour": [
+          0
+        ],
+        "capacity_dc_mwh": 1000000000.0,
+        "initial_dc_mwh": 1000000000.0,
+        "terminal_dc_mwh": 1000000000.0,
+        "discharge_limit_mw": 1e-06,
+        "discharge_efficiency": 1
+      }
+    },
+    "benchmark_methods": {
+      "physical": {
+        "status": "optimal",
+        "firm_ac_mw": 0.8040031873896936,
+        "service_ac_mwh": 6.4320254991175485,
+        "audit": {
+          "requested_usable_dc_mwh": [
+            8.0,
+            7.335999873221461,
+            0.0
+          ],
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0
+        },
+        "runtime_s": 0.000928419001866132
+      },
+      "exact_terminal_regression": {
+        "status": "optimal",
+        "firm_ac_mw": 0.0,
+        "service_ac_mwh": 0.0,
+        "audit": {
+          "requested_usable_dc_mwh": [
+            1000000000.0,
+            1000000000.0
+          ],
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0
+        },
+        "runtime_s": 0.00033459199767094105
+      },
+      "robust": {
+        "status": "optimal",
+        "firm_ac_mw": 0.603640155022441,
+        "binding_scenario": 1,
+        "scenario_results": [
+          {
+            "status": "optimal",
+            "firm_ac_mw": 0.8040031873896936,
+            "service_ac_mwh": 6.4320254991175485,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                8.0,
+                7.335999873221461,
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "runtime_s": 0.00041899600182659924
+          },
+          {
+            "status": "optimal",
+            "firm_ac_mw": 0.603640155022441,
+            "service_ac_mwh": 4.829121240179528,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                7.0,
+                5.968943315705104,
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "runtime_s": 0.00027483300073072314
+          }
+        ],
+        "common_commitment_audits": [
+          {
+            "status": "optimal",
+            "firm_ac_mw": 0.603640155022441,
+            "service_ac_mwh": 4.829121240179528,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                8.0,
+                7.335999873221461,
+                1.7738996726744958
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "runtime_s": 0.0003250230074627325
+          },
+          {
+            "status": "optimal",
+            "firm_ac_mw": 0.603640155022441,
+            "service_ac_mwh": 4.829121240179528,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                7.0,
+                5.968943315705104,
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "runtime_s": 0.00026752300618682057
+          }
+        ],
+        "runtime_s": 0.0014440960076171905
+      },
+      "lossless": {
+        "status": "optimal",
+        "firm_ac_mw": 0.8999999999999999,
+        "service_ac_mwh": 7.199999999999999,
+        "audit": {
+          "requested_usable_dc_mwh": [
+            8.0,
+            8.0,
+            8.881784197001252e-16
+          ],
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0
+        },
+        "runtime_s": 0.0002803959941957146
+      },
+      "nameplate_ratio_mw": 1.0
+    },
+    "assess_sensitivity": {
+      "1": {
+        "status": "optimal",
+        "firm_ac_mw": 0.8752689513805257,
+        "service_ac_mwh": 7.002151611044206,
+        "audit": {
+          "requested_usable_dc_mwh": [
+            8.0,
+            7.9720139953345,
+            8.881784197001252e-16
+          ],
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0
+        },
+        "runtime_s": 0.0003485119959805161
+      },
+      "24": {
+        "status": "optimal",
+        "firm_ac_mw": 0.8040031873896936,
+        "service_ac_mwh": 6.4320254991175485,
+        "audit": {
+          "requested_usable_dc_mwh": [
+            8.0,
+            7.335999873221461,
+            0.0
+          ],
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0
+        },
+        "runtime_s": 0.000300508996588178
+      },
+      "48": {
+        "status": "optimal",
+        "firm_ac_mw": 0.7313659562203061,
+        "service_ac_mwh": 5.850927649762449,
+        "audit": {
+          "requested_usable_dc_mwh": [
+            8.0,
+            6.687746038170133,
+            0.0
+          ],
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0
+        },
+        "runtime_s": 0.0002952009963337332
+      },
+      "168": {
+        "status": "optimal",
+        "firm_ac_mw": 0.3932153228817223,
+        "service_ac_mwh": 3.1457225830537783,
+        "audit": {
+          "requested_usable_dc_mwh": [
+            8.0,
+            3.6699073711704444,
+            -4.440892098500626e-16
+          ],
+          "lower_violation_dc_mwh": 4.440892098500626e-16,
+          "upper_violation_dc_mwh": 0.0
+        },
+        "runtime_s": 0.0002640839957166463
+      }
+    },
+    "prepare_handoff": {
+      "quantum_used": false,
+      "next_action": "Measure auxiliary loads, usable inventory and standing loss before bids",
+      "limits": "No actual project calibration, accreditation or revenue prediction"
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "60f0b7f17835447b3ce1f9f5e4910313497f7fbd0a6b9c79fdfde27dd55d5145",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "02130676bf97949840b9bb716457cf6686b097bc",
+      "requested_revision": "02130676bf97949840b9bb716457cf6686b097bc",
+      "vcs": "git"
+    }
+  }
+}
