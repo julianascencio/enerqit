@@ -209,3 +209,6 @@ Firm-duration screening uses continuous standby physics; see :doc:`/firm_duratio
 and the dated research/firm-duration-20261206.md candidate record.
 
 The firm-duration study now includes finite-scenario robust commitments; see :doc:`/firm_duration`.
+
+Firm-duration validation also covers cancellation-resistant power response and
+exact terminal obligations; see :doc:`/firm_duration`.

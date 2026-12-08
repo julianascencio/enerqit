@@ -91,3 +91,5 @@ Implemented finite complete-path reserve envelopes. Calibrating admissible paths
 - Proposed: firm-duration screening after waiting. Open: measured losses, temperature, recharge and commercial accreditation.
 
 Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.
+
+Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.

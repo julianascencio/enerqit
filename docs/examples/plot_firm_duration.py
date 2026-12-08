@@ -70,3 +70,8 @@ plt.show()
 # It covers only the two declared stress cases, not a probability distribution.
 # Scenario 2 uses 7 MWh initial inventory, 85% efficiency, 0.03 MW auxiliary
 # draw and 0.002/hour loss. Measure credible bounds before commercial use.
+
+# Numerical validation: with equal initial/terminal inventory and no recharge,
+# the exact feasible power is zero, even when a tiny withdrawal would round
+# away in a large inventory. The agent runs this synthetic boundary case too.
+assert b["exact_terminal_regression"]["firm_ac_mw"] == 0

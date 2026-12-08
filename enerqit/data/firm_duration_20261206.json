@@ -72,5 +72,24 @@
       "discharge_efficiency": 0.85
     }
   ],
-  "uncertainty_note": "Two authored stress scenarios, no probability or empirical confidence claim"
+  "uncertainty_note": "Two authored stress scenarios, no probability or empirical confidence claim",
+  "numerical_regression": {
+    "hours": [
+      1e-06
+    ],
+    "service": [
+      true
+    ],
+    "auxiliary_dc_mw": [
+      0
+    ],
+    "loss_rate_per_hour": [
+      0
+    ],
+    "capacity_dc_mwh": 1000000000.0,
+    "initial_dc_mwh": 1000000000.0,
+    "terminal_dc_mwh": 1000000000.0,
+    "discharge_limit_mw": 1e-06,
+    "discharge_efficiency": 1
+  }
 }

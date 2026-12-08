@@ -366,3 +366,5 @@ extends reservoir dispatch with explicit continuation-value accounting.
 Firm-duration screening: [offline agent example](docs/examples/plot_firm_duration.py).
 
 Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.
+
+Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.

@@ -1,11 +1,12 @@
 """Firm constant-power screening using existing continuous standby physics."""
 
 from collections.abc import Sequence
+from dataclasses import replace
 from time import perf_counter
 
 import numpy as np
 
-from enerqit.standby import audit_standby_activation
+from enerqit.standby import _coefficients, audit_standby_activation
 from enerqit.storage_envelope import ActivationWindow
 
 
@@ -29,8 +30,8 @@ def firm_service_power(
     throughout. Usable DC MWh exclude inaccessible reserved physical energy.
     Reuses the standby ODE and its constant-coefficient exact transitions.
 
-    Two trajectories (zero and rated service) determine the affine response to
-    power. Intersect every boundary constraint and terminal lower bound to obtain
+    Zero-service inventory and a direct unit-power recurrence determine the
+    affine response without subtracting nearly equal inventory trajectories. Intersect every boundary constraint and terminal lower bound to obtain
     the optimum in O(n). Continuous states are monotone within each interval.
     If even zero service cannot preserve inventory, return infeasible, not zero
     feasible MW. No recharge, ramp, temperature, degradation, market settlement
@@ -70,16 +71,20 @@ def firm_service_power(
         )
 
     zero = np.asarray(audit(np.zeros(len(mask)))["requested_usable_dc_mwh"])
-    rated = np.asarray(audit(p)["requested_usable_dc_mwh"])
+    unit_case = replace(case, upper_mw=tuple(float(v) for v in mask), discharge_mw=1)
+    retention, increment, _, _ = _coefficients(
+        unit_case, np.zeros(len(mask)), loss_rate_per_hour, 0
+    )
+    response = np.zeros(len(mask) + 1)
+    for i, (a, b) in enumerate(zip(retention, increment)):
+        response[i + 1] = a * response[i] - b
     floor = np.zeros(len(mask) + 1)
     floor[-1] = terminal_dc_mwh
     margin = zero - floor
     if np.any(margin < 0):
         return dict(status="infeasible", firm_ac_mw=None, runtime_s=perf_counter() - start)
-    response = zero - rated
     active = response > 0
-    fraction = min(1.0, float(np.min(margin[active] / response[active]))) if active.any() else 1.0
-    power = fraction * discharge_limit_mw
+    power = min(discharge_limit_mw, float(np.min(margin[active] / response[active])))
     replay = audit(np.asarray(mask, float) * power)
     if replay["lower_violation_dc_mwh"] > 1e-7 or replay["upper_violation_dc_mwh"] > 1e-7:
         raise RuntimeError("Firm power replay failed")

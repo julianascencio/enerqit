@@ -163,3 +163,5 @@ Finite complete-path reserve envelopes intersect shared-initial-inventory constr
 Firm-duration screening intersects affine inventory constraints from existing standby physics; independently tested by ODE integration/root finding. No quantum execution or project certification.
 
 Firm-duration extension: one common commitment across declared finite scenarios; no guarantee for unlisted conditions.
+
+Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.

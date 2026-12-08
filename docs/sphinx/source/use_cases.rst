@@ -175,3 +175,6 @@ See :doc:`path_reserve` for complete-path reserve sizing and omitted-path risk.
 * :doc:`gallery/plot_firm_duration`: synthetic firm power after waiting, with losses.
 
 The firm-duration study now includes finite-scenario robust commitments; see :doc:`/firm_duration`.
+
+Firm-duration validation also covers cancellation-resistant power response and
+exact terminal obligations; see :doc:`/firm_duration`.

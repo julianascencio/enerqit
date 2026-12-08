@@ -125,3 +125,47 @@ def test_robust_permutation_and_singleton():
         firm_service_scenarios([a, b])["firm_ac_mw"]
         == firm_service_scenarios([b, a])["firm_ac_mw"]
     )
+
+
+@pytest.mark.parametrize("inventory", [1.0, 1e3, 1e9])
+@pytest.mark.parametrize("hours", [1e-6, 1.0, 24.0])
+def test_exact_terminal_no_hidden_discharge(inventory, hours):
+    r = firm_service_power(
+        [hours],
+        [True],
+        [0],
+        [0],
+        capacity_dc_mwh=inventory,
+        initial_dc_mwh=inventory,
+        terminal_dc_mwh=inventory,
+        discharge_limit_mw=1e-12,
+        discharge_efficiency=1,
+    )
+    assert r["firm_ac_mw"] == 0
+
+
+@pytest.mark.parametrize("hours", [1e-6, 0.25, 8.0])
+def test_next_float_margin_exact_reference(hours):
+    from fractions import Fraction
+
+    initial = 1e9
+    terminal = np.nextafter(initial, 0)
+    expected = float((Fraction(initial) - Fraction(float(terminal))) / Fraction(hours))
+    r = firm_service_power(
+        [hours],
+        [True],
+        [0],
+        [0],
+        capacity_dc_mwh=initial,
+        initial_dc_mwh=initial,
+        terminal_dc_mwh=terminal,
+        discharge_limit_mw=1,
+        discharge_efficiency=1,
+    )
+    assert r["firm_ac_mw"] == pytest.approx(min(1, expected), rel=1e-14, abs=0)
+
+
+def test_zero_rated_power_stays_zero():
+    a = arguments()
+    a["discharge_limit_mw"] = 0
+    assert firm_service_power(**a)["firm_ac_mw"] == 0

@@ -21,6 +21,7 @@ def run_firm_duration_study() -> dict:
     def benchmark(_):
         return dict(
             physical=firm_service_power(**a),
+            exact_terminal_regression=firm_service_power(**data["numerical_regression"]),
             robust=firm_service_scenarios(data["uncertainty_scenarios"]),
             lossless=firm_service_power(
                 **dict(a, auxiliary_dc_mw=[0, 0], loss_rate_per_hour=[0, 0])
