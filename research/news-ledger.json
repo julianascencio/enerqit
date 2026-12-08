@@ -709,5 +709,20 @@
       "uncertainty",
       "auxiliary coupling"
     ]
+  },
+  "aux_recharge_20261202": {
+    "status": "proposed_contribution",
+    "selection": "research/aux-recharge-20261202.md",
+    "fixture": "enerqit/data/aux_recharge_20261202.json",
+    "prior_prs_now_merged": [
+      20,
+      21,
+      22
+    ],
+    "unprocessed": [
+      "proportional loss during recharge",
+      "uncertain auxiliaries",
+      "field calibration"
+    ]
   }
 }

@@ -7,6 +7,7 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import lil_matrix
 
+from enerqit.standby import audit_standby_activation
 from enerqit.storage_envelope import ActivationWindow, replay_activation
 
 
@@ -22,6 +23,7 @@ def plan_recharge(
     terminal_dc_mwh: float = 0,
     allow_negative_prices: bool = False,
     terminal_max_dc_mwh: float | None = None,
+    auxiliary_dc_mw: Sequence[float] | None = None,
     charge_efficiency: float = 0.9,
     discharge_efficiency: float = 0.9,
 ) -> dict:
@@ -37,7 +39,12 @@ def plan_recharge(
     bounds enforce an exact inventory obligation. No sale/salvage credit is used.
     Returns optimal/infeasible status, AC charging MW, DC states, purchase MWh,
     cost EUR and an independent replay audit. Perfect foresight; no startup,
-    ramp, standby loss, degradation, network model or dispatch authorization.
+    ramp, proportional standing loss, degradation, network model or dispatch authorization.
+    Optional auxiliary_dc_mw is aligned nonnegative DC consumption in every
+    interval, including idle/charging/service intervals. It consumes inventory
+    independently of inverter AC service power. None means zero (legacy model).
+    Auxiliary-aware audit reports an unclipped requested trajectory, validated
+    feasible before returning; the legacy zero-auxiliary audit is unchanged.
     Bounds: 1..8760 intervals, powers/energy <=1e6, durations 1e-6..8760 hours,
     absolute prices <=1e7 EUR/MWh, efficiencies .01..1. Sparse O(n) LP.
     """
@@ -62,6 +69,9 @@ def plan_recharge(
         or np.any((d > 0) & (c > 0))
     ):
         raise ValueError("Invalid aligned service, recharge, hour or price inputs")
+    aux = np.zeros_like(d) if auxiliary_dc_mw is None else np.asarray(auxiliary_dc_mw, float)
+    if aux.shape != d.shape or not np.isfinite(aux).all() or np.any(aux < 0) or np.any(aux > 1e6):
+        raise ValueError("Auxiliary DC MW must be aligned, finite and in [0, 1e6]")
     for v in (capacity_dc_mwh, initial_dc_mwh, terminal_dc_mwh, discharge_limit_mw):
         if (
             isinstance(v, (bool, np.bool_))
@@ -105,7 +115,7 @@ def plan_recharge(
     sol = linprog(
         np.r_[h * price, np.zeros(n + 1)],
         A_eq=a.tocsr(),
-        b_eq=-d * h / discharge_efficiency,
+        b_eq=-(d / discharge_efficiency + aux) * h,
         bounds=bounds,
         method="highs",
     )
@@ -129,14 +139,20 @@ def plan_recharge(
         charge_efficiency,
         discharge_efficiency,
     )
-    replay = replay_activation(case, signed, initial_dc_mwh)
-    states = np.asarray(replay["energy_dc_mwh"])
+    if np.any(aux):
+        replay = audit_standby_activation(case, signed, initial_dc_mwh, aux, np.zeros(n))
+        states = np.asarray(replay["requested_usable_dc_mwh"])
+        if max(replay["lower_violation_dc_mwh"], replay["upper_violation_dc_mwh"]) > 1e-7:
+            raise RuntimeError("Auxiliary energy feasibility audit failed")
+    else:
+        replay = replay_activation(case, signed, initial_dc_mwh)
+        states = np.asarray(replay["energy_dc_mwh"])
     cost = float(q @ (h * price))
     if (
         np.any(q < -1e-7)
         or np.any(q > c + 1e-7)
-        or replay["missed_discharge_ac_mwh"] > 1e-7
-        or replay["missed_absorption_ac_mwh"] > 1e-7
+        or replay.get("missed_discharge_ac_mwh", 0) > 1e-7
+        or replay.get("missed_absorption_ac_mwh", 0) > 1e-7
         or states[-1] < terminal_dc_mwh - 1e-7
         or states[-1] > terminal_max + 1e-7
         or not np.allclose(states, sol.x[n:], atol=1e-7, rtol=1e-9)
@@ -150,6 +166,7 @@ def plan_recharge(
         "purchase_ac_mwh": float(q @ h),
         "cost_eur": cost,
         "audit": replay,
+        "auxiliary_dc_mwh": float(aux @ h),
         "variables": 2 * n + 1,
         "runtime_s": perf_counter() - start,
     }

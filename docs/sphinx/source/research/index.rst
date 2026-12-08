@@ -207,4 +207,6 @@ context and independent state-LP/physical-replay validation.
 
 :doc:`/signed_recharge` documents signed costs and terminal-inventory accounting.
 
+:doc:`/auxiliary_recharge` joins merged recharge/standby models with independent enumeration and physical replay; source context is dated, not calibration.
+
 :doc:`/shared_import` documents coordinated recharge and its gross import boundary.

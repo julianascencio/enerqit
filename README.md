@@ -365,4 +365,6 @@ extends reservoir dispatch with explicit continuation-value accounting.
 
 [Signed recharge prices](docs/examples/plot_signed_recharge.py): explicit purchase credits and terminal bounds.
 
+[Auxiliary-aware recharge](docs/examples/plot_auxiliary_recharge.py) includes DC consumption in minimum-cost service preparation.
+
 [Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.
