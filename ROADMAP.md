@@ -94,6 +94,8 @@ Firm-duration extension: one common commitment across declared finite scenarios;
 
 Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
 
+Implemented finite-path open-loop recharge. Adaptive information sets, operator path calibration and coupling to pending auxiliary work remain open.
+
 Implemented constant DC auxiliary-aware recharge. Proportional self-discharge, uncertain auxiliary demand and field calibration remain open.
 
 Shared gross-import recharge implemented; net connection flows, measured import rights and auxiliary coupling remain open.

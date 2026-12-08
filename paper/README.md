@@ -166,6 +166,8 @@ Firm-duration extension: one common commitment across declared finite scenarios;
 
 Firm-duration numerical validation now covers tiny service withdrawals against large inventories with exact terminal obligations.
 
+Common recharge uses shared controls and path-specific inventory LP constraints; see docs/sphinx/source/common_recharge.rst for accounting and limitations.
+
 Auxiliary-aware recharge adds constant DC consumption to the sparse inventory LP and uses the independent standby audit. See `docs/sphinx/source/auxiliary_recharge.rst`.
 
 Shared import adds aggregate charging inequalities to asset inventory LPs. Accounting, physical replay and enumeration references: docs/sphinx/source/shared_import.rst.

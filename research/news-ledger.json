@@ -730,5 +730,17 @@
       "uncertain auxiliaries",
       "field calibration"
     ]
+  },
+  "common_recharge_20261203": {
+    "status": "proposed_contribution",
+    "selection": "research/common-recharge-20261203.md",
+    "pending_prior_prs": [
+      23
+    ],
+    "unprocessed": [
+      "operator-approved paths",
+      "adaptive information sets",
+      "auxiliary integration"
+    ]
   }
 }
