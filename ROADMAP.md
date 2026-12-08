@@ -90,4 +90,6 @@ Implemented finite complete-path reserve envelopes. Calibrating admissible paths
 
 Implemented finite-path open-loop recharge. Adaptive information sets, operator path calibration and coupling to pending auxiliary work remain open.
 
+Implemented constant DC auxiliary-aware recharge. Proportional self-discharge, uncertain auxiliary demand and field calibration remain open.
+
 Shared gross-import recharge implemented; net connection flows, measured import rights and auxiliary coupling remain open.

@@ -365,4 +365,6 @@ extends reservoir dispatch with explicit continuation-value accounting.
 
 [Common recharge commitments](docs/examples/plot_common_recharge.py): one schedule before the service path is known.
 
+[Auxiliary-aware recharge](docs/examples/plot_auxiliary_recharge.py) includes DC consumption in minimum-cost service preparation.
+
 [Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.
