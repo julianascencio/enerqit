@@ -101,3 +101,5 @@ Implemented finite-path open-loop recharge. Adaptive information sets, operator 
 Implemented constant DC auxiliary-aware recharge. Proportional self-discharge, uncertain auxiliary demand and field calibration remain open.
 
 Shared gross-import recharge implemented; net connection flows, measured import rights and auxiliary coupling remain open.
+
+Implemented continuous proportional-loss recharge, including inaccessible physical reserve losses. Coupling to common-path/shared-import APIs, uncertain auxiliaries and field calibration remains open.

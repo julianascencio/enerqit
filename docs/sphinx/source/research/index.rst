@@ -220,3 +220,5 @@ Common recharge: :doc:`/common_recharge` documents finite-path information const
 :doc:`/auxiliary_recharge` joins merged recharge/standby models with independent enumeration and physical replay; source context is dated, not calibration.
 
 :doc:`/shared_import` documents coordinated recharge and its gross import boundary.
+
+:doc:`/loss_recharge` couples continuous standing losses to recharge optimization; see the dated candidate, physics and independent-validation record in ``research/loss-recharge-20261210.md``.

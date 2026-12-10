@@ -275,3 +275,5 @@ Shared import
 
 .. automodule:: enerqit.shared_import
    :members:
+
+See :doc:`loss_recharge` for ``plan_recharge`` continuous loss rates, reserved-energy and mass-balance outputs.

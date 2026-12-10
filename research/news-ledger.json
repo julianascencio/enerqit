@@ -231,7 +231,7 @@
       "as_of": "2026-11-11",
       "candidates": [
         {
-          "case": "Türkiye interconnection report",
+          "case": "T\u00fcrkiye interconnection report",
           "date": "2026-11-10",
           "impact": "Secure transfer and regional electricity value",
           "evidence": "Primary analysis, historical trade totals not topology",
@@ -756,6 +756,31 @@
       "tariffs",
       "forecast uncertainty",
       "degradation"
+    ]
+  },
+  "loss_recharge_20261210": {
+    "status": "proposed_contribution",
+    "selection": "research/loss-recharge-20261210.md",
+    "fixture": "enerqit/data/loss_recharge_20261210.json",
+    "base_commit": "9095476eb730e580103bca0a85f8a8b267c5f6fc",
+    "resumed_checkpoint": "2026-12-08",
+    "completed_partition": "continuous proportional-loss recharge implementation and local scientific reference validation",
+    "publication_checkpoint": "See exact-head PR and provider result; not assumed from local work",
+    "unprocessed": [
+      "field calibration",
+      "uncertain auxiliaries",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation"
+    ],
+    "next_source_review": "Refresh changed primary publications only; retain unchanged historical evidence",
+    "candidates": [
+      "Ofgem 2026-12-04 selected backlog",
+      "SECI 2026-12-07 existing monthly audit overlap",
+      "RWE Thor 2026-12-07 missing operating series",
+      "EIA 2026-12-03 aggregate data",
+      "Mercury 2026-12-08 secondary evidence only"
     ]
   }
 }

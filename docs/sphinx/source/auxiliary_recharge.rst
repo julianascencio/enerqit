@@ -5,7 +5,7 @@ Auxiliary-aware recharge
 aligned ``auxiliary_dc_mw``. None or all zeros preserves the previous model and
 audit structure. Nonzero auxiliaries use the existing standby trajectory audit.
 No other public arguments change. This joins merged recharge/standby capabilities
-for constant DC auxiliary demand; proportional self-discharge remains future work.
+for constant DC auxiliary demand; optional proportional self-discharge is now documented in :doc:`loss_recharge`.
 
 The sparse classical LP minimizes sum(price * charge_AC_MW * elapsed_hours),
 subject to DC inventory transition:
@@ -25,7 +25,7 @@ makes boundary feasibility sufficient. O(n) sparse constraints, at most 8760 slo
 For nonzero auxiliaries, ``audit`` reports requested usable states and energy-limit
 violations, independently computed by the merged standby method. The method raises
 if physical/accounting checks fail. Negative requested states in a baseline audit
-are diagnostics, not physical delivery. No proportional standing loss is included.
+are diagnostics, not physical delivery. This example keeps proportional standing loss at zero.
 
 The synthetic three-hour case costs EUR39.012346 optimally versus EUR129.012346
 with late-only permission. Ignoring auxiliaries gives EUR22.345679 but violates
@@ -41,6 +41,5 @@ The actual QML role at 02130676bf97949840b9bb716457cf6686b097bc executes four bo
 tools. Run ``python -m enerqit.aux_recharge_study`` after installing the pinned
 agent requirement. No quantum technique is needed for this LP.
 
-AI-authored. Operator calibration, import rights, future uncertainty, proportional
-losses, thermal/ramp/current constraints and human scientific review remain open.
+AI-authored. Operator calibration, import rights, future uncertainty, thermal/ramp/current constraints and human scientific review remain open.
 Avoid double counting auxiliaries already included in metered demand.

@@ -7,7 +7,7 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import lil_matrix
 
-from enerqit.standby import audit_standby_activation
+from enerqit.standby import _retention_and_exposure, audit_standby_activation
 from enerqit.storage_envelope import ActivationWindow, replay_activation
 
 
@@ -24,6 +24,8 @@ def plan_recharge(
     allow_negative_prices: bool = False,
     terminal_max_dc_mwh: float | None = None,
     auxiliary_dc_mw: Sequence[float] | None = None,
+    loss_rate_per_hour: Sequence[float] | None = None,
+    reserved_dc_mwh: float = 0,
     charge_efficiency: float = 0.9,
     discharge_efficiency: float = 0.9,
 ) -> dict:
@@ -39,12 +41,21 @@ def plan_recharge(
     bounds enforce an exact inventory obligation. No sale/salvage credit is used.
     Returns optimal/infeasible status, AC charging MW, DC states, purchase MWh,
     cost EUR and an independent replay audit. Perfect foresight; no startup,
-    ramp, proportional standing loss, degradation, network model or dispatch authorization.
+    ramp, degradation, network model or dispatch authorization.
     Optional auxiliary_dc_mw is aligned nonnegative DC consumption in every
     interval, including idle/charging/service intervals. It consumes inventory
     independently of inverter AC service power. None means zero (legacy model).
     Auxiliary-aware audit reports an unclipped requested trajectory, validated
     feasible before returning; the legacy zero-auxiliary audit is unchanged.
+    Optional loss_rate_per_hour is a continuous exponential decay rate k (1/hour),
+    not a per-interval lost fraction. With inaccessible physical DC reserve R,
+    ds/dt = eta_c*q - d/eta_d - auxiliary - k*(s+R). Exact transitions are
+    s_next = exp(-k*h)*s + phi*(eta_c*q-d/eta_d-auxiliary-k*R), where
+    phi = -expm1(-k*h)/k (h at k=0). Loss applies during charging too.
+    Constant inputs make each within-interval state monotone, so endpoints suffice.
+    None means zero losses; R is excluded from usable capacity/initial/terminal
+    inventory but its losses must be replenished. Rates <=1e6/hour and k*h<=50.
+    Return standing_loss_dc_mwh by DC mass balance (floating-point tolerance).
     Bounds: 1..8760 intervals, powers/energy <=1e6, durations 1e-6..8760 hours,
     absolute prices <=1e7 EUR/MWh, efficiencies .01..1. Sparse O(n) LP.
     """
@@ -72,7 +83,10 @@ def plan_recharge(
     aux = np.zeros_like(d) if auxiliary_dc_mw is None else np.asarray(auxiliary_dc_mw, float)
     if aux.shape != d.shape or not np.isfinite(aux).all() or np.any(aux < 0) or np.any(aux > 1e6):
         raise ValueError("Auxiliary DC MW must be aligned, finite and in [0, 1e6]")
-    for v in (capacity_dc_mwh, initial_dc_mwh, terminal_dc_mwh, discharge_limit_mw):
+    rate = np.zeros_like(d) if loss_rate_per_hour is None else np.asarray(loss_rate_per_hour, float)
+    retention, phi = _retention_and_exposure(h, rate)
+    for v in (capacity_dc_mwh, initial_dc_mwh, terminal_dc_mwh, discharge_limit_mw,
+              reserved_dc_mwh):
         if (
             isinstance(v, (bool, np.bool_))
             or not np.isscalar(v)
@@ -90,12 +104,6 @@ def plan_recharge(
             raise ValueError("Efficiency must be in .01..1")
     if max(initial_dc_mwh, terminal_dc_mwh) > capacity_dc_mwh:
         raise ValueError("Inventory outside usable capacity")
-    if np.any(d > discharge_limit_mw):
-        return {
-            "status": "infeasible",
-            "reason": "discharge_power",
-            "runtime_s": perf_counter() - start,
-        }
     terminal_max = capacity_dc_mwh if terminal_max_dc_mwh is None else terminal_max_dc_mwh
     if (
         isinstance(terminal_max, (bool, np.bool_))
@@ -104,18 +112,24 @@ def plan_recharge(
         or not terminal_dc_mwh <= terminal_max <= capacity_dc_mwh
     ):
         raise ValueError("Invalid terminal inventory upper bound")
+    if np.any(d > discharge_limit_mw):
+        return {
+            "status": "infeasible",
+            "reason": "discharge_power",
+            "runtime_s": perf_counter() - start,
+        }
     n = len(d)
     a = lil_matrix((n, 2 * n + 1))
     for t in range(n):
-        a[t, t] = -h[t] * charge_efficiency
-        a[t, n + t] = -1
+        a[t, t] = -phi[t] * charge_efficiency
+        a[t, n + t] = -retention[t]
         a[t, n + t + 1] = 1
     bounds = list(zip(np.zeros(n), c)) + [(initial_dc_mwh, initial_dc_mwh)]
     bounds += [(0, capacity_dc_mwh)] * (n - 1) + [(terminal_dc_mwh, terminal_max)]
     sol = linprog(
         np.r_[h * price, np.zeros(n + 1)],
         A_eq=a.tocsr(),
-        b_eq=-(d / discharge_efficiency + aux) * h,
+        b_eq=-(d / discharge_efficiency + aux + rate * reserved_dc_mwh) * phi,
         bounds=bounds,
         method="highs",
     )
@@ -139,8 +153,10 @@ def plan_recharge(
         charge_efficiency,
         discharge_efficiency,
     )
-    if np.any(aux):
-        replay = audit_standby_activation(case, signed, initial_dc_mwh, aux, np.zeros(n))
+    if np.any(aux) or np.any(rate):
+        replay = audit_standby_activation(
+            case, signed, initial_dc_mwh, aux, rate, reserved_dc_mwh=reserved_dc_mwh
+        )
         states = np.asarray(replay["requested_usable_dc_mwh"])
         if max(replay["lower_violation_dc_mwh"], replay["upper_violation_dc_mwh"]) > 1e-7:
             raise RuntimeError("Auxiliary energy feasibility audit failed")
@@ -159,6 +175,12 @@ def plan_recharge(
         or not np.isclose(cost, sol.fun, atol=1e-7, rtol=1e-9)
     ):
         raise RuntimeError("Independent activation or accounting audit failed")
+    standing_loss = float(
+        initial_dc_mwh + charge_efficiency * (q @ h)
+        - (d / discharge_efficiency + aux) @ h - states[-1]
+    )
+    if standing_loss < -1e-7:
+        raise RuntimeError("Negative standing-loss energy in mass balance")
     return {
         "status": "optimal",
         "charge_mw": q.tolist(),
@@ -167,6 +189,7 @@ def plan_recharge(
         "cost_eur": cost,
         "audit": replay,
         "auxiliary_dc_mwh": float(aux @ h),
+        "standing_loss_dc_mwh": standing_loss,
         "variables": 2 * n + 1,
         "runtime_s": perf_counter() - start,
     }

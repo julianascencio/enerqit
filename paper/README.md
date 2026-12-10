@@ -173,3 +173,5 @@ Common recharge uses shared controls and path-specific inventory LP constraints;
 Auxiliary-aware recharge adds constant DC consumption to the sparse inventory LP and uses the independent standby audit. See `docs/sphinx/source/auxiliary_recharge.rst`.
 
 Shared import adds aggregate charging inequalities to asset inventory LPs. Accounting, physical replay and enumeration references: docs/sphinx/source/shared_import.rst.
+
+Standing-loss recharge uses the existing exact standby transition in a sparse LP. Independent matrix-exponential vertex enumeration and ODE integration check physical feasibility and optimality; no quantum method is needed. See `docs/sphinx/source/loss_recharge.rst`.
