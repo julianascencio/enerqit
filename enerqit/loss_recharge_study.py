@@ -41,6 +41,9 @@ def run_loss_recharge_study(*, include_scaling: bool = True) -> dict:
         analytic_cost = min(35*early_q, 50*late_q)
         return dict(
             loss_unaware=unaware, loss_aware=aware, early_only=early,
+            tiny_loss_regression=plan_recharge(
+                [0], [0], [1], [0], capacity_dc_mwh=1e6, initial_dc_mwh=1e6,
+                discharge_limit_mw=0, loss_rate_per_hour=[1e-20]),
             unaware_under_losses=audit_standby_activation(
                 window, signed, 0, a['auxiliary_dc_mw'], a['loss_rate_per_hour']),
             analytic_reference=dict(cost_eur=analytic_cost, early_charge_mw=early_q,

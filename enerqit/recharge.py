@@ -55,7 +55,8 @@ def plan_recharge(
     Constant inputs make each within-interval state monotone, so endpoints suffice.
     None means zero losses; R is excluded from usable capacity/initial/terminal
     inventory but its losses must be replenished. Rates <=1e6/hour and k*h<=50.
-    Return standing_loss_dc_mwh by DC mass balance (floating-point tolerance).
+    Return standing_loss_dc_mwh by analytic integration, avoiding cancellation
+    in subtraction of large inventory totals. State/LP precision is unchanged.
     Bounds: 1..8760 intervals, powers/energy <=1e6, durations 1e-6..8760 hours,
     absolute prices <=1e7 EUR/MWh, efficiencies .01..1. Sparse O(n) LP.
     """
@@ -175,10 +176,20 @@ def plan_recharge(
         or not np.isclose(cost, sol.fun, atol=1e-7, rtol=1e-9)
     ):
         raise RuntimeError("Independent activation or accounting audit failed")
-    standing_loss = float(
-        initial_dc_mwh + charge_efficiency * (q @ h)
-        - (d / discharge_efficiency + aux) @ h - states[-1]
-    )
+    # Integrate k*(s+R) directly rather than subtracting large inventory totals.
+    # For constant forcing u, loss=(s+R)*(1-exp(-x))+u*h*(1-phi/h).
+    # The second factor needs a Taylor expansion near zero to avoid cancellation.
+    x = rate * h
+    forcing = charge_efficiency * q - d / discharge_efficiency - aux
+    factor = np.zeros(n)
+    small = (x > 0) & (x < 1e-4)
+    z = x[small]
+    factor[small] = z * (0.5 + z * (-1/6 + z * (1/24 - z/120)))
+    other = x >= 1e-4
+    factor[other] = 1 + np.expm1(-x[other]) / x[other]
+    standing_loss = float(np.sum(
+        (states[:-1] + reserved_dc_mwh) * (-np.expm1(-x)) + forcing * h * factor
+    ))
     if standing_loss < -1e-7:
         raise RuntimeError("Negative standing-loss energy in mass balance")
     return {

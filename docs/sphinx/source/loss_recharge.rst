@@ -36,8 +36,10 @@ assembly/storage is O(n); no linear-time solver guarantee is claimed.
 
 Nonzero loss or auxiliary inputs trigger unclipped standby replay. Accounting,
 state bounds and terminal obligations are checked before returning an optimum.
-``standing_loss_dc_mwh`` is computed by DC mass balance, subject to floating-point
-tolerance. Replay shares the physical model; it is not an independent physics
+``standing_loss_dc_mwh`` is computed by analytic integration of the loss rate
+along each interval, with a small-argument series to avoid cancellation. This
+preserves losses below inventory subtraction precision; it does not improve the
+precision of inventory constraints or the LP. Replay shares the physical model; it is not an independent physics
 oracle. Tests instead use matrix exponentials, vertex enumeration and ODE
 integration; the illustrative two-window optimum also has an analytic reference.
 

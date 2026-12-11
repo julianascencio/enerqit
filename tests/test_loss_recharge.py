@@ -136,3 +136,31 @@ def test_agent_loss_recharge():
     b = r['reports']['benchmark_methods']
     assert b['unaware_under_losses']['lower_violation_dc_mwh'] > 0.1
     assert b['loss_aware']['cost_eur'] < b['early_only']['cost_eur']
+
+
+@pytest.mark.parametrize("rate", [0, 1e-20, 1e-12, 0.000099, 0.000101, 0.1])
+def test_standing_loss_against_decimal_integral(rate):
+    from decimal import Decimal, localcontext
+    with localcontext() as ctx:
+        ctx.prec = 70
+        k = Decimal(str(rate))
+        expected = float(Decimal(1000000) * (1 - (-k).exp()))
+    r = plan_recharge([0], [0], [1], [0], capacity_dc_mwh=1e6,
+                      initial_dc_mwh=1e6, discharge_limit_mw=0,
+                      loss_rate_per_hour=[rate])
+    assert r["standing_loss_dc_mwh"] == pytest.approx(expected, rel=1e-12, abs=1e-28)
+
+
+@pytest.mark.parametrize("rate", [1e-20, 1e-12, 0.000099, 0.000101, 0.1])
+def test_forced_loss_against_decimal_integral(rate):
+    from decimal import Decimal, localcontext
+    # An idle inverter with a constant DC auxiliary draw tests the forcing term.
+    r = plan_recharge([0], [0], [1], [0], capacity_dc_mwh=2,
+                      initial_dc_mwh=2, discharge_limit_mw=0,
+                      auxiliary_dc_mw=[1], loss_rate_per_hour=[rate])
+    with localcontext() as ctx:
+        ctx.prec = 70
+        k = Decimal(str(rate))
+        decay = 1 - (-k).exp()
+        expected = float(2 * decay - (1 - decay/k))
+    assert r["standing_loss_dc_mwh"] == pytest.approx(expected, rel=1e-10, abs=1e-28)

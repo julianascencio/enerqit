@@ -782,5 +782,18 @@
       "EIA 2026-12-03 aggregate data",
       "Mercury 2026-12-08 secondary evidence only"
     ]
+  },
+  "loss_accounting_20261211": {
+    "status": "proposed_pr28_update",
+    "selection": "research/loss-accounting-20261211.md",
+    "prior_head": "0df00d146f6626a0a1549f2cbec26a6d4a5d58cb",
+    "completed_partition": "analytic integrated loss reporting with high-precision reference tests",
+    "unprocessed": [
+      "field calibration",
+      "NESO direct source retrieval",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "independent human review"
+    ]
   }
 }

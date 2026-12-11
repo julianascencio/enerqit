@@ -75,6 +75,12 @@ for entry in result['trace']:
     print(entry['tool'], entry['status'])
 b = result['reports']['benchmark_methods']
 assert abs(b['objective_gap_eur']) < 1e-7
+# Numerical stress regression: inventory rounding must not erase the loss report.
+# This tiny quantity has no claimed commercial significance; state precision is unchanged.
+assert np.isclose(b['tiny_loss_regression']['standing_loss_dc_mwh'], 1e-14,
+                  rtol=1e-12, atol=0)
+print('Analytically integrated tiny loss DC MWh:',
+      b['tiny_loss_regression']['standing_loss_dc_mwh'])
 assert abs(b['loss_aware']['cost_eur'] - solution['cost_eur']) < 1e-7
 
 # %%

@@ -222,3 +222,5 @@ Common recharge: :doc:`/common_recharge` documents finite-path information const
 :doc:`/shared_import` documents coordinated recharge and its gross import boundary.
 
 :doc:`/loss_recharge` couples continuous standing losses to recharge optimization; see the dated candidate, physics and independent-validation record in ``research/loss-recharge-20261210.md``.
+
+Standing-loss reporting now uses an analytic integral with independent high-precision regression checks; see :doc:`/loss_recharge` and ``research/loss-accounting-20261211.md``.
