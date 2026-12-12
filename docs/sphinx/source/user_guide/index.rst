@@ -105,3 +105,7 @@ papers and technical sources behind the implementation, see the
    /common_recharge
    /auxiliary_recharge
    /shared_import
+   /loss_recharge
+
+For a common charging commitment with standing losses and auxiliaries, see
+:doc:`/gallery/plot_common_loss_recharge` and :doc:`/common_recharge`.

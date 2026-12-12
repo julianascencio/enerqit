@@ -4,9 +4,12 @@ Recharge between reserve services
 The :doc:`worked example </gallery/plot_reserve_recharge>` extends the documented
 no-recharge reserve replay with least-cost recovery between mandatory services.
 ``plan_recharge`` uses known piecewise-constant AC discharge, permitted import
-limits, elapsed UTC hours and nonnegative scenario EUR/MWh. Usable DC inventory
+limits, elapsed UTC hours and scenario EUR/MWh (signed costs require explicit opt-in). Usable DC inventory
 excludes minimum SOC and other reservations. A terminal lower bound is enforced.
 Charging and mandatory discharge cannot occupy the same interval.
+
+The zero-loss default uses the balance below; :doc:`loss_recharge` extends it with
+continuous standing losses and reserved physical energy.
 
 A sparse linear program minimizes sum(price * charge MW * hours), subject to
 ``state_next = state + eta_charge * charge * hours - discharge * hours / eta_discharge``.
@@ -31,7 +34,7 @@ recorded with versions, fixture hash and trace in the benchmark JSON.
 Reproduce with ``python -m enerqit.recharge_study`` after installing the project
 and ``requirements/agent-study.txt``. See the gallery for source links and figure.
 No forecast training, learned policy or field validation is claimed. Known future
-service and prices, fixed efficiency, no degradation, standby loss, network or
+service and prices, fixed efficiency, no degradation, network or
 ramp constraints limit transfer. Next validate service obligations and connection
 permissions on approved evidence. AI-authored; independent review remains needed.
 

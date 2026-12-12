@@ -231,7 +231,7 @@
       "as_of": "2026-11-11",
       "candidates": [
         {
-          "case": "Türkiye interconnection report",
+          "case": "T\u00fcrkiye interconnection report",
           "date": "2026-11-10",
           "impact": "Secure transfer and regional electricity value",
           "evidence": "Primary analysis, historical trade totals not topology",
@@ -757,5 +757,66 @@
       "forecast uncertainty",
       "degradation"
     ]
+  },
+  "loss_recharge_20261210": {
+    "status": "proposed_contribution",
+    "selection": "research/loss-recharge-20261210.md",
+    "fixture": "enerqit/data/loss_recharge_20261210.json",
+    "base_commit": "9095476eb730e580103bca0a85f8a8b267c5f6fc",
+    "resumed_checkpoint": "2026-12-08",
+    "completed_partition": "continuous proportional-loss recharge implementation and local scientific reference validation",
+    "publication_checkpoint": "See exact-head PR and provider result; not assumed from local work",
+    "unprocessed": [
+      "field calibration",
+      "uncertain auxiliaries",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation"
+    ],
+    "next_source_review": "Refresh changed primary publications only; retain unchanged historical evidence",
+    "candidates": [
+      "Ofgem 2026-12-04 selected backlog",
+      "SECI 2026-12-07 existing monthly audit overlap",
+      "RWE Thor 2026-12-07 missing operating series",
+      "EIA 2026-12-03 aggregate data",
+      "Mercury 2026-12-08 secondary evidence only"
+    ]
+  },
+  "loss_accounting_20261211": {
+    "status": "proposed_pr28_update",
+    "selection": "research/loss-accounting-20261211.md",
+    "prior_head": "0df00d146f6626a0a1549f2cbec26a6d4a5d58cb",
+    "completed_partition": "analytic integrated loss reporting with high-precision reference tests",
+    "unprocessed": [
+      "field calibration",
+      "NESO direct source retrieval",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "independent human review"
+    ]
+  },
+  "common_loss_20261212": {
+    "status": "locally_validated_pr28_batch",
+    "selection": "research/common-loss-20261212.md",
+    "prior_head": "5b619415248b8edf855c83721512cb26875d4acb",
+    "fixture": "enerqit/data/common_loss_20261212.json",
+    "completed_source_partition": "NESO 10 December primary text directly retrieved; publication/event distinction checked",
+    "implementation_partition": "common-path proportional loss and auxiliary coupling",
+    "publication_checkpoint": "See exact-head PR and provider result; local work alone does not advance publication",
+    "unprocessed": [
+      "field calibration",
+      "adaptive information sets",
+      "path and parameter uncertainty",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent human review"
+    ],
+    "completed_partition": "common-path loss/auxiliary coupling with independent scientific tests, actual agent run, benchmarks and gallery",
+    "hashes_sha256": {
+      "enerqit/data/common_loss_20261212.json": "e0e90803456b18cf2f632d1cbf504aaf33d6ca0ca20fdf5a78d6f5a33aa201a5",
+      "benchmarks/results/common-loss-20261212.json": "c81434ffa4211b388284981b002752b137dd4c6e9aa2dafc36ad4fbaa40f6848"
+    }
   }
 }

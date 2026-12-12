@@ -186,3 +186,7 @@ exact terminal obligations; see :doc:`/firm_duration`.
 :doc:`auxiliary_recharge` funds battery DC auxiliaries between mandatory services.
 
 :doc:`/gallery/plot_shared_import` screens recharge feasibility behind shared connections.
+
+:doc:`/gallery/plot_standing_loss_recharge` selects recharge timing under standing losses and identifies infeasible loss-unaware plans.
+
+:doc:`/gallery/plot_common_loss_recharge` commits one loss-aware charging schedule across declared service paths.
