@@ -96,3 +96,5 @@ jobs:
       - run: python -m enerqit.shared_import_study
       - run: python -m pytest tests/test_loss_recharge.py
       - run: python -m enerqit.loss_recharge_study
+      - run: python -m pytest tests/test_common_loss.py
+      - run: python -m enerqit.common_loss_study

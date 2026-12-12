@@ -378,3 +378,5 @@ Firm-duration numerical validation now covers tiny service withdrawals against l
 [Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.
 
 [Standing-loss recharge](docs/examples/plot_standing_loss_recharge.py): continuous-loss physics can change the cheapest feasible import window.
+
+[Loss-aware common recharge](docs/examples/plot_common_loss_recharge.py): one charging commitment across service alternatives, with continuous losses and auxiliaries.

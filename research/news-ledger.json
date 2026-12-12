@@ -795,5 +795,28 @@
       "shared-import loss coupling",
       "independent human review"
     ]
+  },
+  "common_loss_20261212": {
+    "status": "locally_validated_pr28_batch",
+    "selection": "research/common-loss-20261212.md",
+    "prior_head": "5b619415248b8edf855c83721512cb26875d4acb",
+    "fixture": "enerqit/data/common_loss_20261212.json",
+    "completed_source_partition": "NESO 10 December primary text directly retrieved; publication/event distinction checked",
+    "implementation_partition": "common-path proportional loss and auxiliary coupling",
+    "publication_checkpoint": "See exact-head PR and provider result; local work alone does not advance publication",
+    "unprocessed": [
+      "field calibration",
+      "adaptive information sets",
+      "path and parameter uncertainty",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent human review"
+    ],
+    "completed_partition": "common-path loss/auxiliary coupling with independent scientific tests, actual agent run, benchmarks and gallery",
+    "hashes_sha256": {
+      "enerqit/data/common_loss_20261212.json": "e0e90803456b18cf2f632d1cbf504aaf33d6ca0ca20fdf5a78d6f5a33aa201a5",
+      "benchmarks/results/common-loss-20261212.json": "c81434ffa4211b388284981b002752b137dd4c6e9aa2dafc36ad4fbaa40f6848"
+    }
   }
 }

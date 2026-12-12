@@ -224,3 +224,5 @@ Common recharge: :doc:`/common_recharge` documents finite-path information const
 :doc:`/loss_recharge` couples continuous standing losses to recharge optimization; see the dated candidate, physics and independent-validation record in ``research/loss-recharge-20261210.md``.
 
 Standing-loss reporting now uses an analytic integral with independent high-precision regression checks; see :doc:`/loss_recharge` and ``research/loss-accounting-20261211.md``.
+
+:doc:`/common_recharge` now couples standing losses and auxiliaries across service alternatives; candidate/evidence and independent polygon/ODE checks are recorded in ``research/common-loss-20261212.md``.

@@ -8,6 +8,7 @@ from scipy.optimize import linprog
 from scipy.sparse import lil_matrix
 
 from enerqit.recharge import plan_recharge
+from enerqit.standby import _retention_and_exposure, audit_standby_activation
 from enerqit.storage_envelope import ActivationWindow, replay_activation
 
 
@@ -21,6 +22,9 @@ def plan_common_recharge(
     initial_dc_mwh: float,
     discharge_limit_mw: float,
     terminal_dc_mwh: float = 0,
+    auxiliary_dc_mw: Sequence[float] | None = None,
+    loss_rate_per_hour: Sequence[float] | None = None,
+    reserved_dc_mwh: float = 0,
     charge_efficiency: float = 0.9,
     discharge_efficiency: float = 0.9,
 ) -> dict:
@@ -29,7 +33,12 @@ def plan_common_recharge(
     Parameters follow :func:`enerqit.recharge.plan_recharge`: elapsed UTC hours,
     AC MW, usable DC MWh and EUR/AC MWh. Paths contain nonnegative mandatory
     discharge. Charging permission must be zero wherever ANY path discharges.
-    No probabilities, adaptive recourse, standby losses or dispatch authority.
+    Optional aligned auxiliary DC MW, continuous loss rate (1/hour), and
+    inaccessible physical reserve DC MWh follow plan_recharge. These inputs are
+    identical across paths; only mandatory AC discharge varies. Each path has
+    its own inventory, but every path shares exactly the same charging controls.
+    Exact constant-input transitions include losses during charge and service.
+    No probabilities, adaptive recourse or dispatch authority.
     Returns a finite-set guarantee only, not out-of-sample reliability.
     At most 64 paths and 4096 path-interval entries; sparse O(paths*intervals).
     Individual perfect-foresight solutions are reported as optimistic bounds.
@@ -45,6 +54,9 @@ def plan_common_recharge(
         terminal_dc_mwh=terminal_dc_mwh,
         charge_efficiency=charge_efficiency,
         discharge_efficiency=discharge_efficiency,
+        auxiliary_dc_mw=auxiliary_dc_mw,
+        loss_rate_per_hour=loss_rate_per_hour,
+        reserved_dc_mwh=reserved_dc_mwh,
     )
     # Reuse the established input contract and single-path optimistic baseline.
     individual = [plan_recharge(row, charge_limit_mw, hours, price_eur_mwh, **kw) for row in p]
@@ -57,6 +69,9 @@ def plan_common_recharge(
         )
     c, h, price = [np.asarray(v, float) for v in (charge_limit_mw, hours, price_eur_mwh)]
     m, n = p.shape
+    aux = np.zeros(n) if auxiliary_dc_mw is None else np.asarray(auxiliary_dc_mw, float)
+    rate = np.zeros(n) if loss_rate_per_hour is None else np.asarray(loss_rate_per_hour, float)
+    retention, phi = _retention_and_exposure(h, rate)
     count = n + m * (n + 1)
     eq = lil_matrix((m * n, count))
     bounds = list(zip(np.zeros(n), c))
@@ -64,13 +79,13 @@ def plan_common_recharge(
         bounds += [(initial_dc_mwh, initial_dc_mwh)] + [(0, capacity_dc_mwh)] * (n - 1)
         bounds += [(terminal_dc_mwh, capacity_dc_mwh)]
         for t in range(n):
-            eq[j * n + t, t] = -h[t] * charge_efficiency
-            eq[j * n + t, n + j * (n + 1) + t] = -1
+            eq[j * n + t, t] = -phi[t] * charge_efficiency
+            eq[j * n + t, n + j * (n + 1) + t] = -retention[t]
             eq[j * n + t, n + j * (n + 1) + t + 1] = 1
     sol = linprog(
         np.r_[h * price, np.zeros(m * (n + 1))],
         A_eq=eq.tocsr(),
-        b_eq=(-p * h / discharge_efficiency).ravel(),
+        b_eq=(-(p / discharge_efficiency + aux + rate * reserved_dc_mwh) * phi).ravel(),
         bounds=bounds,
         method="highs",
     )
@@ -85,6 +100,7 @@ def plan_common_recharge(
         raise RuntimeError(sol.message)
     q = sol.x[:n]
     audits = []
+    inventories = []
     for j, row in enumerate(p):
         signed = row - q
         case = ActivationWindow(
@@ -97,20 +113,36 @@ def plan_common_recharge(
             charge_efficiency,
             discharge_efficiency,
         )
-        audit = replay_activation(case, signed, initial_dc_mwh)
-        states = np.asarray(audit["energy_dc_mwh"])
+        if np.any(aux) or np.any(rate):
+            audit = audit_standby_activation(
+                case, signed, initial_dc_mwh, aux, rate, reserved_dc_mwh=reserved_dc_mwh
+            )
+            states = np.asarray(audit["requested_usable_dc_mwh"])
+            if max(audit["lower_violation_dc_mwh"], audit["upper_violation_dc_mwh"]) > 1e-7:
+                raise RuntimeError("Common schedule loss-aware audit failed")
+        else:
+            audit = replay_activation(case, signed, initial_dc_mwh)
+            states = np.asarray(audit["energy_dc_mwh"])
         if (
-            audit["missed_discharge_ac_mwh"] > 1e-7
-            or audit["missed_absorption_ac_mwh"] > 1e-7
+            audit.get("missed_discharge_ac_mwh", 0) > 1e-7
+            or audit.get("missed_absorption_ac_mwh", 0) > 1e-7
             or states[-1] < terminal_dc_mwh - 1e-7
-            or not np.allclose(states, sol.x[n + j * (n + 1) : n + (j + 1) * (n + 1)], atol=1e-7)
+            or not np.allclose(states, sol.x[n + j * (n + 1) : n + (j + 1) * (n + 1)],
+                               atol=1e-7, rtol=1e-9)
         ):
             raise RuntimeError("Common schedule physical audit failed")
         audits.append(audit)
+        inventories.append(states.tolist())
+    cost = float(q @ (h * price))
+    if (np.any(q < -1e-7) or np.any(q > c + 1e-7)
+            or not np.isclose(cost, sol.fun, atol=1e-7, rtol=1e-9)):
+        raise RuntimeError("Common schedule purchase audit failed")
     return dict(
         status="optimal",
         charge_mw=q.tolist(),
-        cost_eur=float(q @ (h * price)),
+        cost_eur=cost,
+        purchase_ac_mwh=float(q @ h),
+        energy_dc_mwh=inventories,
         individual=individual,
         audits=audits,
         variables=count,
