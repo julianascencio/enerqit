@@ -1,0 +1,476 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs; no third-party data copied",
+      "start_utc": "2026-12-13T00:00:00Z",
+      "source": "https://www.ercot.com/services/comm/mkt_notices/notices",
+      "source_role": "Operational context only, no calibration",
+      "source_reviewed_utc": "2026-12-13",
+      "source_response_sha256": null,
+      "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "inputs": {
+        "assets": [
+          {
+            "discharge_mw": [
+              0,
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              3,
+              3,
+              0
+            ],
+            "capacity_dc_mwh": 3,
+            "initial_dc_mwh": 0,
+            "discharge_limit_mw": 1,
+            "charge_efficiency": 1,
+            "discharge_efficiency": 1,
+            "loss_rate_per_hour": [
+              0.1,
+              0.1,
+              0.1
+            ]
+          },
+          {
+            "discharge_mw": [
+              0,
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              3,
+              3,
+              0
+            ],
+            "capacity_dc_mwh": 3,
+            "initial_dc_mwh": 0,
+            "discharge_limit_mw": 1,
+            "charge_efficiency": 1,
+            "discharge_efficiency": 1,
+            "loss_rate_per_hour": [
+              0.01,
+              0.01,
+              0.01
+            ]
+          }
+        ],
+        "hours": [
+          1,
+          1,
+          1
+        ],
+        "price_eur_mwh": [
+          1,
+          1,
+          1
+        ],
+        "site_import_mw": [
+          3,
+          1,
+          0
+        ]
+      },
+      "assumptions": "High 10%/1% hourly continuous loss rates are deliberate numerical stress inputs, not typical battery values. Unit efficiencies isolate retention effects. Known simultaneous obligations, not scenario alternatives."
+    },
+    "benchmark_methods": {
+      "shared": {
+        "status": "optimal",
+        "energy_dc_mwh": [
+          [
+            0.0,
+            0.11060922008874584,
+            1.0517091807564762,
+            -1.1102230246251565e-16
+          ],
+          [
+            0.0,
+            1.0151172942587754,
+            1.0050167084168058,
+            0.0
+          ]
+        ],
+        "purchase_ac_mwh": 2.136433180111278,
+        "charge_mw": [
+          [
+            0.1162318400845222,
+            1.0,
+            0.0
+          ],
+          [
+            1.020201340026756,
+            0.0,
+            0.0
+          ]
+        ],
+        "site_charge_mw": [
+          1.1364331801112781,
+          1.0,
+          0.0
+        ],
+        "cost_eur": 2.136433180111278,
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              -0.0,
+              1.1051709180756477,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              0.0,
+              1.0517091807564762,
+              -1.1102230246251565e-16
+            ],
+            "purchase_ac_mwh": 1.1051709180756477,
+            "cost_eur": 1.1051709180756477,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                0.0,
+                1.0517091807564762,
+                -1.1102230246251565e-16
+              ],
+              "lower_violation_dc_mwh": 1.1102230246251565e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.10517091807564763,
+            "variables": 7,
+            "runtime_s": 0.00393424299909384
+          },
+          {
+            "status": "optimal",
+            "charge_mw": [
+              -0.0,
+              1.0100501670841682,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              0.0,
+              1.0050167084168058,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0100501670841682,
+            "cost_eur": 1.0100501670841682,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                0.0,
+                1.0050167084168058,
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.01005016708416806,
+            "variables": 7,
+            "runtime_s": 0.001849951997428434
+          }
+        ],
+        "audits": [
+          {
+            "requested_usable_dc_mwh": [
+              0.0,
+              0.11060922008874584,
+              1.0517091807564762,
+              -1.1102230246251565e-16
+            ],
+            "lower_violation_dc_mwh": 1.1102230246251565e-16,
+            "upper_violation_dc_mwh": 0.0
+          },
+          {
+            "requested_usable_dc_mwh": [
+              0.0,
+              1.0151172942587754,
+              1.0050167084168058,
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0
+          }
+        ],
+        "variables": 14,
+        "runtime_s": 0.00793152000187547
+      },
+      "early_only": {
+        "status": "optimal",
+        "energy_dc_mwh": [
+          [
+            0.0,
+            1.162318400845222,
+            1.0517091807564762,
+            -1.1102230246251565e-16
+          ],
+          [
+            0.0,
+            1.0151172942587754,
+            1.0050167084168058,
+            0.0
+          ]
+        ],
+        "purchase_ac_mwh": 2.241604098186926,
+        "charge_mw": [
+          [
+            1.2214027581601699,
+            -0.0,
+            0.0
+          ],
+          [
+            1.020201340026756,
+            0.0,
+            0.0
+          ]
+        ],
+        "site_charge_mw": [
+          2.241604098186926,
+          0.0,
+          0.0
+        ],
+        "cost_eur": 2.241604098186926,
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              -0.0,
+              1.1051709180756477,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              0.0,
+              1.0517091807564762,
+              -1.1102230246251565e-16
+            ],
+            "purchase_ac_mwh": 1.1051709180756477,
+            "cost_eur": 1.1051709180756477,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                0.0,
+                1.0517091807564762,
+                -1.1102230246251565e-16
+              ],
+              "lower_violation_dc_mwh": 1.1102230246251565e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.10517091807564763,
+            "variables": 7,
+            "runtime_s": 0.0015986960024747532
+          },
+          {
+            "status": "optimal",
+            "charge_mw": [
+              -0.0,
+              1.0100501670841682,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              0.0,
+              1.0050167084168058,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0100501670841682,
+            "cost_eur": 1.0100501670841682,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                0.0,
+                1.0050167084168058,
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.01005016708416806,
+            "variables": 7,
+            "runtime_s": 0.001496793996921042
+          }
+        ],
+        "audits": [
+          {
+            "requested_usable_dc_mwh": [
+              0.0,
+              1.162318400845222,
+              1.0517091807564762,
+              -1.1102230246251565e-16
+            ],
+            "lower_violation_dc_mwh": 1.1102230246251565e-16,
+            "upper_violation_dc_mwh": 0.0
+          },
+          {
+            "requested_usable_dc_mwh": [
+              0.0,
+              1.0151172942587754,
+              1.0050167084168058,
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0
+          }
+        ],
+        "variables": 14,
+        "runtime_s": 0.005144699000084074
+      },
+      "analytic_cost_eur": 2.136433180111278,
+      "gap_eur": 0.0,
+      "independent_site_mw": [
+        0.0,
+        2.115221085159816,
+        0.0
+      ],
+      "independent_cap_violation_mw": 1.115221085159816,
+      "independent_cost_eur": 2.115221085159816,
+      "economics": "Synthetic purchase expense. Independent minima violate the connection cap; their lower expense is not attainable. No revenue or realized savings.",
+      "solver_class": "Classical sparse LP; analytic reference, no quantum/hybrid execution"
+    },
+    "assess_sensitivity": {
+      "late_cap": {
+        "0": {
+          "status": "optimal",
+          "cost_eur": 2.241604098186926,
+          "variables": 14,
+          "runtime_s": 0.004922858002828434
+        },
+        "0.5": {
+          "status": "optimal",
+          "cost_eur": 2.189018639149102,
+          "variables": 14,
+          "runtime_s": 0.005145110000739805
+        },
+        "1": {
+          "status": "optimal",
+          "cost_eur": 2.136433180111278,
+          "variables": 14,
+          "runtime_s": 0.00520250599947758
+        },
+        "2": {
+          "status": "optimal",
+          "cost_eur": 2.116379076317291,
+          "variables": 14,
+          "runtime_s": 0.005027293998864479
+        },
+        "3": {
+          "status": "optimal",
+          "cost_eur": 2.115221085159816,
+          "variables": 14,
+          "runtime_s": 0.005294523001794005
+        }
+      },
+      "scaling": {
+        "2": {
+          "status": "optimal",
+          "cost_eur": 2.136433180111278,
+          "variables": 14,
+          "runtime_s": 0.004950520000420511
+        },
+        "8": {
+          "status": "optimal",
+          "cost_eur": 8.545732720445113,
+          "variables": 56,
+          "runtime_s": 0.017071883001335664
+        },
+        "32": {
+          "status": "optimal",
+          "cost_eur": 34.18293088178044,
+          "variables": 224,
+          "runtime_s": 0.06007092900108546
+        }
+      },
+      "limits": "Deterministic cap sensitivity, not probabilistic uncertainty; identical time grid required."
+    },
+    "prepare_handoff": {
+      "quantum_used": false,
+      "hybrid_used": false,
+      "next_action": "Verify gross import rights, meter boundaries, measured losses and simultaneous obligations.",
+      "limits": "No internal energy transfers, network flows, stochastic service, thermal/ramp/current constraints or dispatch authority."
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "d5c5bbcd15bc1d563d84d625ab892ff68cdce7eea82047d2379eac0c0ffd29ae",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "3.1.2",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "requested_revision": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "vcs": "git"
+    }
+  }
+}

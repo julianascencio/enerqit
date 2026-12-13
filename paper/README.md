@@ -177,3 +177,5 @@ Shared import adds aggregate charging inequalities to asset inventory LPs. Accou
 Standing-loss recharge uses the existing exact standby transition in a sparse LP. Independent matrix-exponential vertex enumeration and ODE integration check physical feasibility and optimality; no quantum method is needed. See `docs/sphinx/source/loss_recharge.rst`.
 
 Common-path recharge now reuses the exact standing-loss transition with shared controls. A separate state-eliminated polygon reference and continuous ODE integration validate optimality/feasibility; see `docs/sphinx/source/common_recharge.rst`.
+
+Shared-import optimization now includes per-asset continuous losses, auxiliaries and inaccessible reserve. Exact transitions and independent threshold/ODE references are described in `docs/sphinx/source/shared_import.rst`.

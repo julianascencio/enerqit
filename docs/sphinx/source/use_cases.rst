@@ -190,3 +190,5 @@ exact terminal obligations; see :doc:`/firm_duration`.
 :doc:`/gallery/plot_standing_loss_recharge` selects recharge timing under standing losses and identifies infeasible loss-unaware plans.
 
 :doc:`/gallery/plot_common_loss_recharge` commits one loss-aware charging schedule across declared service paths.
+
+:doc:`/gallery/plot_shared_loss_recharge` coordinates heterogeneous losses behind a gross import cap.

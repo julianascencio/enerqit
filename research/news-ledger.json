@@ -818,5 +818,26 @@
       "enerqit/data/common_loss_20261212.json": "e0e90803456b18cf2f632d1cbf504aaf33d6ca0ca20fdf5a78d6f5a33aa201a5",
       "benchmarks/results/common-loss-20261212.json": "c81434ffa4211b388284981b002752b137dd4c6e9aa2dafc36ad4fbaa40f6848"
     }
+  },
+  "shared_loss_20261213": {
+    "status": "locally_validated_pr28_batch",
+    "prior_head": "515a447c490dae5497e3d047d491cebfb506cd28",
+    "selection": "research/shared-loss-20261213.md",
+    "fixture": "enerqit/data/shared_loss_20261213.json",
+    "partition": "shared-import losses and auxiliaries",
+    "unprocessed": [
+      "field calibration",
+      "net connection flows",
+      "uncertain auxiliaries",
+      "adaptive information sets",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "Exact head and CI in PR/provider result; do not infer publication from local work",
+    "hashes_sha256": {
+      "enerqit/data/shared_loss_20261213.json": "d5c5bbcd15bc1d563d84d625ab892ff68cdce7eea82047d2379eac0c0ffd29ae",
+      "benchmarks/results/shared-loss-20261213.json": "6cc01f9151a5d648fa9bef0f2cc44160a717d8b3ec9bf6b05d925789c5584fb2"
+    }
   }
 }

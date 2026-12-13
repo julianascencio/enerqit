@@ -109,3 +109,5 @@ papers and technical sources behind the implementation, see the
 
 For a common charging commitment with standing losses and auxiliaries, see
 :doc:`/gallery/plot_common_loss_recharge` and :doc:`/common_recharge`.
+
+See :doc:`/gallery/plot_shared_loss_recharge` for loss-aware portfolio charging.
