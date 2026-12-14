@@ -281,3 +281,5 @@ See :doc:`loss_recharge` for ``plan_recharge`` continuous loss rates, reserved-e
 See :doc:`common_recharge` for ``plan_common_recharge`` optional loss/auxiliary/reserve inputs and path inventory outputs.
 
 See :doc:`shared_import` for per-asset loss/auxiliary/reserve inputs and inventory outputs.
+
+``plan_common_recharge`` accepts mutually exclusive shared or per-path auxiliary profiles; see :doc:`common_recharge`.

@@ -179,3 +179,5 @@ Standing-loss recharge uses the existing exact standby transition in a sparse LP
 Common-path recharge now reuses the exact standing-loss transition with shared controls. A separate state-eliminated polygon reference and continuous ODE integration validate optimality/feasibility; see `docs/sphinx/source/common_recharge.rst`.
 
 Shared-import optimization now includes per-asset continuous losses, auxiliaries and inaccessible reserve. Exact transitions and independent threshold/ODE references are described in `docs/sphinx/source/shared_import.rst`.
+
+Common recharge accepts jointly declared service/auxiliary scenarios. Both upper and lower inventory constraints matter; see `docs/sphinx/source/common_recharge.rst`.

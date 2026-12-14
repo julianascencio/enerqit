@@ -382,3 +382,5 @@ Firm-duration numerical validation now covers tiny service withdrawals against l
 [Loss-aware common recharge](docs/examples/plot_common_loss_recharge.py): one charging commitment across service alternatives, with continuous losses and auxiliaries.
 
 [Loss-aware shared import](docs/examples/plot_shared_loss_recharge.py): allocate scarce charging capacity among batteries with different losses.
+
+[Auxiliary scenario recharge](docs/examples/plot_auxiliary_paths.py): protect against depletion and overflow under alternative DC auxiliary profiles.

@@ -839,5 +839,23 @@
       "enerqit/data/shared_loss_20261213.json": "d5c5bbcd15bc1d563d84d625ab892ff68cdce7eea82047d2379eac0c0ffd29ae",
       "benchmarks/results/shared-loss-20261213.json": "6cc01f9151a5d648fa9bef0f2cc44160a717d8b3ec9bf6b05d925789c5584fb2"
     }
+  },
+  "auxiliary_paths_20261214": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "f63dec3b1ee3829fb3af3c4897f4b60298ccda91",
+    "selection": "research/auxiliary-paths-20261214.md",
+    "fixture": "enerqit/data/auxiliary_paths_20261214.json",
+    "partition": "finite joint auxiliary/service scenarios",
+    "unprocessed": [
+      "measured auxiliary calibration",
+      "adaptive information sets",
+      "arbitrary parameter uncertainty",
+      "net connection/internal sharing",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent review",
+      "Pacifico issuer full-source retrieval"
+    ],
+    "publication_checkpoint": "Exact head and CI in PR/provider result, not inferred from local completion"
   }
 }

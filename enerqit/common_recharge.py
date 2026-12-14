@@ -23,6 +23,7 @@ def plan_common_recharge(
     discharge_limit_mw: float,
     terminal_dc_mwh: float = 0,
     auxiliary_dc_mw: Sequence[float] | None = None,
+    auxiliary_paths_dc_mw: Sequence[Sequence[float]] | None = None,
     loss_rate_per_hour: Sequence[float] | None = None,
     reserved_dc_mwh: float = 0,
     charge_efficiency: float = 0.9,
@@ -35,7 +36,11 @@ def plan_common_recharge(
     discharge. Charging permission must be zero wherever ANY path discharges.
     Optional aligned auxiliary DC MW, continuous loss rate (1/hour), and
     inaccessible physical reserve DC MWh follow plan_recharge. These inputs are
-    identical across paths; only mandatory AC discharge varies. Each path has
+    identical across paths by default. Alternatively auxiliary_paths_dc_mw
+    supplies one aligned auxiliary row per service path, jointly specifying that
+    scenario. It is mutually exclusive with auxiliary_dc_mw. Rates and reserve
+    remain common. All declared scenario inventories must satisfy both bounds;
+    largest auxiliaries alone need not protect against overflow in another path. Each path has
     its own inventory, but every path shares exactly the same charging controls.
     Exact constant-input transitions include losses during charge and service.
     No probabilities, adaptive recourse or dispatch authority.
@@ -47,6 +52,17 @@ def plan_common_recharge(
     p = np.asarray(paths_mw, float)
     if p.ndim != 2 or not 1 <= p.shape[0] <= 64 or not 1 <= p.size <= 4096:
         raise ValueError("Expected 1..64 paths and at most 4096 entries")
+    if auxiliary_paths_dc_mw is not None:
+        if auxiliary_dc_mw is not None:
+            raise ValueError("Specify shared auxiliaries or per-path auxiliaries, not both")
+        aux_paths = np.asarray(auxiliary_paths_dc_mw, float)
+        if aux_paths.shape != p.shape:
+            raise ValueError("Auxiliary paths must match service path shape")
+    else:
+        shared_aux = np.zeros(p.shape[1]) if auxiliary_dc_mw is None else np.asarray(auxiliary_dc_mw, float)
+        if shared_aux.shape != (p.shape[1],):
+            raise ValueError("Shared auxiliaries must be aligned")
+        aux_paths = np.broadcast_to(shared_aux, p.shape)
     kw = dict(
         capacity_dc_mwh=capacity_dc_mwh,
         initial_dc_mwh=initial_dc_mwh,
@@ -54,12 +70,12 @@ def plan_common_recharge(
         terminal_dc_mwh=terminal_dc_mwh,
         charge_efficiency=charge_efficiency,
         discharge_efficiency=discharge_efficiency,
-        auxiliary_dc_mw=auxiliary_dc_mw,
         loss_rate_per_hour=loss_rate_per_hour,
         reserved_dc_mwh=reserved_dc_mwh,
     )
     # Reuse the established input contract and single-path optimistic baseline.
-    individual = [plan_recharge(row, charge_limit_mw, hours, price_eur_mwh, **kw) for row in p]
+    individual = [plan_recharge(row, charge_limit_mw, hours, price_eur_mwh,
+                                auxiliary_dc_mw=aux_paths[j], **kw) for j, row in enumerate(p)]
     if any(r["status"] != "optimal" for r in individual):
         return dict(
             status="infeasible",
@@ -69,7 +85,6 @@ def plan_common_recharge(
         )
     c, h, price = [np.asarray(v, float) for v in (charge_limit_mw, hours, price_eur_mwh)]
     m, n = p.shape
-    aux = np.zeros(n) if auxiliary_dc_mw is None else np.asarray(auxiliary_dc_mw, float)
     rate = np.zeros(n) if loss_rate_per_hour is None else np.asarray(loss_rate_per_hour, float)
     retention, phi = _retention_and_exposure(h, rate)
     count = n + m * (n + 1)
@@ -85,7 +100,7 @@ def plan_common_recharge(
     sol = linprog(
         np.r_[h * price, np.zeros(m * (n + 1))],
         A_eq=eq.tocsr(),
-        b_eq=(-(p / discharge_efficiency + aux + rate * reserved_dc_mwh) * phi).ravel(),
+        b_eq=(-(p / discharge_efficiency + aux_paths + rate * reserved_dc_mwh) * phi).ravel(),
         bounds=bounds,
         method="highs",
     )
@@ -102,6 +117,7 @@ def plan_common_recharge(
     audits = []
     inventories = []
     for j, row in enumerate(p):
+        aux = aux_paths[j]
         signed = row - q
         case = ActivationWindow(
             signed,

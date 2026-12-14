@@ -228,3 +228,5 @@ Standing-loss reporting now uses an analytic integral with independent high-prec
 :doc:`/common_recharge` now couples standing losses and auxiliaries across service alternatives; candidate/evidence and independent polygon/ODE checks are recorded in ``research/common-loss-20261212.md``.
 
 Shared-import loss coupling and independent analytic/ODE validation: see :doc:`/shared_import` and ``research/shared-loss-20261213.md``.
+
+Auxiliary scenarios and independent feasible-intersection/ODE references: :doc:`/common_recharge`, ``research/auxiliary-paths-20261214.md``.

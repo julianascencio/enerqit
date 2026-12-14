@@ -14,8 +14,10 @@ For path j and interval t, with elapsed UTC duration h:
 
 Here a is auxiliary DC MW, k is a continuous loss rate (1/hour), R is an
 inaccessible physical DC reserve, and phi=(1-exp(-k*h))/k (h when k=0).
-Rates and auxiliaries are aligned, known and identical across paths. Only service
-discharge varies. These optional inputs default to zero, preserving the original
+Rates are aligned, known and common. Auxiliaries default to a shared profile;
+optional ``auxiliary_paths_dc_mw`` pairs one auxiliary profile with each service
+path, mutually exclusive with ``auxiliary_dc_mw``. Both inventory bounds apply
+to every joint scenario. These optional inputs default to zero, preserving the original
 lossless model. Losses apply during charging too. Capacity/initial/terminal
 inventory exclude R; its losses still require replenishment. Constant forcing
 makes each interval monotone, so endpoint constraints suffice.
@@ -30,7 +32,7 @@ No expected-cost claim is possible without justified path probabilities.
 
 Units are AC MW, DC MWh, hours and EUR/AC MWh. Terminal surplus has no sale or
 salvage credit. Negative prices, simultaneous charge/discharge, uncertain loss
-profiles, adaptive feedback and unseen paths are excluded. Unit efficiency in the gallery
+rates, adaptive feedback and unseen paths are excluded. Unit efficiency in the gallery
 is an illustrative assumption, not measured performance; nonunit conversion is
 tested. No quantum advantage is claimed. Operator validation remains necessary.
 
@@ -50,3 +52,16 @@ violations. Twelve seeded matrix-exponential polygon references independently
 check optimality, and ODE integration checks every path within each interval.
 Individual feasibility is insufficient: the shared feasible intersection can
 be empty. See ``research/common-loss-20261212.md`` and the dated benchmark.
+
+Auxiliary scenario uncertainty
+-------------------------------------
+
+:doc:`/gallery/plot_auxiliary_paths` shows why a high-consumption scenario alone
+is insufficient: low consumption can exceed capacity with the same charging
+commitment. In the synthetic example, EUR48 purchases feasibility for both
+scenarios versus an infeasible EUR40 nominal plan. At 1.1 DC MWh capacity both
+individual optima exist but their shared feasible intersection is empty.
+The API checks auxiliary matrix shape and each row's finite/nonnegative bounds
+through the existing single-path contract. This is a declared joint-scenario
+guarantee, not a probability or arbitrary combination guarantee. See
+``research/auxiliary-paths-20261214.md`` for independent validation and provenance.
