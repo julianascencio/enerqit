@@ -194,3 +194,5 @@ exact terminal obligations; see :doc:`/firm_duration`.
 :doc:`/gallery/plot_shared_loss_recharge` coordinates heterogeneous losses behind a gross import cap.
 
 :doc:`/gallery/plot_auxiliary_paths` protects both energy bounds under auxiliary scenarios.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.

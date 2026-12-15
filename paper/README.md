@@ -181,3 +181,5 @@ Common-path recharge now reuses the exact standing-loss transition with shared c
 Shared-import optimization now includes per-asset continuous losses, auxiliaries and inaccessible reserve. Exact transitions and independent threshold/ODE references are described in `docs/sphinx/source/shared_import.rst`.
 
 Common recharge accepts jointly declared service/auxiliary scenarios. Both upper and lower inventory constraints matter; see `docs/sphinx/source/common_recharge.rst`.
+
+Finite retention scenarios: `enerqit.common_recharge`, independent matrix-exponential/ODE references, `research/loss-paths-20261215.md`.

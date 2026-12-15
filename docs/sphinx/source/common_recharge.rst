@@ -10,11 +10,11 @@ For path j and interval t, with elapsed UTC duration h:
 
 .. math::
 
-   s_{j,t+1}=e^{-k_t h_t}s_{j,t}+\phi_t(\eta_c q_t-d_{j,t}/\eta_d-a_t-k_tR).
+   s_{j,t+1}=e^{-k_{j,t} h_t}s_{j,t}+\phi_{j,t}(\eta_c q_t-d_{j,t}/\eta_d-a_{j,t}-k_{j,t}R).
 
 Here a is auxiliary DC MW, k is a continuous loss rate (1/hour), R is an
 inaccessible physical DC reserve, and phi=(1-exp(-k*h))/k (h when k=0).
-Rates are aligned, known and common. Auxiliaries default to a shared profile;
+Rates default to aligned known common values; optional paired rate rows are described below. Auxiliaries default to a shared profile;
 optional ``auxiliary_paths_dc_mw`` pairs one auxiliary profile with each service
 path, mutually exclusive with ``auxiliary_dc_mw``. Both inventory bounds apply
 to every joint scenario. These optional inputs default to zero, preserving the original
@@ -31,7 +31,7 @@ are optimistic information-relaxed bounds, not implementable common policies.
 No expected-cost claim is possible without justified path probabilities.
 
 Units are AC MW, DC MWh, hours and EUR/AC MWh. Terminal surplus has no sale or
-salvage credit. Negative prices, simultaneous charge/discharge, uncertain loss
+salvage credit. Negative prices, simultaneous charge/discharge, unseen loss
 rates, adaptive feedback and unseen paths are excluded. Unit efficiency in the gallery
 is an illustrative assumption, not measured performance; nonunit conversion is
 tested. No quantum advantage is claimed. Operator validation remains necessary.
@@ -65,3 +65,13 @@ The API checks auxiliary matrix shape and each row's finite/nonnegative bounds
 through the existing single-path contract. This is a declared joint-scenario
 guarantee, not a probability or arbitrary combination guarantee. See
 ``research/auxiliary-paths-20261214.md`` for independent validation and provenance.
+
+Uncertain retention
+-------------------
+
+``loss_rate_paths_per_hour`` accepts one constant-rate-per-interval row per
+service scenario, in 1/hour. It is mutually exclusive with shared
+``loss_rate_per_hour``. Pair rows with auxiliary scenarios where appropriate;
+this does not generate arbitrary cross-combinations. Each row has its own
+exact transition and physical audit. Efficiencies and reserve remain common.
+See :doc:`/gallery/plot_loss_paths` for the low-loss overflow counterexample.

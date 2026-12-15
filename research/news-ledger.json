@@ -857,5 +857,21 @@
       "Pacifico issuer full-source retrieval"
     ],
     "publication_checkpoint": "Exact head and CI in PR/provider result, not inferred from local completion"
+  },
+  "loss_paths_20261215": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "aa9616ed9d7ba71e16959cdfcf01139f1242dfe7",
+    "record": "research/loss-paths-20261215.md",
+    "completed_partition": "finite paired retention/service/auxiliary paths",
+    "unprocessed": [
+      "measured calibration",
+      "arbitrary efficiency/reserve uncertainty",
+      "adaptive information sets",
+      "net connection/internal sharing",
+      "thermal/ramp/current constraints",
+      "Innergex full release retrieval",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA only"
   }
 }

@@ -230,3 +230,5 @@ Standing-loss reporting now uses an analytic integral with independent high-prec
 Shared-import loss coupling and independent analytic/ODE validation: see :doc:`/shared_import` and ``research/shared-loss-20261213.md``.
 
 Auxiliary scenarios and independent feasible-intersection/ODE references: :doc:`/common_recharge`, ``research/auxiliary-paths-20261214.md``.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.

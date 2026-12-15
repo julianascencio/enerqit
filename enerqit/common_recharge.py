@@ -25,6 +25,7 @@ def plan_common_recharge(
     auxiliary_dc_mw: Sequence[float] | None = None,
     auxiliary_paths_dc_mw: Sequence[Sequence[float]] | None = None,
     loss_rate_per_hour: Sequence[float] | None = None,
+    loss_rate_paths_per_hour: Sequence[Sequence[float]] | None = None,
     reserved_dc_mwh: float = 0,
     charge_efficiency: float = 0.9,
     discharge_efficiency: float = 0.9,
@@ -38,8 +39,9 @@ def plan_common_recharge(
     inaccessible physical reserve DC MWh follow plan_recharge. These inputs are
     identical across paths by default. Alternatively auxiliary_paths_dc_mw
     supplies one aligned auxiliary row per service path, jointly specifying that
-    scenario. It is mutually exclusive with auxiliary_dc_mw. Rates and reserve
-    remain common. All declared scenario inventories must satisfy both bounds;
+    scenario. It is mutually exclusive with auxiliary_dc_mw. Similarly,
+    loss_rate_paths_per_hour supplies paired rate rows, mutually exclusive with
+    loss_rate_per_hour. Reserve and efficiencies remain common. All declared scenario inventories must satisfy both bounds;
     largest auxiliaries alone need not protect against overflow in another path. Each path has
     its own inventory, but every path shares exactly the same charging controls.
     Exact constant-input transitions include losses during charge and service.
@@ -63,6 +65,17 @@ def plan_common_recharge(
         if shared_aux.shape != (p.shape[1],):
             raise ValueError("Shared auxiliaries must be aligned")
         aux_paths = np.broadcast_to(shared_aux, p.shape)
+    if loss_rate_paths_per_hour is not None:
+        if loss_rate_per_hour is not None:
+            raise ValueError("Specify shared loss rates or per-path rates, not both")
+        rates = np.asarray(loss_rate_paths_per_hour, float)
+        if rates.shape != p.shape:
+            raise ValueError("Loss-rate paths must match service path shape")
+    else:
+        shared_rate = np.zeros(p.shape[1]) if loss_rate_per_hour is None else np.asarray(loss_rate_per_hour, float)
+        if shared_rate.shape != (p.shape[1],):
+            raise ValueError("Shared loss rates must be aligned")
+        rates = np.broadcast_to(shared_rate, p.shape)
     kw = dict(
         capacity_dc_mwh=capacity_dc_mwh,
         initial_dc_mwh=initial_dc_mwh,
@@ -70,12 +83,11 @@ def plan_common_recharge(
         terminal_dc_mwh=terminal_dc_mwh,
         charge_efficiency=charge_efficiency,
         discharge_efficiency=discharge_efficiency,
-        loss_rate_per_hour=loss_rate_per_hour,
         reserved_dc_mwh=reserved_dc_mwh,
     )
     # Reuse the established input contract and single-path optimistic baseline.
     individual = [plan_recharge(row, charge_limit_mw, hours, price_eur_mwh,
-                                auxiliary_dc_mw=aux_paths[j], **kw) for j, row in enumerate(p)]
+                                auxiliary_dc_mw=aux_paths[j], loss_rate_per_hour=rates[j], **kw) for j, row in enumerate(p)]
     if any(r["status"] != "optimal" for r in individual):
         return dict(
             status="infeasible",
@@ -85,8 +97,9 @@ def plan_common_recharge(
         )
     c, h, price = [np.asarray(v, float) for v in (charge_limit_mw, hours, price_eur_mwh)]
     m, n = p.shape
-    rate = np.zeros(n) if loss_rate_per_hour is None else np.asarray(loss_rate_per_hour, float)
-    retention, phi = _retention_and_exposure(h, rate)
+    transitions = [_retention_and_exposure(h, rate) for rate in rates]
+    retention = np.asarray([x[0] for x in transitions])
+    phi = np.asarray([x[1] for x in transitions])
     count = n + m * (n + 1)
     eq = lil_matrix((m * n, count))
     bounds = list(zip(np.zeros(n), c))
@@ -94,13 +107,13 @@ def plan_common_recharge(
         bounds += [(initial_dc_mwh, initial_dc_mwh)] + [(0, capacity_dc_mwh)] * (n - 1)
         bounds += [(terminal_dc_mwh, capacity_dc_mwh)]
         for t in range(n):
-            eq[j * n + t, t] = -phi[t] * charge_efficiency
-            eq[j * n + t, n + j * (n + 1) + t] = -retention[t]
+            eq[j * n + t, t] = -phi[j, t] * charge_efficiency
+            eq[j * n + t, n + j * (n + 1) + t] = -retention[j, t]
             eq[j * n + t, n + j * (n + 1) + t + 1] = 1
     sol = linprog(
         np.r_[h * price, np.zeros(m * (n + 1))],
         A_eq=eq.tocsr(),
-        b_eq=(-(p / discharge_efficiency + aux_paths + rate * reserved_dc_mwh) * phi).ravel(),
+        b_eq=(-(p / discharge_efficiency + aux_paths + rates * reserved_dc_mwh) * phi).ravel(),
         bounds=bounds,
         method="highs",
     )
@@ -118,6 +131,7 @@ def plan_common_recharge(
     inventories = []
     for j, row in enumerate(p):
         aux = aux_paths[j]
+        rate = rates[j]
         signed = row - q
         case = ActivationWindow(
             signed,

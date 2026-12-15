@@ -102,3 +102,5 @@ jobs:
       - run: python -m enerqit.shared_loss_study
       - run: python -m pytest tests/test_auxiliary_paths.py
       - run: python -m enerqit.auxiliary_paths_study
+      - run: python -m pytest tests/test_loss_paths.py
+      - run: python -m enerqit.loss_paths_study

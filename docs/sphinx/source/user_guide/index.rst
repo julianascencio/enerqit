@@ -113,3 +113,5 @@ For a common charging commitment with standing losses and auxiliaries, see
 See :doc:`/gallery/plot_shared_loss_recharge` for loss-aware portfolio charging.
 
 See :doc:`/gallery/plot_auxiliary_paths` for uncertain auxiliary demand.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.

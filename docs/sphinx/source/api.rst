@@ -283,3 +283,5 @@ See :doc:`common_recharge` for ``plan_common_recharge`` optional loss/auxiliary/
 See :doc:`shared_import` for per-asset loss/auxiliary/reserve inputs and inventory outputs.
 
 ``plan_common_recharge`` accepts mutually exclusive shared or per-path auxiliary profiles; see :doc:`common_recharge`.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.

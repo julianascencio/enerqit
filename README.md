@@ -384,3 +384,5 @@ Firm-duration numerical validation now covers tiny service withdrawals against l
 [Loss-aware shared import](docs/examples/plot_shared_loss_recharge.py): allocate scarce charging capacity among batteries with different losses.
 
 [Auxiliary scenario recharge](docs/examples/plot_auxiliary_paths.py): protect against depletion and overflow under alternative DC auxiliary profiles.
+
+Finite retention scenarios: [offline gallery](docs/examples/plot_loss_paths.py); research and validation in `research/loss-paths-20261215.md`.
