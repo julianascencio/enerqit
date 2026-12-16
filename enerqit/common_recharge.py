@@ -26,6 +26,8 @@ def plan_common_recharge(
     auxiliary_paths_dc_mw: Sequence[Sequence[float]] | None = None,
     loss_rate_per_hour: Sequence[float] | None = None,
     loss_rate_paths_per_hour: Sequence[Sequence[float]] | None = None,
+    charge_step_limit_mw: Sequence[float] | None = None,
+    previous_charge_mw: float = 0,
     reserved_dc_mwh: float = 0,
     charge_efficiency: float = 0.9,
     discharge_efficiency: float = 0.9,
@@ -45,6 +47,11 @@ def plan_common_recharge(
     largest auxiliaries alone need not protect against overflow in another path. Each path has
     its own inventory, but every path shares exactly the same charging controls.
     Exact constant-input transitions include losses during charge and service.
+    Optional charge_step_limit_mw[t] bounds abs(q[t]-q[t-1]), with
+    q[-1]=previous_charge_mw. Units are MW per boundary, NOT MW/hour.
+    No post-horizon transition is imposed. These are discrete charging-setpoint
+    limits, not continuous slew dynamics or limits on net discharge changes.
+    Individual solutions relax these limits as well as common-control constraints.
     No probabilities, adaptive recourse or dispatch authority.
     Returns a finite-set guarantee only, not out-of-sample reliability.
     At most 64 paths and 4096 path-interval entries; sparse O(paths*intervals).
@@ -54,6 +61,15 @@ def plan_common_recharge(
     p = np.asarray(paths_mw, float)
     if p.ndim != 2 or not 1 <= p.shape[0] <= 64 or not 1 <= p.size <= 4096:
         raise ValueError("Expected 1..64 paths and at most 4096 entries")
+    if not np.isfinite(previous_charge_mw) or not 0 <= previous_charge_mw <= 1e6:
+        raise ValueError("Previous charge must be finite within 0..1e6 MW")
+    step = None if charge_step_limit_mw is None else np.asarray(charge_step_limit_mw, float)
+    if step is None:
+        if previous_charge_mw != 0:
+            raise ValueError("Previous charge requires step limits")
+    elif (step.shape != (p.shape[1],) or not np.isfinite(step).all()
+          or np.any(step < 0) or np.any(step > 1e6)):
+        raise ValueError("Step limits must be aligned finite MW within 0..1e6")
     if auxiliary_paths_dc_mw is not None:
         if auxiliary_dc_mw is not None:
             raise ValueError("Specify shared auxiliaries or per-path auxiliaries, not both")
@@ -110,9 +126,22 @@ def plan_common_recharge(
             eq[j * n + t, t] = -phi[j, t] * charge_efficiency
             eq[j * n + t, n + j * (n + 1) + t] = -retention[j, t]
             eq[j * n + t, n + j * (n + 1) + t + 1] = 1
+    ub = rhs = None
+    if step is not None:
+        ub = lil_matrix((2*n, count))
+        rhs = np.repeat(step, 2)
+        for t in range(n):
+            ub[2*t, t], ub[2*t+1, t] = 1, -1
+            if t:
+                ub[2*t, t-1], ub[2*t+1, t-1] = -1, 1
+            else:
+                rhs[0] += previous_charge_mw
+                rhs[1] -= previous_charge_mw
+        ub = ub.tocsr()
     sol = linprog(
         np.r_[h * price, np.zeros(m * (n + 1))],
         A_eq=eq.tocsr(),
+        A_ub=ub, b_ub=rhs,
         b_eq=(-(p / discharge_efficiency + aux_paths + rates * reserved_dc_mwh) * phi).ravel(),
         bounds=bounds,
         method="highs",
@@ -127,6 +156,8 @@ def plan_common_recharge(
     if not sol.success:
         raise RuntimeError(sol.message)
     q = sol.x[:n]
+    if step is not None and np.any(np.abs(np.diff(np.r_[previous_charge_mw, q])) > step + 1e-7):
+        raise RuntimeError("Charging setpoint step audit failed")
     audits = []
     inventories = []
     for j, row in enumerate(p):

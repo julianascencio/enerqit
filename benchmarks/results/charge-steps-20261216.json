@@ -1,0 +1,397 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs, no third-party observations copied",
+      "start_utc": "2026-12-16T00:00:00Z",
+      "source": "https://www.nib.int/news/nib-finances-battery-energy-storage-systems-in-denmark",
+      "source_publication_date": "2026-12-14",
+      "source_event_date": "2026-12-11",
+      "source_role": "Financing context only; loan record dated 11 December; no operating limits inferred",
+      "source_response_sha256": null,
+      "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "inputs": {
+        "paths_mw": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "charge_limit_mw": [
+          2,
+          2,
+          0
+        ],
+        "hours": [
+          1,
+          1,
+          1
+        ],
+        "price_eur_mwh": [
+          10,
+          100,
+          0
+        ],
+        "capacity_dc_mwh": 2,
+        "initial_dc_mwh": 0,
+        "discharge_limit_mw": 1,
+        "charge_efficiency": 1,
+        "discharge_efficiency": 1,
+        "charge_step_limit_mw": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "benchmark_methods": {
+      "constrained": {
+        "status": "optimal",
+        "charge_mw": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "cost_eur": 55.0,
+        "purchase_ac_mwh": 1.0,
+        "energy_dc_mwh": [
+          [
+            0.0,
+            0.5,
+            1.0,
+            0.0
+          ]
+        ],
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0,
+            "cost_eur": 10.0,
+            "audit": {
+              "actual_ac_mw": [
+                -1.0,
+                0.0,
+                1.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.0,
+                1.0,
+                0.0
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.0,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 7,
+            "runtime_s": 0.0053106260020285845
+          }
+        ],
+        "audits": [
+          {
+            "actual_ac_mw": [
+              -0.5,
+              -0.5,
+              1.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              0.5,
+              1.0,
+              0.0
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.0,
+            "max_balance_residual_mwh": 0.0
+          }
+        ],
+        "variables": 7,
+        "runtime_s": 0.007878699994762428
+      },
+      "unconstrained": {
+        "status": "optimal",
+        "charge_mw": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "cost_eur": 10.0,
+        "purchase_ac_mwh": 1.0,
+        "energy_dc_mwh": [
+          [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0,
+            "cost_eur": 10.0,
+            "audit": {
+              "actual_ac_mw": [
+                -1.0,
+                0.0,
+                1.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.0,
+                1.0,
+                0.0
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.0,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 7,
+            "runtime_s": 0.0019181660027243197
+          }
+        ],
+        "audits": [
+          {
+            "actual_ac_mw": [
+              -1.0,
+              0.0,
+              1.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.0,
+            "max_balance_residual_mwh": 0.0
+          }
+        ],
+        "variables": 7,
+        "runtime_s": 0.003801818995270878
+      },
+      "unconstrained_step_violation_mw": 0.5,
+      "analytic_cost_eur": 55.0,
+      "gap_eur": 0.0,
+      "infeasible": {
+        "status": "infeasible",
+        "reason": "no_common_schedule",
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0,
+            "cost_eur": 10.0,
+            "audit": {
+              "actual_ac_mw": [
+                -1.0,
+                0.0,
+                1.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.0,
+                1.0,
+                0.0
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.0,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 7,
+            "runtime_s": 0.001949495002918411
+          }
+        ],
+        "runtime_s": 0.003495819000818301
+      },
+      "economics": "EUR45 additional modeled purchase to satisfy discrete charging limits; not revenue or realized savings.",
+      "methods": "Classical sparse LP and independent polygon-vertex reference; no quantum-inspired/hybrid execution."
+    },
+    "assess_sensitivity": {
+      "step": {
+        "0": {
+          "status": "infeasible",
+          "runtime_s": 0.00300741899991408
+        },
+        "0.49": {
+          "status": "infeasible",
+          "runtime_s": 0.0036904380031046458
+        },
+        "0.5": {
+          "status": "optimal",
+          "cost_eur": 55.0,
+          "variables": 7,
+          "runtime_s": 0.004407950000313576
+        },
+        "0.75": {
+          "status": "optimal",
+          "cost_eur": 32.5,
+          "variables": 7,
+          "runtime_s": 0.0036041260027559474
+        },
+        "1": {
+          "status": "optimal",
+          "cost_eur": 10.0,
+          "variables": 7,
+          "runtime_s": 0.004404785999213345
+        },
+        "2": {
+          "status": "optimal",
+          "cost_eur": 10.0,
+          "variables": 7,
+          "runtime_s": 0.0033808119987952523
+        }
+      },
+      "scaling": {
+        "1": {
+          "status": "optimal",
+          "cost_eur": 55.0,
+          "variables": 7,
+          "runtime_s": 0.003384026997082401
+        },
+        "8": {
+          "status": "optimal",
+          "cost_eur": 55.0,
+          "variables": 35,
+          "runtime_s": 0.016601208000793122
+        },
+        "64": {
+          "status": "optimal",
+          "cost_eur": 55.0,
+          "variables": 259,
+          "runtime_s": 0.12039464300323743
+        }
+      },
+      "limits": "Duplicate paths for scaling only; one timing each, no general speed claim."
+    },
+    "prepare_handoff": {
+      "next_action": "Obtain actual controller transition limits, verify time semantics and test continuous net-power response separately.",
+      "execution_authorized": false
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "a12a96f403e8021995c191535cd57bd8fd016f3e53b8b81f0b997d55cb6f17c3",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "requested_revision": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "vcs": "git"
+    }
+  }
+}

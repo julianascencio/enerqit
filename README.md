@@ -386,3 +386,5 @@ Firm-duration numerical validation now covers tiny service withdrawals against l
 [Auxiliary scenario recharge](docs/examples/plot_auxiliary_paths.py): protect against depletion and overflow under alternative DC auxiliary profiles.
 
 Finite retention scenarios: [offline gallery](docs/examples/plot_loss_paths.py); research and validation in `research/loss-paths-20261215.md`.
+
+Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_steps.py`, research in `research/charge-steps-20261216.md`.

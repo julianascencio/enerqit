@@ -873,5 +873,21 @@
       "independent review"
     ],
     "publication_checkpoint": "provider result exact SHA only"
+  },
+  "charge_steps_20261216": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "ec6f3f7b5ab9721259331d07f77e45a9edd5c313",
+    "record": "research/charge-steps-20261216.md",
+    "partition": "discrete charging-setpoint limits only",
+    "unprocessed": [
+      "continuous net-power ramp dynamics",
+      "thermal/current limits",
+      "measured calibration",
+      "efficiency/reserve uncertainty",
+      "adaptive controls",
+      "net connection/internal sharing",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA only"
   }
 }

@@ -196,3 +196,5 @@ exact terminal obligations; see :doc:`/firm_duration`.
 :doc:`/gallery/plot_auxiliary_paths` protects both energy bounds under auxiliary scenarios.
 
 Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.
+
+Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_charge_steps`; research in ``research/charge-steps-20261216.md``.

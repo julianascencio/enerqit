@@ -75,3 +75,15 @@ service scenario, in 1/hour. It is mutually exclusive with shared
 this does not generate arbitrary cross-combinations. Each row has its own
 exact transition and physical audit. Efficiencies and reserve remain common.
 See :doc:`/gallery/plot_loss_paths` for the low-loss overflow counterexample.
+
+Discrete charging steps
+------------------------
+
+``charge_step_limit_mw[t]`` bounds the absolute difference between consecutive
+charging setpoints, using ``previous_charge_mw`` before interval zero. Values
+are MW per boundary, independent of interval duration; they are not MW/hour
+slew rates. No post-horizon transition is imposed. Individual optima relax these
+limits and provide optimistic bounds only. Each successful common schedule
+receives a separate numerical step audit. Default None preserves old behavior.
+See :doc:`/gallery/plot_charge_steps`. Continuous net-power ramp dynamics,
+thermal/current limits and equipment/grid-code certification remain excluded.

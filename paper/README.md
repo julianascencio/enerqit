@@ -183,3 +183,5 @@ Shared-import optimization now includes per-asset continuous losses, auxiliaries
 Common recharge accepts jointly declared service/auxiliary scenarios. Both upper and lower inventory constraints matter; see `docs/sphinx/source/common_recharge.rst`.
 
 Finite retention scenarios: `enerqit.common_recharge`, independent matrix-exponential/ODE references, `research/loss-paths-20261215.md`.
+
+Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_steps.py`, research in `research/charge-steps-20261216.md`.

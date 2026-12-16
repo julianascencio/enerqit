@@ -232,3 +232,5 @@ Shared-import loss coupling and independent analytic/ODE validation: see :doc:`/
 Auxiliary scenarios and independent feasible-intersection/ODE references: :doc:`/common_recharge`, ``research/auxiliary-paths-20261214.md``.
 
 Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.
+
+Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_charge_steps`; research in ``research/charge-steps-20261216.md``.
