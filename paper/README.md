@@ -185,3 +185,5 @@ Common recharge accepts jointly declared service/auxiliary scenarios. Both upper
 Finite retention scenarios: `enerqit.common_recharge`, independent matrix-exponential/ODE references, `research/loss-paths-20261215.md`.
 
 Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_steps.py`, research in `research/charge-steps-20261216.md`.
+
+Continuous inventory under linear net DC power: [research record](../research/ramp-inventory-20261217.md), [validation](../validation/ramp-inventory-20261217.md) and [offline gallery](../docs/examples/plot_ramp_inventory.py). Synthetic analytic/ODE validation; no quantum advantage claim.

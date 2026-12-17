@@ -117,3 +117,8 @@ See :doc:`/gallery/plot_auxiliary_paths` for uncertain auxiliary demand.
 Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.
 
 Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_charge_steps`; research in ``research/charge-steps-20261216.md``.
+
+.. toctree::
+   :maxdepth: 1
+
+   /ramp_inventory

@@ -889,5 +889,26 @@
       "independent review"
     ],
     "publication_checkpoint": "provider result exact SHA only"
+  },
+  "ramp_inventory_20261217": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "0c4471d8923594c2dd555166732a31736a1ed078",
+    "record": "research/ramp-inventory-20261217.md",
+    "partition": "continuous inventory extrema for piecewise-linear net DC power with interval-constant loss only",
+    "unprocessed": [
+      "nonlinear response and controller calibration",
+      "thermal/current limits",
+      "measured data calibration",
+      "arbitrary efficiency/reserve uncertainty",
+      "adaptive controls",
+      "net connection/internal sharing",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI only; unpublished work retained for retry",
+    "hashes_sha256": {
+      "enerqit/data/ramp_inventory_20261217.json": "6d2d4717fa957d816c21f938468b8ce79ea3eddd1de9462a67f36744f9590bb4",
+      "benchmarks/results/ramp-inventory-20261217.json": "c5cba0923dbe153f5ccf0cf6f89bfcfb60fcbe7b764547f1132ceae16287c558"
+    }
   }
 }

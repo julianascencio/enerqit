@@ -388,3 +388,5 @@ Firm-duration numerical validation now covers tiny service withdrawals against l
 Finite retention scenarios: [offline gallery](docs/examples/plot_loss_paths.py); research and validation in `research/loss-paths-20261215.md`.
 
 Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_steps.py`, research in `research/charge-steps-20261216.md`.
+
+Continuous battery inventory: `enerqit.ramp_inventory.audit_ramp_inventory`, `docs/examples/plot_ramp_inventory.py`; run `python -m enerqit.ramp_inventory_study`. Synthetic evidence in `research/ramp-inventory-20261217.md`.
