@@ -910,5 +910,23 @@
       "enerqit/data/ramp_inventory_20261217.json": "6d2d4717fa957d816c21f938468b8ce79ea3eddd1de9462a67f36744f9590bb4",
       "benchmarks/results/ramp-inventory-20261217.json": "c5cba0923dbe153f5ccf0cf6f89bfcfb60fcbe7b764547f1132ceae16287c558"
     }
+  },
+  "ac_ramp_20261218": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "3ec5d875233c532380c1c743e48c70f2adfe0cc2",
+    "record": "research/ac-ramp-20261218.md",
+    "partition": "constant directional AC efficiency and constant DC auxiliaries for continuous ramps",
+    "unprocessed": [
+      "measured calibration",
+      "nonlinear response",
+      "thermal/current limits",
+      "adaptive control",
+      "variable efficiency",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/ac_ramp_20261218.json": "cf517ca9df7dbb3734bca5c118bbb69040aff026b3f437de31457d446efd4efe",
+      "benchmarks/results/ac-ramp-20261218.json": "199ea02eba02dd3deefd29737dab1b2a40ca35ca6dcebcb15b378d845143737a"
+    }
   }
 }

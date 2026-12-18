@@ -122,3 +122,5 @@ Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_c
    :maxdepth: 1
 
    /ramp_inventory
+
+Directional AC conversion: :doc:`/gallery/plot_ac_ramp`; ``enerqit.ac_ramp.audit_ac_ramp`` splits power reversals before applying efficiency. Evidence: ``research/ac-ramp-20261218.md``.

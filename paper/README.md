@@ -187,3 +187,5 @@ Finite retention scenarios: `enerqit.common_recharge`, independent matrix-expone
 Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_steps.py`, research in `research/charge-steps-20261216.md`.
 
 Continuous inventory under linear net DC power: [research record](../research/ramp-inventory-20261217.md), [validation](../validation/ramp-inventory-20261217.md) and [offline gallery](../docs/examples/plot_ramp_inventory.py). Synthetic analytic/ODE validation; no quantum advantage claim.
+
+Directional AC ramps: `enerqit.ac_ramp.audit_ac_ramp`; run `python -m enerqit.ac_ramp_study`. See `docs/examples/plot_ac_ramp.py` and `research/ac-ramp-20261218.md`.
