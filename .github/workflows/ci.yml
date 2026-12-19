@@ -110,3 +110,5 @@ jobs:
       - run: python -m enerqit.ramp_inventory_study
       - run: python -m pytest tests/test_ac_ramp.py
       - run: python -m enerqit.ac_ramp_study
+      - run: python -m pytest tests/test_efficiency_box.py
+      - run: python -m enerqit.efficiency_box_study

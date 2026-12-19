@@ -294,3 +294,8 @@ Directional AC conversion: :doc:`/gallery/plot_ac_ramp`; ``enerqit.ac_ramp.audit
 
 .. automodule:: enerqit.ac_ramp
    :members:
+
+Efficiency uncertainty envelopes: :doc:`/gallery/plot_efficiency_box`; ``enerqit.efficiency_box.audit_efficiency_box`` audits both inventory limits across a declared constant-efficiency box.
+
+.. automodule:: enerqit.efficiency_box
+   :members:

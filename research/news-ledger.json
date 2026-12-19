@@ -928,5 +928,23 @@
       "enerqit/data/ac_ramp_20261218.json": "cf517ca9df7dbb3734bca5c118bbb69040aff026b3f437de31457d446efd4efe",
       "benchmarks/results/ac-ramp-20261218.json": "199ea02eba02dd3deefd29737dab1b2a40ca35ca6dcebcb15b378d845143737a"
     }
+  },
+  "efficiency_box_20261219": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "da7b64886fcf1726939bc0aea38c23cce4e64b94",
+    "record": "research/efficiency-box-20261219.md",
+    "partition": "constant directional-efficiency box inventory envelope only",
+    "unprocessed": [
+      "measured calibration",
+      "uncertain initial SOC and retention",
+      "adaptive policies",
+      "state-dependent efficiency",
+      "thermal/current limits",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/efficiency_box_20261219.json": "44b3677ca905260b00ff6b7b73b301bca7d8b82c9e10f5ea22c5c2e188999ea8",
+      "benchmarks/results/efficiency-box-20261219.json": "7dd2bdd6f31e60a16b6b32b148ab3ec09d9bb0a4b4ad74fd2ca40bb46cafd5ca"
+    }
   }
 }

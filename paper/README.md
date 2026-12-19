@@ -189,3 +189,5 @@ Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_s
 Continuous inventory under linear net DC power: [research record](../research/ramp-inventory-20261217.md), [validation](../validation/ramp-inventory-20261217.md) and [offline gallery](../docs/examples/plot_ramp_inventory.py). Synthetic analytic/ODE validation; no quantum advantage claim.
 
 Directional AC ramps: `enerqit.ac_ramp.audit_ac_ramp`; run `python -m enerqit.ac_ramp_study`. See `docs/examples/plot_ac_ramp.py` and `research/ac-ramp-20261218.md`.
+
+Efficiency uncertainty: `python -m enerqit.efficiency_box_study`; gallery `docs/examples/plot_efficiency_box.py`, evidence `research/efficiency-box-20261219.md`. Classical envelope audit, no quantum advantage claim.
