@@ -186,3 +186,21 @@ exact terminal obligations; see :doc:`/firm_duration`.
 :doc:`auxiliary_recharge` funds battery DC auxiliaries between mandatory services.
 
 :doc:`/gallery/plot_shared_import` screens recharge feasibility behind shared connections.
+
+:doc:`/gallery/plot_standing_loss_recharge` selects recharge timing under standing losses and identifies infeasible loss-unaware plans.
+
+:doc:`/gallery/plot_common_loss_recharge` commits one loss-aware charging schedule across declared service paths.
+
+:doc:`/gallery/plot_shared_loss_recharge` coordinates heterogeneous losses behind a gross import cap.
+
+:doc:`/gallery/plot_auxiliary_paths` protects both energy bounds under auxiliary scenarios.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.
+
+Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_charge_steps`; research in ``research/charge-steps-20261216.md``.
+
+Continuous inventory under linear net DC ramps: :doc:`/ramp_inventory` and :doc:`/gallery/plot_ramp_inventory`; evidence in ``research/ramp-inventory-20261217.md``.
+
+Directional AC conversion: :doc:`/gallery/plot_ac_ramp`; ``enerqit.ac_ramp.audit_ac_ramp`` splits power reversals before applying efficiency. Evidence: ``research/ac-ramp-20261218.md``.
+
+Efficiency uncertainty envelopes: :doc:`/gallery/plot_efficiency_box`; ``enerqit.efficiency_box.audit_efficiency_box`` audits both inventory limits across a declared constant-efficiency box.

@@ -173,3 +173,21 @@ Common recharge uses shared controls and path-specific inventory LP constraints;
 Auxiliary-aware recharge adds constant DC consumption to the sparse inventory LP and uses the independent standby audit. See `docs/sphinx/source/auxiliary_recharge.rst`.
 
 Shared import adds aggregate charging inequalities to asset inventory LPs. Accounting, physical replay and enumeration references: docs/sphinx/source/shared_import.rst.
+
+Standing-loss recharge uses the existing exact standby transition in a sparse LP. Independent matrix-exponential vertex enumeration and ODE integration check physical feasibility and optimality; no quantum method is needed. See `docs/sphinx/source/loss_recharge.rst`.
+
+Common-path recharge now reuses the exact standing-loss transition with shared controls. A separate state-eliminated polygon reference and continuous ODE integration validate optimality/feasibility; see `docs/sphinx/source/common_recharge.rst`.
+
+Shared-import optimization now includes per-asset continuous losses, auxiliaries and inaccessible reserve. Exact transitions and independent threshold/ODE references are described in `docs/sphinx/source/shared_import.rst`.
+
+Common recharge accepts jointly declared service/auxiliary scenarios. Both upper and lower inventory constraints matter; see `docs/sphinx/source/common_recharge.rst`.
+
+Finite retention scenarios: `enerqit.common_recharge`, independent matrix-exponential/ODE references, `research/loss-paths-20261215.md`.
+
+Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_steps.py`, research in `research/charge-steps-20261216.md`.
+
+Continuous inventory under linear net DC power: [research record](../research/ramp-inventory-20261217.md), [validation](../validation/ramp-inventory-20261217.md) and [offline gallery](../docs/examples/plot_ramp_inventory.py). Synthetic analytic/ODE validation; no quantum advantage claim.
+
+Directional AC ramps: `enerqit.ac_ramp.audit_ac_ramp`; run `python -m enerqit.ac_ramp_study`. See `docs/examples/plot_ac_ramp.py` and `research/ac-ramp-20261218.md`.
+
+Efficiency uncertainty: `python -m enerqit.efficiency_box_study`; gallery `docs/examples/plot_efficiency_box.py`, evidence `research/efficiency-box-20261219.md`. Classical envelope audit, no quantum advantage claim.

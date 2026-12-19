@@ -231,7 +231,7 @@
       "as_of": "2026-11-11",
       "candidates": [
         {
-          "case": "Türkiye interconnection report",
+          "case": "T\u00fcrkiye interconnection report",
           "date": "2026-11-10",
           "impact": "Secure transfer and regional electricity value",
           "evidence": "Primary analysis, historical trade totals not topology",
@@ -757,5 +757,194 @@
       "forecast uncertainty",
       "degradation"
     ]
+  },
+  "loss_recharge_20261210": {
+    "status": "proposed_contribution",
+    "selection": "research/loss-recharge-20261210.md",
+    "fixture": "enerqit/data/loss_recharge_20261210.json",
+    "base_commit": "9095476eb730e580103bca0a85f8a8b267c5f6fc",
+    "resumed_checkpoint": "2026-12-08",
+    "completed_partition": "continuous proportional-loss recharge implementation and local scientific reference validation",
+    "publication_checkpoint": "See exact-head PR and provider result; not assumed from local work",
+    "unprocessed": [
+      "field calibration",
+      "uncertain auxiliaries",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation"
+    ],
+    "next_source_review": "Refresh changed primary publications only; retain unchanged historical evidence",
+    "candidates": [
+      "Ofgem 2026-12-04 selected backlog",
+      "SECI 2026-12-07 existing monthly audit overlap",
+      "RWE Thor 2026-12-07 missing operating series",
+      "EIA 2026-12-03 aggregate data",
+      "Mercury 2026-12-08 secondary evidence only"
+    ]
+  },
+  "loss_accounting_20261211": {
+    "status": "proposed_pr28_update",
+    "selection": "research/loss-accounting-20261211.md",
+    "prior_head": "0df00d146f6626a0a1549f2cbec26a6d4a5d58cb",
+    "completed_partition": "analytic integrated loss reporting with high-precision reference tests",
+    "unprocessed": [
+      "field calibration",
+      "NESO direct source retrieval",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "independent human review"
+    ]
+  },
+  "common_loss_20261212": {
+    "status": "locally_validated_pr28_batch",
+    "selection": "research/common-loss-20261212.md",
+    "prior_head": "5b619415248b8edf855c83721512cb26875d4acb",
+    "fixture": "enerqit/data/common_loss_20261212.json",
+    "completed_source_partition": "NESO 10 December primary text directly retrieved; publication/event distinction checked",
+    "implementation_partition": "common-path proportional loss and auxiliary coupling",
+    "publication_checkpoint": "See exact-head PR and provider result; local work alone does not advance publication",
+    "unprocessed": [
+      "field calibration",
+      "adaptive information sets",
+      "path and parameter uncertainty",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent human review"
+    ],
+    "completed_partition": "common-path loss/auxiliary coupling with independent scientific tests, actual agent run, benchmarks and gallery",
+    "hashes_sha256": {
+      "enerqit/data/common_loss_20261212.json": "e0e90803456b18cf2f632d1cbf504aaf33d6ca0ca20fdf5a78d6f5a33aa201a5",
+      "benchmarks/results/common-loss-20261212.json": "c81434ffa4211b388284981b002752b137dd4c6e9aa2dafc36ad4fbaa40f6848"
+    }
+  },
+  "shared_loss_20261213": {
+    "status": "locally_validated_pr28_batch",
+    "prior_head": "515a447c490dae5497e3d047d491cebfb506cd28",
+    "selection": "research/shared-loss-20261213.md",
+    "fixture": "enerqit/data/shared_loss_20261213.json",
+    "partition": "shared-import losses and auxiliaries",
+    "unprocessed": [
+      "field calibration",
+      "net connection flows",
+      "uncertain auxiliaries",
+      "adaptive information sets",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "Exact head and CI in PR/provider result; do not infer publication from local work",
+    "hashes_sha256": {
+      "enerqit/data/shared_loss_20261213.json": "d5c5bbcd15bc1d563d84d625ab892ff68cdce7eea82047d2379eac0c0ffd29ae",
+      "benchmarks/results/shared-loss-20261213.json": "6cc01f9151a5d648fa9bef0f2cc44160a717d8b3ec9bf6b05d925789c5584fb2"
+    }
+  },
+  "auxiliary_paths_20261214": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "f63dec3b1ee3829fb3af3c4897f4b60298ccda91",
+    "selection": "research/auxiliary-paths-20261214.md",
+    "fixture": "enerqit/data/auxiliary_paths_20261214.json",
+    "partition": "finite joint auxiliary/service scenarios",
+    "unprocessed": [
+      "measured auxiliary calibration",
+      "adaptive information sets",
+      "arbitrary parameter uncertainty",
+      "net connection/internal sharing",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent review",
+      "Pacifico issuer full-source retrieval"
+    ],
+    "publication_checkpoint": "Exact head and CI in PR/provider result, not inferred from local completion"
+  },
+  "loss_paths_20261215": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "aa9616ed9d7ba71e16959cdfcf01139f1242dfe7",
+    "record": "research/loss-paths-20261215.md",
+    "completed_partition": "finite paired retention/service/auxiliary paths",
+    "unprocessed": [
+      "measured calibration",
+      "arbitrary efficiency/reserve uncertainty",
+      "adaptive information sets",
+      "net connection/internal sharing",
+      "thermal/ramp/current constraints",
+      "Innergex full release retrieval",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA only"
+  },
+  "charge_steps_20261216": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "ec6f3f7b5ab9721259331d07f77e45a9edd5c313",
+    "record": "research/charge-steps-20261216.md",
+    "partition": "discrete charging-setpoint limits only",
+    "unprocessed": [
+      "continuous net-power ramp dynamics",
+      "thermal/current limits",
+      "measured calibration",
+      "efficiency/reserve uncertainty",
+      "adaptive controls",
+      "net connection/internal sharing",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA only"
+  },
+  "ramp_inventory_20261217": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "0c4471d8923594c2dd555166732a31736a1ed078",
+    "record": "research/ramp-inventory-20261217.md",
+    "partition": "continuous inventory extrema for piecewise-linear net DC power with interval-constant loss only",
+    "unprocessed": [
+      "nonlinear response and controller calibration",
+      "thermal/current limits",
+      "measured data calibration",
+      "arbitrary efficiency/reserve uncertainty",
+      "adaptive controls",
+      "net connection/internal sharing",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI only; unpublished work retained for retry",
+    "hashes_sha256": {
+      "enerqit/data/ramp_inventory_20261217.json": "6d2d4717fa957d816c21f938468b8ce79ea3eddd1de9462a67f36744f9590bb4",
+      "benchmarks/results/ramp-inventory-20261217.json": "c5cba0923dbe153f5ccf0cf6f89bfcfb60fcbe7b764547f1132ceae16287c558"
+    }
+  },
+  "ac_ramp_20261218": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "3ec5d875233c532380c1c743e48c70f2adfe0cc2",
+    "record": "research/ac-ramp-20261218.md",
+    "partition": "constant directional AC efficiency and constant DC auxiliaries for continuous ramps",
+    "unprocessed": [
+      "measured calibration",
+      "nonlinear response",
+      "thermal/current limits",
+      "adaptive control",
+      "variable efficiency",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/ac_ramp_20261218.json": "cf517ca9df7dbb3734bca5c118bbb69040aff026b3f437de31457d446efd4efe",
+      "benchmarks/results/ac-ramp-20261218.json": "199ea02eba02dd3deefd29737dab1b2a40ca35ca6dcebcb15b378d845143737a"
+    }
+  },
+  "efficiency_box_20261219": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "da7b64886fcf1726939bc0aea38c23cce4e64b94",
+    "record": "research/efficiency-box-20261219.md",
+    "partition": "constant directional-efficiency box inventory envelope only",
+    "unprocessed": [
+      "measured calibration",
+      "uncertain initial SOC and retention",
+      "adaptive policies",
+      "state-dependent efficiency",
+      "thermal/current limits",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/efficiency_box_20261219.json": "44b3677ca905260b00ff6b7b73b301bca7d8b82c9e10f5ea22c5c2e188999ea8",
+      "benchmarks/results/efficiency-box-20261219.json": "7dd2bdd6f31e60a16b6b32b148ab3ec09d9bb0a4b4ad74fd2ca40bb46cafd5ca"
+    }
   }
 }

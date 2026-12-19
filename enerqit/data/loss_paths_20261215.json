@@ -1,0 +1,51 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored inputs, no third-party observations copied",
+  "start_utc": "2026-12-15T00:00:00Z",
+  "source": "https://www.iea.org/reports/electricity-2026/flexibility",
+  "source_publication_date": null,
+  "source_reviewed_utc": "2026-12-15",
+  "source_role": "General flexibility context, not a fresh announcement or parameter calibration",
+  "source_response_sha256": null,
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "inputs": {
+    "paths_mw": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "charge_limit_mw": [
+      2,
+      0
+    ],
+    "hours": [
+      1,
+      1
+    ],
+    "price_eur_mwh": [
+      40,
+      40
+    ],
+    "capacity_dc_mwh": 1.5,
+    "initial_dc_mwh": 0,
+    "discharge_limit_mw": 1,
+    "charge_efficiency": 1,
+    "discharge_efficiency": 1,
+    "loss_rate_paths_per_hour": [
+      [
+        0,
+        0
+      ],
+      [
+        0.1,
+        0.1
+      ]
+    ]
+  },
+  "assumptions": "Synthetic rate stress test, not typical battery self-discharge. Paired finite scenarios; no probabilities. Zero auxiliaries and unit efficiencies isolate retention uncertainty."
+}

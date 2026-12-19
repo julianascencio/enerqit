@@ -1,0 +1,22 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored inputs; no third-party observations copied",
+  "start_utc": "2026-12-17T00:00:00Z",
+  "source": "https://www.fit.fraunhofer.de/en/press/26-12-16_New-European-initiative-to-develop-open-source-AI-for-integrating-flexibility-into-power-grids-from-Europe-to-South-America.html",
+  "source_publication_date": "2026-12-16",
+  "source_event_date": "2026-09",
+  "source_role": "Project context only; announcement is not calibration. Project began September 2026.",
+  "source_response_sha256": null,
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "inputs": {
+    "net_dc_mw": [
+      -1,
+      1
+    ],
+    "hours": [
+      1
+    ],
+    "initial_dc_mwh": 0.1,
+    "capacity_dc_mwh": 1
+  }
+}

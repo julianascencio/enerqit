@@ -1,3 +1,3 @@
-# Optional agent orchestration, pinned to current merged main on 2026-12-06.
+# Optional agent orchestration, pinned to current merged main on 2026-12-10.
 # Numerical methods remain in EnerQit; includes the registered-study runner.
-energy-agents[quantum] @ git+https://github.com/julianascencio/energy-agents.git@02130676bf97949840b9bb716457cf6686b097bc
+energy-agents[quantum] @ git+https://github.com/julianascencio/energy-agents.git@93aca7194007fde19afef86ab2a8c6f9b76568c4

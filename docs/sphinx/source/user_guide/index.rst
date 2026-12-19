@@ -105,3 +105,24 @@ papers and technical sources behind the implementation, see the
    /common_recharge
    /auxiliary_recharge
    /shared_import
+   /loss_recharge
+
+For a common charging commitment with standing losses and auxiliaries, see
+:doc:`/gallery/plot_common_loss_recharge` and :doc:`/common_recharge`.
+
+See :doc:`/gallery/plot_shared_loss_recharge` for loss-aware portfolio charging.
+
+See :doc:`/gallery/plot_auxiliary_paths` for uncertain auxiliary demand.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.
+
+Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_charge_steps`; research in ``research/charge-steps-20261216.md``.
+
+.. toctree::
+   :maxdepth: 1
+
+   /ramp_inventory
+
+Directional AC conversion: :doc:`/gallery/plot_ac_ramp`; ``enerqit.ac_ramp.audit_ac_ramp`` splits power reversals before applying efficiency. Evidence: ``research/ac-ramp-20261218.md``.
+
+Efficiency uncertainty envelopes: :doc:`/gallery/plot_efficiency_box`; ``enerqit.efficiency_box.audit_efficiency_box`` audits both inventory limits across a declared constant-efficiency box.

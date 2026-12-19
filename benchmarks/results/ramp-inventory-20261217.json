@@ -1,0 +1,265 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs; no third-party observations copied",
+      "start_utc": "2026-12-17T00:00:00Z",
+      "source": "https://www.fit.fraunhofer.de/en/press/26-12-16_New-European-initiative-to-develop-open-source-AI-for-integrating-flexibility-into-power-grids-from-Europe-to-South-America.html",
+      "source_publication_date": "2026-12-16",
+      "source_event_date": "2026-09",
+      "source_role": "Project context only; announcement is not calibration. Project began September 2026.",
+      "source_response_sha256": null,
+      "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "inputs": {
+        "net_dc_mw": [
+          -1,
+          1
+        ],
+        "hours": [
+          1
+        ],
+        "initial_dc_mwh": 0.1,
+        "capacity_dc_mwh": 1
+      }
+    },
+    "benchmark_methods": {
+      "floor": {
+        "boundary_dc_mwh": [
+          0.1,
+          0.09999999999999998
+        ],
+        "minimum_dc_mwh": [
+          -0.15000000000000002
+        ],
+        "maximum_dc_mwh": [
+          0.1
+        ],
+        "minimum_at_hours": [
+          0.5
+        ],
+        "maximum_at_hours": [
+          0.0
+        ],
+        "lower_violation_dc_mwh": 0.15000000000000002,
+        "upper_violation_dc_mwh": 0.0,
+        "feasible": false,
+        "endpoint_lower_violation_dc_mwh": 0.0,
+        "endpoint_upper_violation_dc_mwh": 0.0,
+        "endpoint_feasible": true,
+        "feasibility_tolerance_dc_mwh": 1e-08,
+        "runtime_s": 0.0002636729914229363
+      },
+      "overflow": {
+        "boundary_dc_mwh": [
+          0.9,
+          0.8999999999999999
+        ],
+        "minimum_dc_mwh": [
+          0.8999999999999999
+        ],
+        "maximum_dc_mwh": [
+          1.15
+        ],
+        "minimum_at_hours": [
+          1.0
+        ],
+        "maximum_at_hours": [
+          0.5
+        ],
+        "lower_violation_dc_mwh": 0.0,
+        "upper_violation_dc_mwh": 0.1499999999999999,
+        "feasible": false,
+        "endpoint_lower_violation_dc_mwh": 0.0,
+        "endpoint_upper_violation_dc_mwh": 0.0,
+        "endpoint_feasible": true,
+        "feasibility_tolerance_dc_mwh": 1e-08,
+        "runtime_s": 6.07109977863729e-05
+      },
+      "hand_reference_minimum_dc_mwh": -0.15,
+      "minimum_error_dc_mwh": -2.7755575615628914e-17,
+      "methods": "Classical analytic propagation and bounded root finding; endpoint-only ablation. No quantum-inspired, hybrid, circuit or QPU run.",
+      "economics": "The proposed trajectory fails its energy floor by 0.15 DC MWh. Reassess flexibility before commitment; no tariffs, realized savings or revenue modeled."
+    },
+    "assess_sensitivity": {
+      "amplitude_mw": {
+        "0.2": {
+          "feasible": true,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "runtime_s": 7.139600347727537e-05
+        },
+        "0.4": {
+          "feasible": true,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "runtime_s": 4.6909990487620234e-05
+        },
+        "1": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.15000000000000002,
+          "runtime_s": 4.4096013880334795e-05
+        },
+        "2": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.4,
+          "runtime_s": 4.723999882116914e-05
+        }
+      },
+      "loss_per_hour": {
+        "0": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.15000000000000002,
+          "runtime_s": 4.333500692155212e-05
+        },
+        "1e-07": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.1499999966666668,
+          "runtime_s": 5.045499710831791e-05
+        },
+        "0.1": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.1467517394163882,
+          "runtime_s": 4.317398997955024e-05
+        },
+        "1": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.12349013813768944,
+          "runtime_s": 4.43760072812438e-05
+        }
+      },
+      "duration_hours": {
+        "0.25": {
+          "feasible": true,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "runtime_s": 3.986898809671402e-05
+        },
+        "0.4": {
+          "feasible": true,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "runtime_s": 3.9288992411457e-05
+        },
+        "1": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.15000000000000002,
+          "runtime_s": 3.840700082946569e-05
+        },
+        "2": {
+          "feasible": false,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.4,
+          "runtime_s": 3.775600634980947e-05
+        }
+      },
+      "scaling": {
+        "1": {
+          "feasible": true,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "runtime_s": 3.31290066242218e-05
+        },
+        "64": {
+          "feasible": true,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "runtime_s": 0.00034201999369543046
+        },
+        "4096": {
+          "feasible": true,
+          "endpoint_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "runtime_s": 0.01976270999875851
+        }
+      },
+      "limits": "Scaling uses constant zero forcing, one timing per size. Not a performance distribution or empirical uncertainty estimate."
+    },
+    "prepare_handoff": {
+      "next_action": "Obtain timestamped net DC boundary power, losses, reserve and usable capacity; validate interpolation against high-rate measurements and controller behavior.",
+      "execution_authorized": false
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "6d2d4717fa957d816c21f938468b8ce79ea3eddd1de9462a67f36744f9590bb4",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "requested_revision": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "vcs": "git"
+    }
+  }
+}

@@ -220,3 +220,23 @@ Common recharge: :doc:`/common_recharge` documents finite-path information const
 :doc:`/auxiliary_recharge` joins merged recharge/standby models with independent enumeration and physical replay; source context is dated, not calibration.
 
 :doc:`/shared_import` documents coordinated recharge and its gross import boundary.
+
+:doc:`/loss_recharge` couples continuous standing losses to recharge optimization; see the dated candidate, physics and independent-validation record in ``research/loss-recharge-20261210.md``.
+
+Standing-loss reporting now uses an analytic integral with independent high-precision regression checks; see :doc:`/loss_recharge` and ``research/loss-accounting-20261211.md``.
+
+:doc:`/common_recharge` now couples standing losses and auxiliaries across service alternatives; candidate/evidence and independent polygon/ODE checks are recorded in ``research/common-loss-20261212.md``.
+
+Shared-import loss coupling and independent analytic/ODE validation: see :doc:`/shared_import` and ``research/shared-loss-20261213.md``.
+
+Auxiliary scenarios and independent feasible-intersection/ODE references: :doc:`/common_recharge`, ``research/auxiliary-paths-20261214.md``.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.
+
+Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_charge_steps`; research in ``research/charge-steps-20261216.md``.
+
+Continuous inventory under linear net DC ramps: :doc:`/ramp_inventory` and :doc:`/gallery/plot_ramp_inventory`; evidence in ``research/ramp-inventory-20261217.md``.
+
+Directional AC conversion: :doc:`/gallery/plot_ac_ramp`; ``enerqit.ac_ramp.audit_ac_ramp`` splits power reversals before applying efficiency. Evidence: ``research/ac-ramp-20261218.md``.
+
+Efficiency uncertainty envelopes: :doc:`/gallery/plot_efficiency_box`; ``enerqit.efficiency_box.audit_efficiency_box`` audits both inventory limits across a declared constant-efficiency box.
