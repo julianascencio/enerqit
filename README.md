@@ -394,3 +394,5 @@ Continuous battery inventory: `enerqit.ramp_inventory.audit_ramp_inventory`, `do
 Directional AC ramps: `enerqit.ac_ramp.audit_ac_ramp`; run `python -m enerqit.ac_ramp_study`. See `docs/examples/plot_ac_ramp.py` and `research/ac-ramp-20261218.md`.
 
 Efficiency uncertainty: `python -m enerqit.efficiency_box_study`; gallery `docs/examples/plot_efficiency_box.py`, evidence `research/efficiency-box-20261219.md`. Classical envelope audit, no quantum advantage claim.
+
+Initial-energy uncertainty: `python -m enerqit.initial_energy_study`; gallery `docs/examples/plot_initial_energy.py`, evidence `research/initial-energy-20261220.md`. Synthetic joint-box audit, no quantum advantage claim.

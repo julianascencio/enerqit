@@ -299,3 +299,5 @@ Efficiency uncertainty envelopes: :doc:`/gallery/plot_efficiency_box`; ``enerqit
 
 .. automodule:: enerqit.efficiency_box
    :members:
+
+Joint initial-energy/efficiency bounds: :doc:`/gallery/plot_initial_energy`; ``audit_efficiency_box`` accepts mutually exclusive ``initial_dc_mwh`` or ``initial_dc_mwh_bounds`` in usable DC MWh.

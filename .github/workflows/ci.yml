@@ -112,3 +112,5 @@ jobs:
       - run: python -m enerqit.ac_ramp_study
       - run: python -m pytest tests/test_efficiency_box.py
       - run: python -m enerqit.efficiency_box_study
+      - run: python -m pytest tests/test_initial_energy_box.py
+      - run: python -m enerqit.initial_energy_study
