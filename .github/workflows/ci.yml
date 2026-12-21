@@ -114,3 +114,5 @@ jobs:
       - run: python -m enerqit.efficiency_box_study
       - run: python -m pytest tests/test_initial_energy_box.py
       - run: python -m enerqit.initial_energy_study
+      - run: python -m pytest tests/test_capacity_soc.py
+      - run: python -m enerqit.capacity_soc_study

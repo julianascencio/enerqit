@@ -948,7 +948,7 @@
     }
   },
   "initial_energy_20261220": {
-    "status": "locally_validated_pending_publication",
+    "status": "published_pr",
     "prior_head": "da9dd9e6f1b3669b68f0279a75ece1d106d041b8",
     "record": "research/initial-energy-20261220.md",
     "partition": "independent initial usable DC energy interval jointly with constant directional efficiency box",
@@ -963,6 +963,40 @@
     "hashes_sha256": {
       "enerqit/data/initial_energy_20261220.json": "4a293b83c8482277f3e413283a5a3fe76e8cbb6abc537e8285cdf7728b04f8b7",
       "benchmarks/results/initial-energy-20261220.json": "bfb927f273e4fef3ec7042eb0d6f2f274016a967a9a7e5f962cdc4a4c49a83e8"
+    },
+    "published_head": "f66d5e470674a5fabecaf50b1708d67cb6728e5d",
+    "pr_url": "https://github.com/julianascencio/enerqit/pull/28",
+    "verified_ci_runs": [
+      50604310521,
+      50604314874,
+      50604314910
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "capacity_soc_20261221": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "f66d5e470674a5fabecaf50b1708d67cb6728e5d",
+    "record": "research/capacity-soc-20261221.md",
+    "partition": "fixed usable capacity and usable SOC uncertainty with coupled initial energy",
+    "unprocessed": [
+      "measured capacity and BMS conversion calibration",
+      "uncertain retention",
+      "changing capacity and capacity-dependent parameters",
+      "adaptive policies",
+      "state-dependent efficiency",
+      "thermal/current limits",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "source_gaps": [
+      "BC 18 December release body incomplete",
+      "ENTSO-E exact publication day unverified"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI only; unpublished work retained for retry",
+    "hashes_sha256": {
+      "enerqit/data/capacity_soc_20261221.json": "7d0aa385f33784d7dd63a1293a5b7e369f015ed7ab39d6bd21abe39f306f3e4f",
+      "benchmarks/results/capacity-soc-20261221.json": "bc0484cfd2fb3adacfc4982826e17d98ede31d9e3b648ecaccb1a7199c226e4f"
     }
   }
 }

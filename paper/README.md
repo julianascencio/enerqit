@@ -193,3 +193,5 @@ Directional AC ramps: `enerqit.ac_ramp.audit_ac_ramp`; run `python -m enerqit.ac
 Efficiency uncertainty: `python -m enerqit.efficiency_box_study`; gallery `docs/examples/plot_efficiency_box.py`, evidence `research/efficiency-box-20261219.md`. Classical envelope audit, no quantum advantage claim.
 
 Initial-energy uncertainty: `python -m enerqit.initial_energy_study`; gallery `docs/examples/plot_initial_energy.py`, evidence `research/initial-energy-20261220.md`. Synthetic joint-box audit, no quantum advantage claim.
+
+Capacity/SOC readiness: `python -m enerqit.capacity_soc_study`; [offline gallery](../docs/examples/plot_capacity_soc.py), evidence `research/capacity-soc-20261221.md`. Coupled usable-capacity/SOC audit with synthetic validation; no quantum execution.
