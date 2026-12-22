@@ -208,3 +208,5 @@ Efficiency uncertainty envelopes: :doc:`/gallery/plot_efficiency_box`; ``enerqit
 Joint initial-energy/efficiency bounds: :doc:`/gallery/plot_initial_energy`; ``audit_efficiency_box`` accepts mutually exclusive ``initial_dc_mwh`` or ``initial_dc_mwh_bounds`` in usable DC MWh.
 
 Capacity/SOC readiness: :doc:`/gallery/plot_capacity_soc`; ``enerqit.capacity_soc.audit_capacity_soc_box`` preserves initial energy = usable SOC times usable capacity. Synthetic validation, fixed AC response, no field certification. Evidence: ``research/capacity-soc-20261221.md``.
+
+Finite retention trajectories: :doc:`/gallery/plot_retention_audit`; ``audit_retention_paths`` in ``enerqit.capacity_soc`` evaluates every supplied loss path against the same response. No unsampled-rate guarantee.

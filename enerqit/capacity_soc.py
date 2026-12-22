@@ -90,3 +90,50 @@ def audit_capacity_soc_box(
         initial_usable_soc_bounds=soc.tolist(),
         feasibility_tolerance_dc_mwh=1e-8, runtime_s=perf_counter()-start,
     )
+
+
+def audit_retention_paths(
+    net_ac_mw: Sequence[float], hours: Sequence[float], *,
+    loss_rate_paths_per_hour: Sequence[Sequence[float]],
+    usable_capacity_dc_mwh_bounds: Sequence[float],
+    initial_usable_soc_bounds: Sequence[float],
+    charge_efficiency_bounds: Sequence[float],
+    discharge_efficiency_bounds: Sequence[float],
+    auxiliary_dc_mw: float = 0, reserved_dc_mwh: float = 0,
+) -> dict:
+    """Audit a fixed AC response against 1..64 explicitly supplied loss paths.
+
+    Rows contain one nonnegative per-hour loss rate per elapsed UTC interval.
+    Rows remain paired trajectories: no Cartesian mixing between intervals or
+    probabilities are inferred. Every row is crossed with the same independent
+    capacity/SOC/efficiency box. Inherited physical units, input bounds and
+    interpolation apply. At most 16384 original path-interval pairs are accepted.
+
+    Returns every path audit and the first worst floor/overflow path indices
+    (zero-based; ties use input order). A pass covers only these declared paths,
+    not unsampled rates or a continuum. No favorable path selection or adaptation
+    is permitted. O(paths*intervals) time/storage, two corner audits per path.
+    Negative extrapolated inventory remains diagnostic only; uncertain loss is
+    enumerated, never ordered using an unphysical post-depletion trajectory.
+    """
+    start = perf_counter()
+    h = np.asarray(hours, float)
+    rates = np.asarray(loss_rate_paths_per_hour, float)
+    if (h.ndim != 1 or rates.ndim != 2 or not 1 <= rates.shape[0] <= 64
+            or rates.shape[1] != h.size or not 1 <= rates.size <= 16384
+            or not np.isfinite(rates).all() or np.any(rates < 0)):
+        raise ValueError('Provide 1..64 finite nonnegative loss paths with matching intervals')
+    reports = [audit_capacity_soc_box(net_ac_mw, hours,
+        usable_capacity_dc_mwh_bounds=usable_capacity_dc_mwh_bounds,
+        initial_usable_soc_bounds=initial_usable_soc_bounds,
+        charge_efficiency_bounds=charge_efficiency_bounds,
+        discharge_efficiency_bounds=discharge_efficiency_bounds,
+        auxiliary_dc_mw=auxiliary_dc_mw, reserved_dc_mwh=reserved_dc_mwh,
+        loss_rate_per_hour=row) for row in rates]
+    low = int(np.argmax([r['lower_violation_dc_mwh'] for r in reports]))
+    high = int(np.argmax([r['upper_violation_dc_mwh'] for r in reports]))
+    return dict(paths=reports, worst_floor_path=low, worst_overflow_path=high,
+        lower_violation_dc_mwh=reports[low]['lower_violation_dc_mwh'],
+        upper_violation_dc_mwh=reports[high]['upper_violation_dc_mwh'],
+        declared_paths_feasible=all(r['robust_feasible'] for r in reports),
+        coverage='declared finite loss paths only', runtime_s=perf_counter()-start)
