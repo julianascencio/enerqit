@@ -308,3 +308,8 @@ Capacity/SOC readiness: :doc:`/gallery/plot_capacity_soc`; ``enerqit.capacity_so
    :members:
 
 Finite retention trajectories: :doc:`/gallery/plot_retention_audit`; ``audit_retention_paths`` in ``enerqit.capacity_soc`` evaluates every supplied loss path against the same response. No unsampled-rate guarantee.
+
+Discharge survival: :doc:`/gallery/plot_discharge_survival`; ``enerqit.discharge_survival.discharge_survival`` reports first exhaustion and unserved AC energy under a horizon-long shutdown rule. Evidence: ``research/discharge-survival-20261223.md``.
+
+.. automodule:: enerqit.discharge_survival
+   :members:

@@ -1008,7 +1008,7 @@
     "deployed": false
   },
   "retention_audit_20261222": {
-    "status": "locally_validated_pending_publication",
+    "status": "published_pr",
     "prior_head": "72c74ee47591c32d9b135d9ec27a7f4c88633c22",
     "record": "research/retention-audit-20261222.md",
     "partition": "finite explicitly paired retention paths for continuous fixed-response auditing",
@@ -1025,6 +1025,33 @@
     "hashes_sha256": {
       "enerqit/data/retention_audit_20261222.json": "32f3c4b4b0fc92a39f2ee24cf9ac7a164ed45da5ea31270593f9af10a580277b",
       "benchmarks/results/retention-audit-20261222.json": "d60e3757029e6847feee366c7c042eecb295194e991a35fff8ccc6dcf15df5a1"
+    },
+    "published_head": "c810286e5fd71d79de8752f289599630d94876b4",
+    "verified_ci_runs": [
+      51009024648,
+      51009035191,
+      51009035304
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "discharge_survival_20261223": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "c810286e5fd71d79de8752f289599630d94876b4",
+    "record": "research/discharge-survival-20261223.md",
+    "partition": "first exhaustion and unserved AC energy for prescribed piecewise-constant discharge with latched shutdown",
+    "unprocessed": [
+      "measured calibration",
+      "unsampled retention continuum",
+      "changing capacity",
+      "adaptive policies",
+      "thermal/current limits",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/discharge_survival_20261223.json": "7ecd6d530ab61ed4199f20f06cdb112a31edc329a9c0817909d7df81e5cc6373",
+      "benchmarks/results/discharge-survival-20261223.json": "bdce0a7d7e8734cdc902515b46ab467419abca1b6f9ac61208bb452109631954"
     }
   }
 }
