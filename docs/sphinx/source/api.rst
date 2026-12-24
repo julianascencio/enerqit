@@ -313,3 +313,5 @@ Discharge survival: :doc:`/gallery/plot_discharge_survival`; ``enerqit.discharge
 
 .. automodule:: enerqit.discharge_survival
    :members:
+
+Output-power screening: :doc:`/gallery/plot_discharge_limits`; ``discharge_survival`` accepts optional ``discharge_limit_ac_mw`` and reports power-first shortfall decomposition. Evidence: ``research/discharge-limits-20261224.md``.

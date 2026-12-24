@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-08",
+  "updated_on": "2026-12-24",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -1036,7 +1036,7 @@
     "deployed": false
   },
   "discharge_survival_20261223": {
-    "status": "locally_validated_pending_publication",
+    "status": "published_pr",
     "prior_head": "c810286e5fd71d79de8752f289599630d94876b4",
     "record": "research/discharge-survival-20261223.md",
     "partition": "first exhaustion and unserved AC energy for prescribed piecewise-constant discharge with latched shutdown",
@@ -1052,6 +1052,41 @@
     "hashes_sha256": {
       "enerqit/data/discharge_survival_20261223.json": "7ecd6d530ab61ed4199f20f06cdb112a31edc329a9c0817909d7df81e5cc6373",
       "benchmarks/results/discharge-survival-20261223.json": "bdce0a7d7e8734cdc902515b46ab467419abca1b6f9ac61208bb452109631954"
-    }
+    },
+    "published_head": "23045790499a89ca7cec05bd6bad6caa2eecabea",
+    "verified_ci_runs": [
+      51283713883,
+      51283723984,
+      51283724012
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "discharge_limits_20261224": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "23045790499a89ca7cec05bd6bad6caa2eecabea",
+    "record": "research/discharge-limits-20261224.md",
+    "partition": "declared AC output caps and power-first shortfall decomposition",
+    "hashes_sha256": {
+      "enerqit/data/discharge_limits_20261224.json": "a2d1c89c4fefe06fb50e1d2c20b3705dcbd0da7cc48e280ddd4ebeb2e7176906",
+      "benchmarks/results/discharge-limits-20261224.json": "55aacdaf5f5df0ba5cf12d90a2d0b1269c12f20828aef105e414c2c9ba2e448e"
+    },
+    "unprocessed": [
+      "measured calibration",
+      "thermal/current model",
+      "unsampled retention continuum",
+      "changing capacity",
+      "adaptive policies",
+      "recharge/restart",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result records exact SHA and CI; unpublished work retained for retry"
+  },
+  "source_date_resolution_20261224": {
+    "source": "https://www.entsoe.eu/news/2026/11/13/entso-e-winter-outlook-2026-2027-europe-is-prepared-some-risks-remain-in-specific-areas/",
+    "publication_date": "2026-11-13",
+    "status": "verified_primary_publication_date",
+    "supersedes": "ENTSO-E exact publication day unverified; historical records retained"
   }
 }

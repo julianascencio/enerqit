@@ -120,3 +120,5 @@ jobs:
       - run: python -m enerqit.retention_audit_study
       - run: python -m pytest tests/test_discharge_survival.py
       - run: python -m enerqit.discharge_survival_study
+      - run: python -m pytest tests/test_discharge_limits.py
+      - run: python -m enerqit.discharge_limits_study

@@ -402,3 +402,5 @@ Capacity/SOC readiness: `python -m enerqit.capacity_soc_study`; [offline gallery
 Finite retention audits: `python -m enerqit.retention_audit_study`; gallery `docs/examples/plot_retention_audit.py`, evidence `research/retention-audit-20261222.md`. Synthetic fixed-response stress test.
 
 Discharge survival: `python -m enerqit.discharge_survival_study`; gallery `docs/examples/plot_discharge_survival.py`. Explicit first exhaustion and unserved AC MWh, synthetic validation.
+
+Discharge power limits: `python -m enerqit.discharge_limits_study`; gallery `docs/examples/plot_discharge_limits.py`. Separate output-power and exhaustion shortfalls with synthetic design screening.
