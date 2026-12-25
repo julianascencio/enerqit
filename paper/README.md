@@ -201,3 +201,5 @@ Finite retention audits: `python -m enerqit.retention_audit_study`; gallery `doc
 Discharge survival: `python -m enerqit.discharge_survival_study`; gallery `docs/examples/plot_discharge_survival.py`. Explicit first exhaustion and unserved AC MWh, synthetic validation.
 
 Discharge power limits: `python -m enerqit.discharge_limits_study`; gallery `docs/examples/plot_discharge_limits.py`. Separate output-power and exhaustion shortfalls with synthetic design screening.
+
+Paired discharge scenarios: `python -m enerqit.discharge_scenarios_study`; see `docs/examples/plot_discharge_scenarios.py`.

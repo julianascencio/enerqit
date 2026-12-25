@@ -122,3 +122,5 @@ jobs:
       - run: python -m enerqit.discharge_survival_study
       - run: python -m pytest tests/test_discharge_limits.py
       - run: python -m enerqit.discharge_limits_study
+      - run: python -m pytest tests/test_discharge_scenarios.py
+      - run: python -m enerqit.discharge_scenarios_study

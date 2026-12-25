@@ -250,3 +250,5 @@ Finite retention trajectories: :doc:`/gallery/plot_retention_audit`; ``audit_ret
 Discharge survival: :doc:`/gallery/plot_discharge_survival`; ``enerqit.discharge_survival.discharge_survival`` reports first exhaustion and unserved AC energy under a horizon-long shutdown rule. Evidence: ``research/discharge-survival-20261223.md``.
 
 Output-power screening: :doc:`/gallery/plot_discharge_limits`; ``discharge_survival`` accepts optional ``discharge_limit_ac_mw`` and reports power-first shortfall decomposition. Evidence: ``research/discharge-limits-20261224.md``.
+
+Paired discharge scenarios: :doc:`/gallery/plot_discharge_scenarios`.

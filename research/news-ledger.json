@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-24",
+  "updated_on": "2026-12-25",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -1063,7 +1063,7 @@
     "deployed": false
   },
   "discharge_limits_20261224": {
-    "status": "locally_validated_pending_publication",
+    "status": "published_pr",
     "prior_head": "23045790499a89ca7cec05bd6bad6caa2eecabea",
     "record": "research/discharge-limits-20261224.md",
     "partition": "declared AC output caps and power-first shortfall decomposition",
@@ -1081,12 +1081,37 @@
       "commercial accreditation",
       "independent review"
     ],
-    "publication_checkpoint": "provider result records exact SHA and CI; unpublished work retained for retry"
+    "publication_checkpoint": "provider result records exact SHA and CI; unpublished work retained for retry",
+    "published_head": "9304a90a98af17dd54f86cf5e35e1ce7a8ba0f62",
+    "verified_ci_runs": [
+      51550881665,
+      51550890251,
+      51550890249
+    ],
+    "merged": false,
+    "deployed": false
   },
   "source_date_resolution_20261224": {
     "source": "https://www.entsoe.eu/news/2026/11/13/entso-e-winter-outlook-2026-2027-europe-is-prepared-some-risks-remain-in-specific-areas/",
     "publication_date": "2026-11-13",
     "status": "verified_primary_publication_date",
     "supersedes": "ENTSO-E exact publication day unverified; historical records retained"
+  },
+  "discharge_scenarios_20261225": {
+    "status": "locally_validated_pending_publication",
+    "record": "research/discharge-scenarios-20261225.md",
+    "hashes_sha256": {
+      "enerqit/data/discharge_scenarios_20261225.json": "04eb69618506e0ce88efb71e3a4a530d10c9ac99f2a8c12a878f788132a1bcb1",
+      "benchmarks/results/discharge-scenarios-20261225.json": "4f5bfbb2fa89f2d6fc6a9965a3939cb20522e06eb04bfded647ae11f2a75f90e"
+    },
+    "unprocessed": [
+      "measured joint calibration",
+      "unsampled continuum",
+      "thermal/current model",
+      "adaptive policies",
+      "recharge/restart",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI; retain unpublished items"
   }
 }
