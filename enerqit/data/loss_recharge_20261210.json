@@ -1,0 +1,32 @@
+{
+  "classification": "synthetic",
+  "license": "MIT (authored fixture only; no source articles redistributed)",
+  "start_utc": "2026-12-10T00:00:00Z",
+  "time_semantics": "Consecutive elapsed UTC intervals; no local-clock/DST interpretation",
+  "assumptions": "All power, energy, price, efficiency and loss values are engineered stress assumptions, not Ofgem project data. The 1%/hour rate illustrates timing sensitivity; it is not a typical battery estimate. Perfect foresight and permitted imports assumed.",
+  "source": {
+    "url": "https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects",
+    "published_on": "2026-12-04",
+    "event_on": "2026-12-04",
+    "reviewed_on": "2026-12-10",
+    "role": "Context only: conditional long-duration storage approvals, not operating/calibration data",
+    "response_sha256": null,
+    "hash_boundary": "Web text reviewed; original HTTP response bytes not acquired. Fixture hash is recorded separately."
+  },
+  "inputs": {
+    "discharge_mw": [0, 0, 0, 1],
+    "charge_limit_mw": [3, 0, 3, 0],
+    "hours": [1, 47, 1, 1],
+    "price_eur_mwh": [35, 0, 50, 0],
+    "capacity_dc_mwh": 3,
+    "initial_dc_mwh": 0,
+    "discharge_limit_mw": 1,
+    "terminal_dc_mwh": 0,
+    "terminal_max_dc_mwh": 0,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "auxiliary_dc_mw": [0, 0, 0, 0],
+    "loss_rate_per_hour": [0.01, 0.01, 0.01, 0.01],
+    "reserved_dc_mwh": 0
+  }
+}

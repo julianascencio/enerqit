@@ -1,0 +1,1013 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs; no third-party measurements",
+      "start_utc": "2026-12-21T00:00:00Z",
+      "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "context_source": "https://www.nj.gov/bpu/newsroom/2026/approved/20261216.html",
+      "context_publication_date": "2026-12-16",
+      "context_event_date": "2026-12-16",
+      "inputs": {
+        "net_ac_mw": [
+          -0.6,
+          -0.6
+        ],
+        "hours": [
+          1
+        ],
+        "usable_capacity_dc_mwh_bounds": [
+          0.8,
+          1.2
+        ],
+        "initial_usable_soc_bounds": [
+          0.75,
+          0.85
+        ],
+        "charge_efficiency_bounds": [
+          0.8,
+          1
+        ],
+        "discharge_efficiency_bounds": [
+          0.8,
+          1
+        ]
+      }
+    },
+    "benchmark_methods": {
+      "nominal": {
+        "lower_corner": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.8,
+              0.050000000000000155
+            ],
+            "minimum_dc_mwh": [
+              0.050000000000000155
+            ],
+            "maximum_dc_mwh": [
+              0.8
+            ],
+            "minimum_at_hours": [
+              1.0
+            ],
+            "maximum_at_hours": [
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0,
+            "feasible": true,
+            "endpoint_lower_violation_dc_mwh": 0.0,
+            "endpoint_upper_violation_dc_mwh": 0.0,
+            "endpoint_feasible": true,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 8.456400246359408e-05
+          },
+          "net_ac_mw": [
+            -0.6,
+            -0.6
+          ],
+          "net_dc_mw": [
+            -0.7499999999999999,
+            -0.7499999999999999
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "upper_corner": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.8,
+              0.20000000000000007
+            ],
+            "minimum_dc_mwh": [
+              0.20000000000000007
+            ],
+            "maximum_dc_mwh": [
+              0.8
+            ],
+            "minimum_at_hours": [
+              1.0
+            ],
+            "maximum_at_hours": [
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0,
+            "feasible": true,
+            "endpoint_lower_violation_dc_mwh": 0.0,
+            "endpoint_upper_violation_dc_mwh": 0.0,
+            "endpoint_feasible": true,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 4.200098919682205e-05
+          },
+          "net_ac_mw": [
+            -0.6,
+            -0.6
+          ],
+          "net_dc_mw": [
+            -0.6,
+            -0.6
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "robust_feasible": true,
+        "lower_violation_dc_mwh": 0.0,
+        "upper_violation_dc_mwh": 0.0,
+        "runtime_s": 0.000424454003223218
+      },
+      "coupled": {
+        "robust_feasible": false,
+        "lower_violation_dc_mwh": 0.1499999999999998,
+        "upper_violation_dc_mwh": 0.0,
+        "floor_witness": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.6000000000000001,
+              -0.1499999999999998
+            ],
+            "minimum_dc_mwh": [
+              -0.1499999999999998
+            ],
+            "maximum_dc_mwh": [
+              0.6000000000000001
+            ],
+            "minimum_at_hours": [
+              1.0
+            ],
+            "maximum_at_hours": [
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.1499999999999998,
+            "upper_violation_dc_mwh": 0.0,
+            "feasible": false,
+            "endpoint_lower_violation_dc_mwh": 0.1499999999999998,
+            "endpoint_upper_violation_dc_mwh": 0.0,
+            "endpoint_feasible": false,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 4.015900776721537e-05
+          },
+          "net_ac_mw": [
+            -0.6,
+            -0.6
+          ],
+          "net_dc_mw": [
+            -0.7499999999999999,
+            -0.7499999999999999
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "overflow_witness": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.68,
+              0.08000000000000007
+            ],
+            "minimum_dc_mwh": [
+              0.08000000000000007
+            ],
+            "maximum_dc_mwh": [
+              0.68
+            ],
+            "minimum_at_hours": [
+              1.0
+            ],
+            "maximum_at_hours": [
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0,
+            "feasible": true,
+            "endpoint_lower_violation_dc_mwh": 0.0,
+            "endpoint_upper_violation_dc_mwh": 0.0,
+            "endpoint_feasible": true,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 3.864700556732714e-05
+          },
+          "net_ac_mw": [
+            -0.6,
+            -0.6
+          ],
+          "net_dc_mw": [
+            -0.6,
+            -0.6
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "witness_capacity_dc_mwh": 0.8,
+        "usable_capacity_dc_mwh_bounds": [
+          0.8,
+          1.2
+        ],
+        "initial_usable_soc_bounds": [
+          0.75,
+          0.85
+        ],
+        "feasibility_tolerance_dc_mwh": 1e-08,
+        "runtime_s": 0.0002455810026731342
+      },
+      "overflow": {
+        "robust_feasible": false,
+        "lower_violation_dc_mwh": 0.0,
+        "upper_violation_dc_mwh": 0.08000000000000007,
+        "floor_witness": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.6000000000000001,
+              0.7600000000000001
+            ],
+            "minimum_dc_mwh": [
+              0.6000000000000001
+            ],
+            "maximum_dc_mwh": [
+              0.7600000000000001
+            ],
+            "minimum_at_hours": [
+              0.0
+            ],
+            "maximum_at_hours": [
+              1.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0,
+            "feasible": true,
+            "endpoint_lower_violation_dc_mwh": 0.0,
+            "endpoint_upper_violation_dc_mwh": 0.0,
+            "endpoint_feasible": true,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 3.559200558811426e-05
+          },
+          "net_ac_mw": [
+            0.2,
+            0.2
+          ],
+          "net_dc_mw": [
+            0.16000000000000003,
+            0.16000000000000003
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "overflow_witness": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.68,
+              0.8800000000000001
+            ],
+            "minimum_dc_mwh": [
+              0.68
+            ],
+            "maximum_dc_mwh": [
+              0.8800000000000001
+            ],
+            "minimum_at_hours": [
+              0.0
+            ],
+            "maximum_at_hours": [
+              1.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.08000000000000007,
+            "feasible": false,
+            "endpoint_lower_violation_dc_mwh": 0.0,
+            "endpoint_upper_violation_dc_mwh": 0.08000000000000007,
+            "endpoint_feasible": false,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 3.229700087103993e-05
+          },
+          "net_ac_mw": [
+            0.2,
+            0.2
+          ],
+          "net_dc_mw": [
+            0.2,
+            0.2
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "witness_capacity_dc_mwh": 0.8,
+        "usable_capacity_dc_mwh_bounds": [
+          0.8,
+          1.2
+        ],
+        "initial_usable_soc_bounds": [
+          0.75,
+          0.85
+        ],
+        "feasibility_tolerance_dc_mwh": 1e-08,
+        "runtime_s": 0.0001724439935060218
+      },
+      "idle": {
+        "robust_feasible": true,
+        "lower_violation_dc_mwh": 0.0,
+        "upper_violation_dc_mwh": 0.0,
+        "floor_witness": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.6400000000000001,
+              0.6400000000000001
+            ],
+            "minimum_dc_mwh": [
+              0.6400000000000001
+            ],
+            "maximum_dc_mwh": [
+              0.6400000000000001
+            ],
+            "minimum_at_hours": [
+              0.0
+            ],
+            "maximum_at_hours": [
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0,
+            "feasible": true,
+            "endpoint_lower_violation_dc_mwh": 0.0,
+            "endpoint_upper_violation_dc_mwh": 0.0,
+            "endpoint_feasible": true,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 3.158600884489715e-05
+          },
+          "net_ac_mw": [
+            0.0,
+            0.0
+          ],
+          "net_dc_mw": [
+            0.0,
+            0.0
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "overflow_witness": {
+          "audit": {
+            "boundary_dc_mwh": [
+              0.6400000000000001,
+              0.6400000000000001
+            ],
+            "minimum_dc_mwh": [
+              0.6400000000000001
+            ],
+            "maximum_dc_mwh": [
+              0.6400000000000001
+            ],
+            "minimum_at_hours": [
+              0.0
+            ],
+            "maximum_at_hours": [
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0,
+            "feasible": true,
+            "endpoint_lower_violation_dc_mwh": 0.0,
+            "endpoint_upper_violation_dc_mwh": 0.0,
+            "endpoint_feasible": true,
+            "feasibility_tolerance_dc_mwh": 1e-08,
+            "runtime_s": 7.043300138320774e-05
+          },
+          "net_ac_mw": [
+            0.0,
+            0.0
+          ],
+          "net_dc_mw": [
+            0.0,
+            0.0
+          ],
+          "hours": [
+            1.0
+          ],
+          "boundary_elapsed_hours": [
+            0.0,
+            1.0
+          ],
+          "original_boundary_indices": [
+            0,
+            1
+          ]
+        },
+        "witness_capacity_dc_mwh": 0.8,
+        "usable_capacity_dc_mwh_bounds": [
+          0.8,
+          1.2
+        ],
+        "initial_usable_soc_bounds": [
+          0.8,
+          0.8
+        ],
+        "feasibility_tolerance_dc_mwh": 1e-08,
+        "runtime_s": 0.0001984919945243746
+      },
+      "hand_reference": {
+        "worst_initial_dc_mwh": 0.6000000000000001,
+        "required_discharge_dc_mwh": 0.7499999999999999,
+        "available_ac_mwh": 0.4800000000000001,
+        "requested_ac_mwh": 0.6,
+        "undeliverable_ac_mwh": 0.11999999999999988,
+        "false_independent_idle_excess_dc_mwh": 0.15999999999999992
+      },
+      "methods": "Classical physical audits only; no quantum-inspired, hybrid, circuit or hardware execution",
+      "economics": "0.12 AC MWh cannot be supplied in the worst declared case; no market price, tariff, penalty or realized revenue modeled"
+    },
+    "assess_sensitivity": {
+      "capacity_lower_bound": {
+        "0.6": {
+          "robust_feasible": false,
+          "lower_violation_dc_mwh": 0.29999999999999993,
+          "upper_violation_dc_mwh": 0.0,
+          "floor_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                0.44999999999999996,
+                -0.29999999999999993
+              ],
+              "minimum_dc_mwh": [
+                -0.29999999999999993
+              ],
+              "maximum_dc_mwh": [
+                0.44999999999999996
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.29999999999999993,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": false,
+              "endpoint_lower_violation_dc_mwh": 0.29999999999999993,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": false,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 5.9797996073029935e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.7499999999999999,
+              -0.7499999999999999
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "overflow_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                0.51,
+                -0.08999999999999997
+              ],
+              "minimum_dc_mwh": [
+                -0.08999999999999997
+              ],
+              "maximum_dc_mwh": [
+                0.51
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.08999999999999997,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": false,
+              "endpoint_lower_violation_dc_mwh": 0.08999999999999997,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": false,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 6.130000110715628e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.6,
+              -0.6
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "witness_capacity_dc_mwh": 0.6,
+          "usable_capacity_dc_mwh_bounds": [
+            0.6,
+            1.2
+          ],
+          "initial_usable_soc_bounds": [
+            0.75,
+            0.85
+          ],
+          "feasibility_tolerance_dc_mwh": 1e-08,
+          "runtime_s": 0.0003020739968633279
+        },
+        "0.8": {
+          "robust_feasible": false,
+          "lower_violation_dc_mwh": 0.1499999999999998,
+          "upper_violation_dc_mwh": 0.0,
+          "floor_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                0.6000000000000001,
+                -0.1499999999999998
+              ],
+              "minimum_dc_mwh": [
+                -0.1499999999999998
+              ],
+              "maximum_dc_mwh": [
+                0.6000000000000001
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.1499999999999998,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": false,
+              "endpoint_lower_violation_dc_mwh": 0.1499999999999998,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": false,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 8.99419974302873e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.7499999999999999,
+              -0.7499999999999999
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "overflow_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                0.68,
+                0.08000000000000007
+              ],
+              "minimum_dc_mwh": [
+                0.08000000000000007
+              ],
+              "maximum_dc_mwh": [
+                0.68
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": true,
+              "endpoint_lower_violation_dc_mwh": 0.0,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": true,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 3.7514997529797256e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.6,
+              -0.6
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "witness_capacity_dc_mwh": 0.8,
+          "usable_capacity_dc_mwh_bounds": [
+            0.8,
+            1.2
+          ],
+          "initial_usable_soc_bounds": [
+            0.75,
+            0.85
+          ],
+          "feasibility_tolerance_dc_mwh": 1e-08,
+          "runtime_s": 0.0002963159931823611
+        },
+        "1.0": {
+          "robust_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0,
+          "floor_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                0.75,
+                1.1102230246251565e-16
+              ],
+              "minimum_dc_mwh": [
+                1.1102230246251565e-16
+              ],
+              "maximum_dc_mwh": [
+                0.75
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": true,
+              "endpoint_lower_violation_dc_mwh": 0.0,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": true,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 3.220699727535248e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.7499999999999999,
+              -0.7499999999999999
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "overflow_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                0.85,
+                0.25
+              ],
+              "minimum_dc_mwh": [
+                0.25
+              ],
+              "maximum_dc_mwh": [
+                0.85
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": true,
+              "endpoint_lower_violation_dc_mwh": 0.0,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": true,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 3.214699972886592e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.6,
+              -0.6
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "witness_capacity_dc_mwh": 1.0,
+          "usable_capacity_dc_mwh_bounds": [
+            1.0,
+            1.2
+          ],
+          "initial_usable_soc_bounds": [
+            0.75,
+            0.85
+          ],
+          "feasibility_tolerance_dc_mwh": 1e-08,
+          "runtime_s": 0.0001893980079330504
+        },
+        "1.2": {
+          "robust_feasible": true,
+          "lower_violation_dc_mwh": 0.0,
+          "upper_violation_dc_mwh": 0.0,
+          "floor_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                0.8999999999999999,
+                0.15000000000000002
+              ],
+              "minimum_dc_mwh": [
+                0.15000000000000002
+              ],
+              "maximum_dc_mwh": [
+                0.8999999999999999
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": true,
+              "endpoint_lower_violation_dc_mwh": 0.0,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": true,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 5.0614995416253805e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.7499999999999999,
+              -0.7499999999999999
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "overflow_witness": {
+            "audit": {
+              "boundary_dc_mwh": [
+                1.02,
+                0.42000000000000004
+              ],
+              "minimum_dc_mwh": [
+                0.42000000000000004
+              ],
+              "maximum_dc_mwh": [
+                1.02
+              ],
+              "minimum_at_hours": [
+                1.0
+              ],
+              "maximum_at_hours": [
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0,
+              "feasible": true,
+              "endpoint_lower_violation_dc_mwh": 0.0,
+              "endpoint_upper_violation_dc_mwh": 0.0,
+              "endpoint_feasible": true,
+              "feasibility_tolerance_dc_mwh": 1e-08,
+              "runtime_s": 5.558200064115226e-05
+            },
+            "net_ac_mw": [
+              -0.6,
+              -0.6
+            ],
+            "net_dc_mw": [
+              -0.6,
+              -0.6
+            ],
+            "hours": [
+              1.0
+            ],
+            "boundary_elapsed_hours": [
+              0.0,
+              1.0
+            ],
+            "original_boundary_indices": [
+              0,
+              1
+            ]
+          },
+          "witness_capacity_dc_mwh": 1.2,
+          "usable_capacity_dc_mwh_bounds": [
+            1.2,
+            1.2
+          ],
+          "initial_usable_soc_bounds": [
+            0.75,
+            0.85
+          ],
+          "feasibility_tolerance_dc_mwh": 1e-08,
+          "runtime_s": 0.0002395719930063933
+        }
+      },
+      "scaling": {
+        "1": 0.0002370389993302524,
+        "64": 0.0011628499923972413,
+        "2048": 0.028092603010009043
+      }
+    },
+    "prepare_handoff": {
+      "next_action": "Calibrate usable capacity and convert BMS SOC into the declared usable-energy fraction, then validate synchronized AC/DC response; retain commercial and independent review.",
+      "execution_authorized": false
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "7d0aa385f33784d7dd63a1293a5b7e369f015ed7ab39d6bd21abe39f306f3e4f",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.2",
+      "enerqit": "0.1.0"
+    }
+  },
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "requested_revision": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "vcs": "git"
+    }
+  }
+}

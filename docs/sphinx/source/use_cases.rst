@@ -186,3 +186,35 @@ exact terminal obligations; see :doc:`/firm_duration`.
 :doc:`auxiliary_recharge` funds battery DC auxiliaries between mandatory services.
 
 :doc:`/gallery/plot_shared_import` screens recharge feasibility behind shared connections.
+
+:doc:`/gallery/plot_standing_loss_recharge` selects recharge timing under standing losses and identifies infeasible loss-unaware plans.
+
+:doc:`/gallery/plot_common_loss_recharge` commits one loss-aware charging schedule across declared service paths.
+
+:doc:`/gallery/plot_shared_loss_recharge` coordinates heterogeneous losses behind a gross import cap.
+
+:doc:`/gallery/plot_auxiliary_paths` protects both energy bounds under auxiliary scenarios.
+
+Finite retention scenarios: :doc:`/common_recharge` and :doc:`/gallery/plot_loss_paths`; evidence in ``research/loss-paths-20261215.md``.
+
+Discrete charging-step limits: :doc:`/common_recharge` and :doc:`/gallery/plot_charge_steps`; research in ``research/charge-steps-20261216.md``.
+
+Continuous inventory under linear net DC ramps: :doc:`/ramp_inventory` and :doc:`/gallery/plot_ramp_inventory`; evidence in ``research/ramp-inventory-20261217.md``.
+
+Directional AC conversion: :doc:`/gallery/plot_ac_ramp`; ``enerqit.ac_ramp.audit_ac_ramp`` splits power reversals before applying efficiency. Evidence: ``research/ac-ramp-20261218.md``.
+
+Efficiency uncertainty envelopes: :doc:`/gallery/plot_efficiency_box`; ``enerqit.efficiency_box.audit_efficiency_box`` audits both inventory limits across a declared constant-efficiency box.
+
+Joint initial-energy/efficiency bounds: :doc:`/gallery/plot_initial_energy`; ``audit_efficiency_box`` accepts mutually exclusive ``initial_dc_mwh`` or ``initial_dc_mwh_bounds`` in usable DC MWh.
+
+Capacity/SOC readiness: :doc:`/gallery/plot_capacity_soc`; ``enerqit.capacity_soc.audit_capacity_soc_box`` preserves initial energy = usable SOC times usable capacity. Synthetic validation, fixed AC response, no field certification. Evidence: ``research/capacity-soc-20261221.md``.
+
+Finite retention trajectories: :doc:`/gallery/plot_retention_audit`; ``audit_retention_paths`` in ``enerqit.capacity_soc`` evaluates every supplied loss path against the same response. No unsampled-rate guarantee.
+
+Discharge survival: :doc:`/gallery/plot_discharge_survival`; ``enerqit.discharge_survival.discharge_survival`` reports first exhaustion and unserved AC energy under a horizon-long shutdown rule. Evidence: ``research/discharge-survival-20261223.md``.
+
+Output-power screening: :doc:`/gallery/plot_discharge_limits`; ``discharge_survival`` accepts optional ``discharge_limit_ac_mw`` and reports power-first shortfall decomposition. Evidence: ``research/discharge-limits-20261224.md``.
+
+Paired discharge scenarios: :doc:`/gallery/plot_discharge_scenarios`.
+
+Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.

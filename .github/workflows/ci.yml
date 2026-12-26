@@ -94,3 +94,35 @@ jobs:
       - run: python -m enerqit.aux_recharge_study
       - run: python -m pytest tests/test_shared_import.py
       - run: python -m enerqit.shared_import_study
+      - run: python -m pytest tests/test_loss_recharge.py
+      - run: python -m enerqit.loss_recharge_study
+      - run: python -m pytest tests/test_common_loss.py
+      - run: python -m enerqit.common_loss_study
+      - run: python -m pytest tests/test_shared_loss.py
+      - run: python -m enerqit.shared_loss_study
+      - run: python -m pytest tests/test_auxiliary_paths.py
+      - run: python -m enerqit.auxiliary_paths_study
+      - run: python -m pytest tests/test_loss_paths.py
+      - run: python -m enerqit.loss_paths_study
+      - run: python -m pytest tests/test_charge_steps.py
+      - run: python -m enerqit.charge_steps_study
+      - run: python -m pytest tests/test_ramp_inventory.py
+      - run: python -m enerqit.ramp_inventory_study
+      - run: python -m pytest tests/test_ac_ramp.py
+      - run: python -m enerqit.ac_ramp_study
+      - run: python -m pytest tests/test_efficiency_box.py
+      - run: python -m enerqit.efficiency_box_study
+      - run: python -m pytest tests/test_initial_energy_box.py
+      - run: python -m enerqit.initial_energy_study
+      - run: python -m pytest tests/test_capacity_soc.py
+      - run: python -m enerqit.capacity_soc_study
+      - run: python -m pytest tests/test_retention_audit.py
+      - run: python -m enerqit.retention_audit_study
+      - run: python -m pytest tests/test_discharge_survival.py
+      - run: python -m enerqit.discharge_survival_study
+      - run: python -m pytest tests/test_discharge_limits.py
+      - run: python -m enerqit.discharge_limits_study
+      - run: python -m pytest tests/test_discharge_scenarios.py
+      - run: python -m enerqit.discharge_scenarios_study
+      - run: python -m pytest tests/test_charge_windows.py
+      - run: python -m enerqit.charge_windows_study

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-08",
+  "updated_on": "2026-12-26",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -231,7 +231,7 @@
       "as_of": "2026-11-11",
       "candidates": [
         {
-          "case": "Türkiye interconnection report",
+          "case": "T\u00fcrkiye interconnection report",
           "date": "2026-11-10",
           "impact": "Secure transfer and regional electricity value",
           "evidence": "Primary analysis, historical trade totals not topology",
@@ -757,5 +757,384 @@
       "forecast uncertainty",
       "degradation"
     ]
+  },
+  "loss_recharge_20261210": {
+    "status": "proposed_contribution",
+    "selection": "research/loss-recharge-20261210.md",
+    "fixture": "enerqit/data/loss_recharge_20261210.json",
+    "base_commit": "9095476eb730e580103bca0a85f8a8b267c5f6fc",
+    "resumed_checkpoint": "2026-12-08",
+    "completed_partition": "continuous proportional-loss recharge implementation and local scientific reference validation",
+    "publication_checkpoint": "See exact-head PR and provider result; not assumed from local work",
+    "unprocessed": [
+      "field calibration",
+      "uncertain auxiliaries",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation"
+    ],
+    "next_source_review": "Refresh changed primary publications only; retain unchanged historical evidence",
+    "candidates": [
+      "Ofgem 2026-12-04 selected backlog",
+      "SECI 2026-12-07 existing monthly audit overlap",
+      "RWE Thor 2026-12-07 missing operating series",
+      "EIA 2026-12-03 aggregate data",
+      "Mercury 2026-12-08 secondary evidence only"
+    ]
+  },
+  "loss_accounting_20261211": {
+    "status": "proposed_pr28_update",
+    "selection": "research/loss-accounting-20261211.md",
+    "prior_head": "0df00d146f6626a0a1549f2cbec26a6d4a5d58cb",
+    "completed_partition": "analytic integrated loss reporting with high-precision reference tests",
+    "unprocessed": [
+      "field calibration",
+      "NESO direct source retrieval",
+      "common-path loss coupling",
+      "shared-import loss coupling",
+      "independent human review"
+    ]
+  },
+  "common_loss_20261212": {
+    "status": "locally_validated_pr28_batch",
+    "selection": "research/common-loss-20261212.md",
+    "prior_head": "5b619415248b8edf855c83721512cb26875d4acb",
+    "fixture": "enerqit/data/common_loss_20261212.json",
+    "completed_source_partition": "NESO 10 December primary text directly retrieved; publication/event distinction checked",
+    "implementation_partition": "common-path proportional loss and auxiliary coupling",
+    "publication_checkpoint": "See exact-head PR and provider result; local work alone does not advance publication",
+    "unprocessed": [
+      "field calibration",
+      "adaptive information sets",
+      "path and parameter uncertainty",
+      "shared-import loss coupling",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent human review"
+    ],
+    "completed_partition": "common-path loss/auxiliary coupling with independent scientific tests, actual agent run, benchmarks and gallery",
+    "hashes_sha256": {
+      "enerqit/data/common_loss_20261212.json": "e0e90803456b18cf2f632d1cbf504aaf33d6ca0ca20fdf5a78d6f5a33aa201a5",
+      "benchmarks/results/common-loss-20261212.json": "c81434ffa4211b388284981b002752b137dd4c6e9aa2dafc36ad4fbaa40f6848"
+    }
+  },
+  "shared_loss_20261213": {
+    "status": "locally_validated_pr28_batch",
+    "prior_head": "515a447c490dae5497e3d047d491cebfb506cd28",
+    "selection": "research/shared-loss-20261213.md",
+    "fixture": "enerqit/data/shared_loss_20261213.json",
+    "partition": "shared-import losses and auxiliaries",
+    "unprocessed": [
+      "field calibration",
+      "net connection flows",
+      "uncertain auxiliaries",
+      "adaptive information sets",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "Exact head and CI in PR/provider result; do not infer publication from local work",
+    "hashes_sha256": {
+      "enerqit/data/shared_loss_20261213.json": "d5c5bbcd15bc1d563d84d625ab892ff68cdce7eea82047d2379eac0c0ffd29ae",
+      "benchmarks/results/shared-loss-20261213.json": "6cc01f9151a5d648fa9bef0f2cc44160a717d8b3ec9bf6b05d925789c5584fb2"
+    }
+  },
+  "auxiliary_paths_20261214": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "f63dec3b1ee3829fb3af3c4897f4b60298ccda91",
+    "selection": "research/auxiliary-paths-20261214.md",
+    "fixture": "enerqit/data/auxiliary_paths_20261214.json",
+    "partition": "finite joint auxiliary/service scenarios",
+    "unprocessed": [
+      "measured auxiliary calibration",
+      "adaptive information sets",
+      "arbitrary parameter uncertainty",
+      "net connection/internal sharing",
+      "thermal/ramp/current constraints",
+      "commercial accreditation",
+      "independent review",
+      "Pacifico issuer full-source retrieval"
+    ],
+    "publication_checkpoint": "Exact head and CI in PR/provider result, not inferred from local completion"
+  },
+  "loss_paths_20261215": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "aa9616ed9d7ba71e16959cdfcf01139f1242dfe7",
+    "record": "research/loss-paths-20261215.md",
+    "completed_partition": "finite paired retention/service/auxiliary paths",
+    "unprocessed": [
+      "measured calibration",
+      "arbitrary efficiency/reserve uncertainty",
+      "adaptive information sets",
+      "net connection/internal sharing",
+      "thermal/ramp/current constraints",
+      "Innergex full release retrieval",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA only"
+  },
+  "charge_steps_20261216": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "ec6f3f7b5ab9721259331d07f77e45a9edd5c313",
+    "record": "research/charge-steps-20261216.md",
+    "partition": "discrete charging-setpoint limits only",
+    "unprocessed": [
+      "continuous net-power ramp dynamics",
+      "thermal/current limits",
+      "measured calibration",
+      "efficiency/reserve uncertainty",
+      "adaptive controls",
+      "net connection/internal sharing",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA only"
+  },
+  "ramp_inventory_20261217": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "0c4471d8923594c2dd555166732a31736a1ed078",
+    "record": "research/ramp-inventory-20261217.md",
+    "partition": "continuous inventory extrema for piecewise-linear net DC power with interval-constant loss only",
+    "unprocessed": [
+      "nonlinear response and controller calibration",
+      "thermal/current limits",
+      "measured data calibration",
+      "arbitrary efficiency/reserve uncertainty",
+      "adaptive controls",
+      "net connection/internal sharing",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI only; unpublished work retained for retry",
+    "hashes_sha256": {
+      "enerqit/data/ramp_inventory_20261217.json": "6d2d4717fa957d816c21f938468b8ce79ea3eddd1de9462a67f36744f9590bb4",
+      "benchmarks/results/ramp-inventory-20261217.json": "c5cba0923dbe153f5ccf0cf6f89bfcfb60fcbe7b764547f1132ceae16287c558"
+    }
+  },
+  "ac_ramp_20261218": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "3ec5d875233c532380c1c743e48c70f2adfe0cc2",
+    "record": "research/ac-ramp-20261218.md",
+    "partition": "constant directional AC efficiency and constant DC auxiliaries for continuous ramps",
+    "unprocessed": [
+      "measured calibration",
+      "nonlinear response",
+      "thermal/current limits",
+      "adaptive control",
+      "variable efficiency",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/ac_ramp_20261218.json": "cf517ca9df7dbb3734bca5c118bbb69040aff026b3f437de31457d446efd4efe",
+      "benchmarks/results/ac-ramp-20261218.json": "199ea02eba02dd3deefd29737dab1b2a40ca35ca6dcebcb15b378d845143737a"
+    }
+  },
+  "efficiency_box_20261219": {
+    "status": "locally_validated_pending_publication",
+    "prior_head": "da7b64886fcf1726939bc0aea38c23cce4e64b94",
+    "record": "research/efficiency-box-20261219.md",
+    "partition": "constant directional-efficiency box inventory envelope only",
+    "unprocessed": [
+      "measured calibration",
+      "uncertain initial SOC and retention",
+      "adaptive policies",
+      "state-dependent efficiency",
+      "thermal/current limits",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/efficiency_box_20261219.json": "44b3677ca905260b00ff6b7b73b301bca7d8b82c9e10f5ea22c5c2e188999ea8",
+      "benchmarks/results/efficiency-box-20261219.json": "7dd2bdd6f31e60a16b6b32b148ab3ec09d9bb0a4b4ad74fd2ca40bb46cafd5ca"
+    }
+  },
+  "initial_energy_20261220": {
+    "status": "published_pr",
+    "prior_head": "da9dd9e6f1b3669b68f0279a75ece1d106d041b8",
+    "record": "research/initial-energy-20261220.md",
+    "partition": "independent initial usable DC energy interval jointly with constant directional efficiency box",
+    "unprocessed": [
+      "measured calibration",
+      "uncertain retention and usable capacity",
+      "adaptive policies",
+      "state-dependent efficiency",
+      "thermal/current limits",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/initial_energy_20261220.json": "4a293b83c8482277f3e413283a5a3fe76e8cbb6abc537e8285cdf7728b04f8b7",
+      "benchmarks/results/initial-energy-20261220.json": "bfb927f273e4fef3ec7042eb0d6f2f274016a967a9a7e5f962cdc4a4c49a83e8"
+    },
+    "published_head": "f66d5e470674a5fabecaf50b1708d67cb6728e5d",
+    "pr_url": "https://github.com/julianascencio/enerqit/pull/28",
+    "verified_ci_runs": [
+      50604310521,
+      50604314874,
+      50604314910
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "capacity_soc_20261221": {
+    "status": "published_pr",
+    "prior_head": "f66d5e470674a5fabecaf50b1708d67cb6728e5d",
+    "record": "research/capacity-soc-20261221.md",
+    "partition": "fixed usable capacity and usable SOC uncertainty with coupled initial energy",
+    "unprocessed": [
+      "measured capacity and BMS conversion calibration",
+      "uncertain retention",
+      "changing capacity and capacity-dependent parameters",
+      "adaptive policies",
+      "state-dependent efficiency",
+      "thermal/current limits",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "source_gaps": [
+      "BC 18 December release body incomplete",
+      "ENTSO-E exact publication day unverified"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI only; unpublished work retained for retry",
+    "hashes_sha256": {
+      "enerqit/data/capacity_soc_20261221.json": "7d0aa385f33784d7dd63a1293a5b7e369f015ed7ab39d6bd21abe39f306f3e4f",
+      "benchmarks/results/capacity-soc-20261221.json": "bc0484cfd2fb3adacfc4982826e17d98ede31d9e3b648ecaccb1a7199c226e4f"
+    },
+    "published_head": "72c74ee47591c32d9b135d9ec27a7f4c88633c22",
+    "verified_ci_runs": [
+      50759158152,
+      50759165227,
+      50759165297
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "retention_audit_20261222": {
+    "status": "published_pr",
+    "prior_head": "72c74ee47591c32d9b135d9ec27a7f4c88633c22",
+    "record": "research/retention-audit-20261222.md",
+    "partition": "finite explicitly paired retention paths for continuous fixed-response auditing",
+    "unprocessed": [
+      "measured calibration",
+      "unsampled retention continuum",
+      "changing capacity",
+      "capacity-dependent parameters",
+      "adaptive policies",
+      "thermal/current limits",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/retention_audit_20261222.json": "32f3c4b4b0fc92a39f2ee24cf9ac7a164ed45da5ea31270593f9af10a580277b",
+      "benchmarks/results/retention-audit-20261222.json": "d60e3757029e6847feee366c7c042eecb295194e991a35fff8ccc6dcf15df5a1"
+    },
+    "published_head": "c810286e5fd71d79de8752f289599630d94876b4",
+    "verified_ci_runs": [
+      51009024648,
+      51009035191,
+      51009035304
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "discharge_survival_20261223": {
+    "status": "published_pr",
+    "prior_head": "c810286e5fd71d79de8752f289599630d94876b4",
+    "record": "research/discharge-survival-20261223.md",
+    "partition": "first exhaustion and unserved AC energy for prescribed piecewise-constant discharge with latched shutdown",
+    "unprocessed": [
+      "measured calibration",
+      "unsampled retention continuum",
+      "changing capacity",
+      "adaptive policies",
+      "thermal/current limits",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "hashes_sha256": {
+      "enerqit/data/discharge_survival_20261223.json": "7ecd6d530ab61ed4199f20f06cdb112a31edc329a9c0817909d7df81e5cc6373",
+      "benchmarks/results/discharge-survival-20261223.json": "bdce0a7d7e8734cdc902515b46ab467419abca1b6f9ac61208bb452109631954"
+    },
+    "published_head": "23045790499a89ca7cec05bd6bad6caa2eecabea",
+    "verified_ci_runs": [
+      51283713883,
+      51283723984,
+      51283724012
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "discharge_limits_20261224": {
+    "status": "published_pr",
+    "prior_head": "23045790499a89ca7cec05bd6bad6caa2eecabea",
+    "record": "research/discharge-limits-20261224.md",
+    "partition": "declared AC output caps and power-first shortfall decomposition",
+    "hashes_sha256": {
+      "enerqit/data/discharge_limits_20261224.json": "a2d1c89c4fefe06fb50e1d2c20b3705dcbd0da7cc48e280ddd4ebeb2e7176906",
+      "benchmarks/results/discharge-limits-20261224.json": "55aacdaf5f5df0ba5cf12d90a2d0b1269c12f20828aef105e414c2c9ba2e448e"
+    },
+    "unprocessed": [
+      "measured calibration",
+      "thermal/current model",
+      "unsampled retention continuum",
+      "changing capacity",
+      "adaptive policies",
+      "recharge/restart",
+      "commercial accreditation",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result records exact SHA and CI; unpublished work retained for retry",
+    "published_head": "9304a90a98af17dd54f86cf5e35e1ce7a8ba0f62",
+    "verified_ci_runs": [
+      51550881665,
+      51550890251,
+      51550890249
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "source_date_resolution_20261224": {
+    "source": "https://www.entsoe.eu/news/2026/11/13/entso-e-winter-outlook-2026-2027-europe-is-prepared-some-risks-remain-in-specific-areas/",
+    "publication_date": "2026-11-13",
+    "status": "verified_primary_publication_date",
+    "supersedes": "ENTSO-E exact publication day unverified; historical records retained"
+  },
+  "discharge_scenarios_20261225": {
+    "status": "published_pr",
+    "record": "research/discharge-scenarios-20261225.md",
+    "hashes_sha256": {
+      "enerqit/data/discharge_scenarios_20261225.json": "04eb69618506e0ce88efb71e3a4a530d10c9ac99f2a8c12a878f788132a1bcb1",
+      "benchmarks/results/discharge-scenarios-20261225.json": "4f5bfbb2fa89f2d6fc6a9965a3939cb20522e06eb04bfded647ae11f2a75f90e"
+    },
+    "unprocessed": [
+      "measured joint calibration",
+      "unsampled continuum",
+      "thermal/current model",
+      "adaptive policies",
+      "recharge/restart",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI; retain unpublished items",
+    "published_head": "7ac1a32f3edb004ffb2f6507e338c77843c8bd10",
+    "verified_ci_runs": [
+      51758102654,
+      51758107429,
+      51758107475
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "charge_windows_20261226": {
+    "status": "locally_validated_pending_publication",
+    "record": "research/charge-windows-20261226.md",
+    "hashes_sha256": {
+      "enerqit/data/charge_windows_20261226.json": "150c903d64dad464db9e6930c9b4977e030295f4ca5f3773ffedc8f0cc194976",
+      "benchmarks/results/charge-windows-20261226.json": "9485eeaa5217e2c782c2e98352585fb7d041a577290bdcca0d578e535eba1a2f"
+    },
+    "unprocessed": [
+      "actual authorized limits",
+      "measured calibration",
+      "grid stability",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result records exact SHA and CI; unpublished items retained"
   }
 }

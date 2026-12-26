@@ -376,3 +376,35 @@ Firm-duration numerical validation now covers tiny service withdrawals against l
 [Auxiliary-aware recharge](docs/examples/plot_auxiliary_recharge.py) includes DC consumption in minimum-cost service preparation.
 
 [Shared import recharge](docs/examples/plot_shared_import.py): coordinate batteries under a gross import limit.
+
+[Standing-loss recharge](docs/examples/plot_standing_loss_recharge.py): continuous-loss physics can change the cheapest feasible import window.
+
+[Loss-aware common recharge](docs/examples/plot_common_loss_recharge.py): one charging commitment across service alternatives, with continuous losses and auxiliaries.
+
+[Loss-aware shared import](docs/examples/plot_shared_loss_recharge.py): allocate scarce charging capacity among batteries with different losses.
+
+[Auxiliary scenario recharge](docs/examples/plot_auxiliary_paths.py): protect against depletion and overflow under alternative DC auxiliary profiles.
+
+Finite retention scenarios: [offline gallery](docs/examples/plot_loss_paths.py); research and validation in `research/loss-paths-20261215.md`.
+
+Discrete charging steps: `enerqit.common_recharge`, `docs/examples/plot_charge_steps.py`, research in `research/charge-steps-20261216.md`.
+
+Continuous battery inventory: `enerqit.ramp_inventory.audit_ramp_inventory`, `docs/examples/plot_ramp_inventory.py`; run `python -m enerqit.ramp_inventory_study`. Synthetic evidence in `research/ramp-inventory-20261217.md`.
+
+Directional AC ramps: `enerqit.ac_ramp.audit_ac_ramp`; run `python -m enerqit.ac_ramp_study`. See `docs/examples/plot_ac_ramp.py` and `research/ac-ramp-20261218.md`.
+
+Efficiency uncertainty: `python -m enerqit.efficiency_box_study`; gallery `docs/examples/plot_efficiency_box.py`, evidence `research/efficiency-box-20261219.md`. Classical envelope audit, no quantum advantage claim.
+
+Initial-energy uncertainty: `python -m enerqit.initial_energy_study`; gallery `docs/examples/plot_initial_energy.py`, evidence `research/initial-energy-20261220.md`. Synthetic joint-box audit, no quantum advantage claim.
+
+Capacity/SOC readiness: `python -m enerqit.capacity_soc_study`; [offline gallery](docs/examples/plot_capacity_soc.py), evidence `research/capacity-soc-20261221.md`. Coupled usable-capacity/SOC audit with synthetic validation; no quantum execution.
+
+Finite retention audits: `python -m enerqit.retention_audit_study`; gallery `docs/examples/plot_retention_audit.py`, evidence `research/retention-audit-20261222.md`. Synthetic fixed-response stress test.
+
+Discharge survival: `python -m enerqit.discharge_survival_study`; gallery `docs/examples/plot_discharge_survival.py`. Explicit first exhaustion and unserved AC MWh, synthetic validation.
+
+Discharge power limits: `python -m enerqit.discharge_limits_study`; gallery `docs/examples/plot_discharge_limits.py`. Separate output-power and exhaustion shortfalls with synthetic design screening.
+
+Paired discharge scenarios: `python -m enerqit.discharge_scenarios_study`; see `docs/examples/plot_discharge_scenarios.py`.
+
+Charging restrictions: `python -m enerqit.charge_windows_study`; see `docs/examples/plot_charge_windows.py`.
