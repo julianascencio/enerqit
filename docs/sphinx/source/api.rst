@@ -320,3 +320,8 @@ Paired discharge scenarios: :doc:`/gallery/plot_discharge_scenarios`.
 
 .. automodule:: enerqit.discharge_scenarios
    :members:
+
+Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.
+
+.. automodule:: enerqit.charge_windows
+   :members:

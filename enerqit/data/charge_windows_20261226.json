@@ -1,0 +1,31 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored assumptions; no operating observations",
+  "start_utc": "2026-12-26T00:00:00Z",
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "hours": [
+    1,
+    1,
+    1
+  ],
+  "caps": [
+    1,
+    1,
+    0
+  ],
+  "prices": [
+    20,
+    80,
+    0
+  ],
+  "discharge": [
+    0,
+    0,
+    1
+  ],
+  "restriction": [
+    0.5,
+    1,
+    0
+  ]
+}
