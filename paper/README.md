@@ -205,3 +205,5 @@ Discharge power limits: `python -m enerqit.discharge_limits_study`; gallery `doc
 Paired discharge scenarios: `python -m enerqit.discharge_scenarios_study`; see `docs/examples/plot_discharge_scenarios.py`.
 
 Charging restrictions: `python -m enerqit.charge_windows_study`; see `docs/examples/plot_charge_windows.py`.
+
+Charging-plan audit: `python -m enerqit.charge_audit_study`; see `docs/examples/plot_charge_audit.py`.

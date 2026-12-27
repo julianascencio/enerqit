@@ -325,3 +325,5 @@ Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.
 
 .. automodule:: enerqit.charge_windows
    :members:
+
+Charging-plan restriction audit: :doc:`/gallery/plot_charge_audit`.

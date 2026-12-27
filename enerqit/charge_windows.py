@@ -56,3 +56,33 @@ def compile_charge_windows(hours: Sequence[float], base_limit_ac_mw: Sequence[fl
     return dict(hours=dt.tolist(),parent_index=parents.tolist(),charge_limit_mw=limits.tolist(),
         conservative_charge_limit_mw=coarse.tolist(),
         exact_headroom_ac_mwh=float(limits@dt),conservative_headroom_ac_mwh=float(coarse@h))
+
+
+def audit_charge_windows(charge_ac_mw: Sequence[float], hours: Sequence[float],
+                         base_limit_ac_mw: Sequence[float],
+                         restrictions: Sequence[ChargeRestriction]) -> dict:
+    """Measure cap exceedance of a prescribed interval-constant AC charging plan.
+
+    Reuse exact endpoint partition and input bounds from compile_charge_windows.
+    Charge must be finite, nonnegative, <=1e6 MW and aligned with hours. Return
+    raw excess MW, excess AC MWh, duration hours and first excess elapsed hour.
+    Overlapping restrictions are counted once under their minimum cap. This is
+    an exact floating-point diagnostic with no acceptance tolerance or feasibility
+    certificate: energy/SOC, ramp, stability and commercial checks remain separate.
+    Does not clip, repair or execute the input schedule. O((N+R)*R) partition work.
+    """
+    grid=compile_charge_windows(hours,base_limit_ac_mw,restrictions)
+    charge=np.asarray(charge_ac_mw,float)
+    if (charge.shape!=np.asarray(hours).shape or not np.isfinite(charge).all()
+            or np.any(charge<0) or np.any(charge>1e6)):
+        raise ValueError('Aligned bounded nonnegative AC charging schedule required')
+    p=charge[np.asarray(grid['parent_index'])]
+    h=np.asarray(grid['hours'])
+    excess=np.maximum(0,p-np.asarray(grid['charge_limit_mw']))
+    active=excess>0
+    edges=np.r_[0,np.cumsum(h)]
+    first=np.flatnonzero(active)
+    return dict(grid=grid,charge_ac_mw=p.tolist(),excess_ac_mw=excess.tolist(),
+        excess_ac_mwh=(excess*h).tolist(),total_excess_ac_mwh=float(excess@h),
+        peak_excess_ac_mw=float(max(excess)),excess_duration_hours=float(sum(h[active])),
+        first_excess_hour=float(edges[first[0]]) if first.size else None)

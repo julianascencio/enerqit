@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-26",
+  "updated_on": "2026-12-27",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -1123,7 +1123,7 @@
     "deployed": false
   },
   "charge_windows_20261226": {
-    "status": "locally_validated_pending_publication",
+    "status": "published_pr",
     "record": "research/charge-windows-20261226.md",
     "hashes_sha256": {
       "enerqit/data/charge_windows_20261226.json": "150c903d64dad464db9e6930c9b4977e030295f4ca5f3773ffedc8f0cc194976",
@@ -1135,6 +1135,29 @@
       "grid stability",
       "independent review"
     ],
-    "publication_checkpoint": "provider result records exact SHA and CI; unpublished items retained"
+    "publication_checkpoint": "provider result records exact SHA and CI; unpublished items retained",
+    "published_head": "f3822c4da9b130ba90992544af7b393cdf11f8ec",
+    "verified_ci_runs": [
+      51920004152,
+      51920009512,
+      51920009531
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "charge_audit_20261227": {
+    "status": "locally_validated_pending_publication",
+    "record": "research/charge-audit-20261227.md",
+    "hashes_sha256": {
+      "enerqit/data/charge_audit_20261227.json": "36b373ff868cb232a0dc476723c776b7f0e6f91b1229d0c7320d65e81aa1dac3",
+      "benchmarks/results/charge-audit-20261227.json": "5308db894eb11e35273cb3e2c2cd3c83ddcd27e43fee478e1e35fb19766c1c6b"
+    },
+    "unprocessed": [
+      "actual authorized limits and schedules",
+      "measured calibration",
+      "grid stability",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI; unpublished items retained"
   }
 }

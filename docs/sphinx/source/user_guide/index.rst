@@ -140,3 +140,5 @@ Output-power screening: :doc:`/gallery/plot_discharge_limits`; ``discharge_survi
 Paired discharge scenarios: :doc:`/gallery/plot_discharge_scenarios`.
 
 Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.
+
+Charging-plan restriction audit: :doc:`/gallery/plot_charge_audit`.
