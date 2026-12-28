@@ -128,3 +128,5 @@ jobs:
       - run: python -m enerqit.charge_windows_study
       - run: python -m pytest tests/test_charge_window_audit.py
       - run: python -m enerqit.charge_audit_study
+      - run: python -m pytest tests/test_charge_ramps.py
+      - run: python -m enerqit.charge_ramps_study

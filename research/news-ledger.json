@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-27",
+  "updated_on": "2026-12-28",
   "implemented": [
     {
       "id": "gb-duration-aware-battery-portfolio-2026-11-10",
@@ -1146,7 +1146,7 @@
     "deployed": false
   },
   "charge_audit_20261227": {
-    "status": "locally_validated_pending_publication",
+    "status": "published_pr",
     "record": "research/charge-audit-20261227.md",
     "hashes_sha256": {
       "enerqit/data/charge_audit_20261227.json": "36b373ff868cb232a0dc476723c776b7f0e6f91b1229d0c7320d65e81aa1dac3",
@@ -1154,6 +1154,30 @@
     },
     "unprocessed": [
       "actual authorized limits and schedules",
+      "measured calibration",
+      "grid stability",
+      "independent review"
+    ],
+    "publication_checkpoint": "provider result exact SHA and CI; unpublished items retained",
+    "published_head": "1c479b2983f394c2a914a826f1ac0517597e7bca",
+    "verified_ci_runs": [
+      52080838492,
+      52080843401,
+      52080843371
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "charge_ramps_20261228": {
+    "status": "locally_validated_pending_publication",
+    "record": "research/charge-ramps-20261228.md",
+    "hashes_sha256": {
+      "enerqit/data/charge_ramps_20261228.json": "1308c1195e00fd53883ecd5bddb090e16695fb20ff0949ce39ce169088123faa",
+      "benchmarks/results/charge-ramps-20261228.json": "68d205d24849dbd0a9cad3f281aabaa19f2fcb92255d461a0bc4bbb3234d2f40"
+    },
+    "unprocessed": [
+      "observed high-resolution ramps",
+      "actual authorized restrictions",
       "measured calibration",
       "grid stability",
       "independent review"

@@ -86,3 +86,54 @@ def audit_charge_windows(charge_ac_mw: Sequence[float], hours: Sequence[float],
         excess_ac_mwh=(excess*h).tolist(),total_excess_ac_mwh=float(excess@h),
         peak_excess_ac_mw=float(max(excess)),excess_duration_hours=float(sum(h[active])),
         first_excess_hour=float(edges[first[0]]) if first.size else None)
+
+
+def audit_charge_ramps(boundary_charge_ac_mw: Sequence[float], hours: Sequence[float],
+                       base_limit_ac_mw: Sequence[float],
+                       restrictions: Sequence[ChargeRestriction]) -> dict:
+    """Integrate cap excess for continuous piecewise-linear AC charging ramps.
+
+    Supply N+1 nonnegative finite MW boundary values for N elapsed UTC intervals.
+    Reuses compiler bounds and exact restriction partition. Linear interpolation
+    is an explicit assumption, not reconstruction of unobserved measured ramps.
+    Positive excess is integrated analytically using trapezoids or crossing
+    triangles. Peak is the supremum, including limiting boundary values of
+    half-open cap windows. Duration excludes zero-excess portions. Returns raw
+    diagnostics without tolerance, repair, dispatch or physical certification.
+    Does not enforce ramp-rate, SOC, voltage, thermal or commercial constraints.
+    """
+    grid=compile_charge_windows(hours,base_limit_ac_mw,restrictions)
+    p=np.asarray(boundary_charge_ac_mw,float)
+    if (p.shape!=(len(hours)+1,) or not np.isfinite(p).all()
+            or np.any(p<0) or np.any(p>1e6)):
+        raise ValueError('N+1 bounded nonnegative AC MW boundary values required')
+    edges=np.r_[0,np.cumsum(hours)]
+    cuts=np.r_[0,np.cumsum(grid['hours'])]
+    values=np.interp(cuts,edges,p)
+    caps=np.asarray(grid['charge_limit_mw'])
+    left=values[:-1]-caps
+    right=values[1:]-caps
+    energy=[]
+    duration=[]
+    first=None
+    for i,(a,b,dt) in enumerate(zip(left,right,grid['hours'],strict=True)):
+        if max(a,b)<=0:
+            energy.append(0.)
+            duration.append(0.)
+            continue
+        if min(a,b)>=0:
+            active=dt
+            area=(a+b)*dt/2
+            begin=cuts[i]
+        else:
+            active=dt*max(a,b)/abs(b-a)
+            area=max(a,b)*active/2
+            begin=cuts[i] if a>0 else cuts[i]+dt-active
+        energy.append(float(area))
+        duration.append(float(active))
+        if first is None:
+            first=float(begin)
+    return dict(grid=grid,boundary_charge_ac_mw=values.tolist(),
+        excess_ac_mwh=energy,total_excess_ac_mwh=float(sum(energy)),
+        peak_excess_supremum_ac_mw=float(max(0,max(left),max(right))),
+        excess_duration_hours=float(sum(duration)),first_excess_hour=first)

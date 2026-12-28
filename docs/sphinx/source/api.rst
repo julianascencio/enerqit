@@ -327,3 +327,5 @@ Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.
    :members:
 
 Charging-plan restriction audit: :doc:`/gallery/plot_charge_audit`.
+
+Continuous charging-ramp audit: :doc:`/gallery/plot_charge_ramps`.
