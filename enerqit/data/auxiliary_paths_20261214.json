@@ -1,0 +1,51 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored inputs, no third-party observations copied",
+  "start_utc": "2026-12-14T00:00:00Z",
+  "source": "https://www.alight-energy.com/alight-adds-30-mw-battery-to-solar-park-in-finland/",
+  "source_publication_date": "2026-12-10",
+  "source_reviewed_utc": "2026-12-14",
+  "source_role": "Storage readiness context only; not project calibration",
+  "source_response_sha256": null,
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "inputs": {
+    "paths_mw": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "auxiliary_paths_dc_mw": [
+      [
+        0,
+        0
+      ],
+      [
+        0.1,
+        0.1
+      ]
+    ],
+    "charge_limit_mw": [
+      2,
+      0
+    ],
+    "hours": [
+      1,
+      1
+    ],
+    "price_eur_mwh": [
+      40,
+      40
+    ],
+    "capacity_dc_mwh": 1.3,
+    "initial_dc_mwh": 0,
+    "discharge_limit_mw": 1,
+    "charge_efficiency": 1,
+    "discharge_efficiency": 1
+  },
+  "assumptions": "Two alternative DC auxiliary profiles with identical AC obligations; not probabilities. Unit efficiencies/zero standing losses isolate auxiliary uncertainty; no measured project data."
+}

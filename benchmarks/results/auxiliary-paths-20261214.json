@@ -1,0 +1,532 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs, no third-party observations copied",
+      "start_utc": "2026-12-14T00:00:00Z",
+      "source": "https://www.alight-energy.com/alight-adds-30-mw-battery-to-solar-park-in-finland/",
+      "source_publication_date": "2026-12-10",
+      "source_reviewed_utc": "2026-12-14",
+      "source_role": "Storage readiness context only; not project calibration",
+      "source_response_sha256": null,
+      "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "inputs": {
+        "paths_mw": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "auxiliary_paths_dc_mw": [
+          [
+            0,
+            0
+          ],
+          [
+            0.1,
+            0.1
+          ]
+        ],
+        "charge_limit_mw": [
+          2,
+          0
+        ],
+        "hours": [
+          1,
+          1
+        ],
+        "price_eur_mwh": [
+          40,
+          40
+        ],
+        "capacity_dc_mwh": 1.3,
+        "initial_dc_mwh": 0,
+        "discharge_limit_mw": 1,
+        "charge_efficiency": 1,
+        "discharge_efficiency": 1
+      },
+      "assumptions": "Two alternative DC auxiliary profiles with identical AC obligations; not probabilities. Unit efficiencies/zero standing losses isolate auxiliary uncertainty; no measured project data."
+    },
+    "benchmark_methods": {
+      "robust": {
+        "status": "optimal",
+        "charge_mw": [
+          1.2000000000000002,
+          0.0
+        ],
+        "cost_eur": 48.00000000000001,
+        "purchase_ac_mwh": 1.2000000000000002,
+        "energy_dc_mwh": [
+          [
+            0.0,
+            1.2000000000000002,
+            0.20000000000000018
+          ],
+          [
+            0.0,
+            1.1,
+            0.0
+          ]
+        ],
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.0,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0,
+            "cost_eur": 40.0,
+            "audit": {
+              "actual_ac_mw": [
+                -1.0,
+                1.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.0,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 5,
+            "runtime_s": 0.004886561000603251
+          },
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.2000000000000002,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.1,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.2000000000000002,
+            "cost_eur": 48.00000000000001,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1,
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.2,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 5,
+            "runtime_s": 0.0024221390049206093
+          }
+        ],
+        "audits": [
+          {
+            "actual_ac_mw": [
+              -1.2000000000000002,
+              1.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.2000000000000002,
+              0.20000000000000018
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.0,
+            "max_balance_residual_mwh": 0.0
+          },
+          {
+            "requested_usable_dc_mwh": [
+              0.0,
+              1.1,
+              0.0
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0
+          }
+        ],
+        "variables": 8,
+        "runtime_s": 0.009801635998883285
+      },
+      "nominal": {
+        "status": "optimal",
+        "charge_mw": [
+          1.0,
+          0.0
+        ],
+        "cost_eur": 40.0,
+        "purchase_ac_mwh": 1.0,
+        "energy_dc_mwh": [
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.0,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0,
+            "cost_eur": 40.0,
+            "audit": {
+              "actual_ac_mw": [
+                -1.0,
+                1.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.0,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 5,
+            "runtime_s": 0.002220684997155331
+          },
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.0,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0,
+            "cost_eur": 40.0,
+            "audit": {
+              "actual_ac_mw": [
+                -1.0,
+                1.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.0,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 5,
+            "runtime_s": 0.002369388996157795
+          }
+        ],
+        "audits": [
+          {
+            "actual_ac_mw": [
+              -1.0,
+              1.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.0,
+            "max_balance_residual_mwh": 0.0
+          },
+          {
+            "actual_ac_mw": [
+              -1.0,
+              1.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.0,
+            "max_balance_residual_mwh": 0.0
+          }
+        ],
+        "variables": 8,
+        "runtime_s": 0.007083010001224466
+      },
+      "nominal_high_aux_audit": {
+        "requested_usable_dc_mwh": [
+          0.0,
+          0.9,
+          -0.20000000000000007
+        ],
+        "lower_violation_dc_mwh": 0.20000000000000007,
+        "upper_violation_dc_mwh": 0.0
+      },
+      "analytic_cost_eur": 48.0,
+      "gap_eur": 7.105427357601002e-15,
+      "tight_capacity": {
+        "status": "infeasible",
+        "reason": "no_common_schedule",
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.0,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.0,
+            "cost_eur": 40.0,
+            "audit": {
+              "actual_ac_mw": [
+                -1.0,
+                1.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.0,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 5,
+            "runtime_s": 0.0021893780067330226
+          },
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.2000000000000002,
+              -0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.1,
+              0.0
+            ],
+            "purchase_ac_mwh": 1.2000000000000002,
+            "cost_eur": 48.00000000000001,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1,
+                0.0
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.2,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 5,
+            "runtime_s": 0.002236259009805508
+          }
+        ],
+        "runtime_s": 0.006044585999916308
+      },
+      "economics": "EUR8 extra modeled purchase buys feasibility for both declared paths; not expected cost or realized saving.",
+      "solver_class": "Classical sparse continuous LP; no quantum-inspired/hybrid execution"
+    },
+    "assess_sensitivity": {
+      "capacity": {
+        "1": {
+          "status": "infeasible",
+          "runtime_s": 0.00391139299608767
+        },
+        "1.1": {
+          "status": "infeasible",
+          "runtime_s": 0.0062281529972096905
+        },
+        "1.2": {
+          "status": "optimal",
+          "cost_eur": 48.00000000000001,
+          "variables": 8,
+          "runtime_s": 0.0067210050037829205
+        },
+        "1.3": {
+          "status": "optimal",
+          "cost_eur": 48.00000000000001,
+          "variables": 8,
+          "runtime_s": 0.006819774003815837
+        },
+        "2": {
+          "status": "optimal",
+          "cost_eur": 48.00000000000001,
+          "variables": 8,
+          "runtime_s": 0.005967771008727141
+        }
+      },
+      "high_aux": {
+        "0": {
+          "status": "optimal",
+          "cost_eur": 40.0,
+          "variables": 8,
+          "runtime_s": 0.005780398001661524
+        },
+        "0.05": {
+          "status": "optimal",
+          "cost_eur": 44.0,
+          "variables": 8,
+          "runtime_s": 0.006138708005892113
+        },
+        "0.1": {
+          "status": "optimal",
+          "cost_eur": 48.00000000000001,
+          "variables": 8,
+          "runtime_s": 0.005931445004534908
+        },
+        "0.2": {
+          "status": "infeasible",
+          "runtime_s": 0.0053082170052221045
+        }
+      },
+      "scaling": {
+        "2": {
+          "status": "optimal",
+          "cost_eur": 48.00000000000001,
+          "variables": 8,
+          "runtime_s": 0.006085517001338303
+        },
+        "8": {
+          "status": "optimal",
+          "cost_eur": 48.00000000000001,
+          "variables": 26,
+          "runtime_s": 0.01869117800379172
+        },
+        "64": {
+          "status": "optimal",
+          "cost_eur": 48.00000000000001,
+          "variables": 194,
+          "runtime_s": 0.16597182599070948
+        }
+      },
+      "limits": "Declared finite alternatives, not statistical confidence or unseen-path coverage."
+    },
+    "prepare_handoff": {
+      "quantum_used": false,
+      "hybrid_used": false,
+      "next_action": "Measure DC auxiliaries and approve joint scenarios, charging rights and commitment timing.",
+      "limits": "No adaptive recourse, probabilistic calibration, thermal dynamics or operational authority."
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "05f16c0ac94792a1a69c0c970e55e3f534a2cd59207e8313005920724f8de1f6",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "3.1.2",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "requested_revision": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "vcs": "git"
+    }
+  }
+}

@@ -1,0 +1,1907 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs; no third-party observations copied",
+      "start_utc": "2026-12-12T00:00:00Z",
+      "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "edi_commit": "f4751cccf55ce444e965657841b8e10d517d6436",
+      "sources": [
+        {
+          "url": "https://www.neso.energy/first-energy-projects-hook-electricity-grid-major-reform-britains-connections-process-delivers",
+          "publication_date": "2026-12-10",
+          "event_date": "2026-12-10",
+          "reviewed_utc": "2026-12-12",
+          "role": "Grid context only; not calibrated service paths",
+          "response_sha256": null
+        }
+      ],
+      "paths_mw": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "inputs": {
+        "charge_limit_mw": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "hours": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "price_eur_mwh": [
+          10,
+          10,
+          1,
+          1
+        ],
+        "capacity_dc_mwh": 3,
+        "initial_dc_mwh": 0,
+        "discharge_limit_mw": 2,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.9,
+        "terminal_dc_mwh": 0.1,
+        "auxiliary_dc_mw": [
+          0.01,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "loss_rate_per_hour": [
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "reserved_dc_mwh": 0.2
+      },
+      "assumptions": "Declared finite alternatives, not simultaneous obligations. High 2%/hour decay is a numerical stress, not typical battery calibration. No probability distribution; identical known losses and auxiliaries across paths."
+    },
+    "benchmark_methods": {
+      "common": {
+        "status": "optimal",
+        "charge_mw": [
+          1.2909331813717198,
+          0.0,
+          1.4548122296582002,
+          0.0
+        ],
+        "cost_eur": 14.364144043375399,
+        "purchase_ac_mwh": 2.7457454110299198,
+        "energy_dc_mwh": [
+          [
+            0.0,
+            1.1364376061718298,
+            -2.220446049250313e-16,
+            1.2824636219702676,
+            1.2432082121341612
+          ],
+          [
+            0.0,
+            1.1364376061718298,
+            1.100073705180261,
+            2.3607544083276064,
+            0.10000000000000053
+          ]
+        ],
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.2909331813717202,
+              0.0,
+              0.14591839416837712,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.13643760617183,
+              0.0,
+              0.11616107202140466,
+              0.1
+            ],
+            "purchase_ac_mwh": 1.4368515755400972,
+            "cost_eur": 13.05525020788558,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.13643760617183,
+                0.0,
+                0.11616107202140466,
+                0.1
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.04,
+            "standing_loss_dc_mwh": 0.04205530687497601,
+            "variables": 9,
+            "runtime_s": 0.00424550000752788
+          },
+          {
+            "status": "optimal",
+            "charge_mw": [
+              0.03142535417819398,
+              0.0,
+              2.6649340485554287,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              0.014140938018729069,
+              0.0,
+              2.360754408327606,
+              0.10000000000000009
+            ],
+            "purchase_ac_mwh": 2.6963594027336226,
+            "cost_eur": 2.9791875903373684,
+            "audit": {
+              "requested_usable_dc_mwh": [
+                0.0,
+                0.014140938018729069,
+                0.0,
+                2.360754408327606,
+                0.10000000000000009
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.04,
+            "standing_loss_dc_mwh": 0.06450124023803804,
+            "variables": 9,
+            "runtime_s": 0.0021790500031784177
+          }
+        ],
+        "audits": [
+          {
+            "requested_usable_dc_mwh": [
+              0.0,
+              1.1364376061718298,
+              -2.220446049250313e-16,
+              1.2824636219702676,
+              1.2432082121341612
+            ],
+            "lower_violation_dc_mwh": 2.220446049250313e-16,
+            "upper_violation_dc_mwh": 0.0
+          },
+          {
+            "requested_usable_dc_mwh": [
+              0.0,
+              1.1364376061718298,
+              1.100073705180261,
+              2.3607544083276064,
+              0.10000000000000053
+            ],
+            "lower_violation_dc_mwh": 0.0,
+            "upper_violation_dc_mwh": 0.0
+          }
+        ],
+        "variables": 14,
+        "runtime_s": 0.008570030011469498
+      },
+      "unaware": {
+        "status": "optimal",
+        "charge_mw": [
+          1.2345679012345678,
+          0.0,
+          1.3456790123456792,
+          0.0
+        ],
+        "cost_eur": 13.691358024691358,
+        "purchase_ac_mwh": 2.580246913580247,
+        "energy_dc_mwh": [
+          [
+            0.0,
+            1.1111111111111112,
+            0.0,
+            1.2111111111111112,
+            1.2111111111111112
+          ],
+          [
+            0.0,
+            1.1111111111111112,
+            1.1111111111111112,
+            2.3222222222222224,
+            0.10000000000000009
+          ]
+        ],
+        "individual": [
+          {
+            "status": "optimal",
+            "charge_mw": [
+              1.2345679012345678,
+              0.0,
+              0.11111111111111112,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.1111111111111112,
+              0.0,
+              0.1,
+              0.1
+            ],
+            "purchase_ac_mwh": 1.345679012345679,
+            "cost_eur": 12.45679012345679,
+            "audit": {
+              "actual_ac_mw": [
+                -1.2345679012345678,
+                1.0,
+                -0.11111111111111112,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.1111111111111112,
+                0.0,
+                0.1,
+                0.1
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.24567901234567902,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 9,
+            "runtime_s": 0.001918095993460156
+          },
+          {
+            "status": "optimal",
+            "charge_mw": [
+              -0.0,
+              0.0,
+              2.5802469135802473,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              0.0,
+              0.0,
+              2.3222222222222224,
+              0.10000000000000009
+            ],
+            "purchase_ac_mwh": 2.5802469135802473,
+            "cost_eur": 2.5802469135802473,
+            "audit": {
+              "actual_ac_mw": [
+                0.0,
+                0.0,
+                -2.5802469135802473,
+                2.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.0,
+                0.0,
+                2.3222222222222224,
+                0.10000000000000009
+              ],
+              "missed_absorption_ac_mwh": 0.0,
+              "missed_discharge_ac_mwh": 0.0,
+              "conversion_loss_mwh": 0.480246913580247,
+              "max_balance_residual_mwh": 0.0
+            },
+            "auxiliary_dc_mwh": 0.0,
+            "standing_loss_dc_mwh": 0.0,
+            "variables": 9,
+            "runtime_s": 0.0018639850022736937
+          }
+        ],
+        "audits": [
+          {
+            "actual_ac_mw": [
+              -1.2345679012345678,
+              1.0,
+              -1.3456790123456792,
+              0.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.1111111111111112,
+              0.0,
+              1.2111111111111112,
+              1.2111111111111112
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.3691358024691358,
+            "max_balance_residual_mwh": 0.0
+          },
+          {
+            "actual_ac_mw": [
+              -1.2345679012345678,
+              0.0,
+              -1.3456790123456792,
+              2.0
+            ],
+            "energy_dc_mwh": [
+              0.0,
+              1.1111111111111112,
+              1.1111111111111112,
+              2.3222222222222224,
+              0.10000000000000009
+            ],
+            "missed_absorption_ac_mwh": 0.0,
+            "missed_discharge_ac_mwh": 0.0,
+            "conversion_loss_mwh": 0.48024691358024696,
+            "max_balance_residual_mwh": 0.0
+          }
+        ],
+        "variables": 14,
+        "runtime_s": 0.005679466004949063
+      },
+      "unaware_audits": [
+        {
+          "requested_usable_dc_mwh": [
+            0.0,
+            1.0862127764949898,
+            -0.04923031141629641,
+            1.1369639240244813,
+            1.1005896012411678
+          ],
+          "lower_violation_dc_mwh": 0.04923031141629641,
+          "upper_violation_dc_mwh": 0.0
+        },
+        {
+          "requested_usable_dc_mwh": [
+            0.0,
+            1.0862127764949898,
+            1.0508433937639647,
+            2.21525471038182,
+            -0.042618610892993125
+          ],
+          "lower_violation_dc_mwh": 0.042618610892993125,
+          "upper_violation_dc_mwh": 0.0
+        }
+      ],
+      "analytic_cost_eur": 14.364144043375399,
+      "analytic_gap_eur": 0.0,
+      "analytic_charge_mw": [
+        1.2909331813717198,
+        0,
+        1.4548122296582005,
+        0
+      ],
+      "cost_above_each_oracle_eur": [
+        1.308893835489819,
+        11.384956453038031
+      ],
+      "solver_class": "Classical sparse continuous LP; no quantum-inspired or hybrid algorithm",
+      "economics": "Same purchase commitment for every declared path. Oracle costs require future path knowledge. No probabilities, expected saving, revenue or realized cash benefit."
+    },
+    "assess_sensitivity": {
+      "capacity_dc_mwh": {
+        "1": {
+          "status": "infeasible",
+          "reason": "individual_path",
+          "individual": [
+            {
+              "status": "infeasible",
+              "reason": "energy_or_recharge",
+              "runtime_s": 0.0011848490103147924
+            },
+            {
+              "status": "infeasible",
+              "reason": "energy_or_recharge",
+              "runtime_s": 0.0011278530000708997
+            }
+          ],
+          "runtime_s": 0.002334614997380413
+        },
+        "2": {
+          "status": "infeasible",
+          "reason": "individual_path",
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2909331813717202,
+                0.0,
+                0.14591839416837712,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.13643760617183,
+                0.0,
+                0.11616107202140466,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.4368515755400972,
+              "cost_eur": 13.05525020788558,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.13643760617183,
+                  0.0,
+                  0.11616107202140466,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.04205530687497601,
+              "variables": 9,
+              "runtime_s": 0.001606576013728045
+            },
+            {
+              "status": "infeasible",
+              "reason": "energy_or_recharge",
+              "runtime_s": 0.0011693959968397394
+            }
+          ],
+          "runtime_s": 0.0027970439987257123
+        },
+        "2.4": {
+          "status": "optimal",
+          "charge_mw": [
+            1.2909331813717198,
+            0.0,
+            1.4548122296582002,
+            0.0
+          ],
+          "cost_eur": 14.364144043375399,
+          "purchase_ac_mwh": 2.7457454110299198,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1364376061718298,
+              -2.220446049250313e-16,
+              1.2824636219702676,
+              1.2432082121341612
+            ],
+            [
+              0.0,
+              1.1364376061718298,
+              1.100073705180261,
+              2.3607544083276064,
+              0.10000000000000053
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2909331813717202,
+                0.0,
+                0.14591839416837712,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.13643760617183,
+                0.0,
+                0.11616107202140466,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.4368515755400972,
+              "cost_eur": 13.05525020788558,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.13643760617183,
+                  0.0,
+                  0.11616107202140466,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.04205530687497601,
+              "variables": 9,
+              "runtime_s": 0.0032325710053555667
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.03142535417819398,
+                0.0,
+                2.6649340485554287,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.014140938018729069,
+                0.0,
+                2.360754408327606,
+                0.10000000000000009
+              ],
+              "purchase_ac_mwh": 2.6963594027336226,
+              "cost_eur": 2.9791875903373684,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.014140938018729069,
+                  0.0,
+                  2.360754408327606,
+                  0.10000000000000009
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.06450124023803804,
+              "variables": 9,
+              "runtime_s": 0.002803754003252834
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                -2.220446049250313e-16,
+                1.2824636219702676,
+                1.2432082121341612
+              ],
+              "lower_violation_dc_mwh": 2.220446049250313e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                1.100073705180261,
+                2.3607544083276064,
+                0.10000000000000053
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.009145578995230608
+        },
+        "2.5": {
+          "status": "optimal",
+          "charge_mw": [
+            1.2909331813717198,
+            0.0,
+            1.4548122296582002,
+            0.0
+          ],
+          "cost_eur": 14.364144043375399,
+          "purchase_ac_mwh": 2.7457454110299198,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1364376061718298,
+              -2.220446049250313e-16,
+              1.2824636219702676,
+              1.2432082121341612
+            ],
+            [
+              0.0,
+              1.1364376061718298,
+              1.100073705180261,
+              2.3607544083276064,
+              0.10000000000000053
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2909331813717202,
+                0.0,
+                0.14591839416837712,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.13643760617183,
+                0.0,
+                0.11616107202140466,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.4368515755400972,
+              "cost_eur": 13.05525020788558,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.13643760617183,
+                  0.0,
+                  0.11616107202140466,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.04205530687497601,
+              "variables": 9,
+              "runtime_s": 0.0023496279900427908
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.03142535417819398,
+                0.0,
+                2.6649340485554287,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.014140938018729069,
+                0.0,
+                2.360754408327606,
+                0.10000000000000009
+              ],
+              "purchase_ac_mwh": 2.6963594027336226,
+              "cost_eur": 2.9791875903373684,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.014140938018729069,
+                  0.0,
+                  2.360754408327606,
+                  0.10000000000000009
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.06450124023803804,
+              "variables": 9,
+              "runtime_s": 0.003446774004260078
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                -2.220446049250313e-16,
+                1.2824636219702676,
+                1.2432082121341612
+              ],
+              "lower_violation_dc_mwh": 2.220446049250313e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                1.100073705180261,
+                2.3607544083276064,
+                0.10000000000000053
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.0074654819909483194
+        },
+        "3": {
+          "status": "optimal",
+          "charge_mw": [
+            1.2909331813717198,
+            0.0,
+            1.4548122296582002,
+            0.0
+          ],
+          "cost_eur": 14.364144043375399,
+          "purchase_ac_mwh": 2.7457454110299198,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1364376061718298,
+              -2.220446049250313e-16,
+              1.2824636219702676,
+              1.2432082121341612
+            ],
+            [
+              0.0,
+              1.1364376061718298,
+              1.100073705180261,
+              2.3607544083276064,
+              0.10000000000000053
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2909331813717202,
+                0.0,
+                0.14591839416837712,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.13643760617183,
+                0.0,
+                0.11616107202140466,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.4368515755400972,
+              "cost_eur": 13.05525020788558,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.13643760617183,
+                  0.0,
+                  0.11616107202140466,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.04205530687497601,
+              "variables": 9,
+              "runtime_s": 0.0018680700013646856
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.03142535417819398,
+                0.0,
+                2.6649340485554287,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.014140938018729069,
+                0.0,
+                2.360754408327606,
+                0.10000000000000009
+              ],
+              "purchase_ac_mwh": 2.6963594027336226,
+              "cost_eur": 2.9791875903373684,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.014140938018729069,
+                  0.0,
+                  2.360754408327606,
+                  0.10000000000000009
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.06450124023803804,
+              "variables": 9,
+              "runtime_s": 0.0016217579977819696
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                -2.220446049250313e-16,
+                1.2824636219702676,
+                1.2432082121341612
+              ],
+              "lower_violation_dc_mwh": 2.220446049250313e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                1.100073705180261,
+                2.3607544083276064,
+                0.10000000000000053
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.005129564990056679
+        }
+      },
+      "loss_rate_per_hour": {
+        "0": {
+          "status": "optimal",
+          "charge_mw": [
+            1.2567901234567902,
+            0.0,
+            1.367901234567901,
+            0.0
+          ],
+          "cost_eur": 13.935802469135803,
+          "purchase_ac_mwh": 2.624691358024691,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1211111111111112,
+              0.0,
+              1.2211111111111108,
+              1.2111111111111108
+            ],
+            [
+              0.0,
+              1.1211111111111112,
+              1.1111111111111112,
+              2.3322222222222218,
+              0.09999999999999964
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2567901234567902,
+                0.0,
+                0.13333333333333333,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.1211111111111112,
+                0.0,
+                0.11,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.3901234567901235,
+              "cost_eur": 12.701234567901235,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.1211111111111112,
+                  0.0,
+                  0.11,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.0,
+              "variables": 9,
+              "runtime_s": 0.0015636110038030893
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.022222222222222223,
+                0.0,
+                2.602469135802469,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.01,
+                0.0,
+                2.332222222222222,
+                0.10000000000000009
+              ],
+              "purchase_ac_mwh": 2.624691358024691,
+              "cost_eur": 2.8246913580246913,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.01,
+                  0.0,
+                  2.332222222222222,
+                  0.10000000000000009
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.0,
+              "variables": 9,
+              "runtime_s": 0.0015816179948160425
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1211111111111112,
+                0.0,
+                1.2211111111111108,
+                1.2111111111111108
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1211111111111112,
+                1.1111111111111112,
+                2.3322222222222218,
+                0.09999999999999964
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.0047563819971401244
+        },
+        "0.001": {
+          "status": "optimal",
+          "charge_mw": [
+            1.258481092294122,
+            0.0,
+            1.3722281267118361,
+            0.0
+          ],
+          "cost_eur": 13.957039049653057,
+          "purchase_ac_mwh": 2.630709219005958,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1218719535985828,
+              2.220446049250313e-16,
+              1.2241931154668282,
+              1.212774632544363
+            ],
+            [
+              0.0,
+              1.1218719535985828,
+              1.1105557406944542,
+              2.3336388555134118,
+              0.10000000000000098
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2584810922941219,
+                0.0,
+                0.13395590387227807,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.1218719535985826,
+                0.0,
+                0.1103051517170959,
+                0.09999999999999999
+              ],
+              "purchase_ac_mwh": 1.3924369961664,
+              "cost_eur": 12.718766826813498,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.1218719535985826,
+                  0.0,
+                  0.1103051517170959,
+                  0.09999999999999999
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.002082185438648866,
+              "variables": 9,
+              "runtime_s": 0.0016157890058821067
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.022678005668556028,
+                0.0,
+                2.60556207712341,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.010205101700425087,
+                1.734723475976807e-18,
+                2.3336388555134113,
+                0.10000000000000053
+              ],
+              "purchase_ac_mwh": 2.6282400827919656,
+              "cost_eur": 2.8323421338089703,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.010205101700425087,
+                  1.734723475976807e-18,
+                  2.3336388555134113,
+                  0.10000000000000053
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.0031938522905470244,
+              "variables": 9,
+              "runtime_s": 0.0016013779968488961
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1218719535985828,
+                2.220446049250313e-16,
+                1.2241931154668282,
+                1.212774632544363
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1218719535985828,
+                1.1105557406944542,
+                2.3336388555134118,
+                0.10000000000000098
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.0048916360101429746
+        },
+        "0.01": {
+          "status": "optimal",
+          "charge_mw": [
+            1.2737761838131816,
+            0.0,
+            1.4112578239170401,
+            0.0
+          ],
+          "cost_eur": 14.149019662048856,
+          "purchase_ac_mwh": 2.6850340077302217,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1287454320752301,
+              -2.220446049250313e-16,
+              1.2518622978675693,
+              1.2274658603796402
+            ],
+            [
+              0.0,
+              1.1287454320752301,
+              1.1055740278702162,
+              2.3464356803578754,
+              0.10000000000000009
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2737761838131816,
+                0.0,
+                0.13959053944893182,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.1287454320752301,
+                -2.220446049250313e-16,
+                0.11306521720941826,
+                0.09999999999999977
+              ],
+              "purchase_ac_mwh": 1.4133667232621134,
+              "cost_eur": 12.877352377580747,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.1287454320752301,
+                  -2.220446049250313e-16,
+                  0.11306521720941826,
+                  0.09999999999999977
+                ],
+                "lower_violation_dc_mwh": 2.220446049250313e-16,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.02091893982479093,
+              "variables": 9,
+              "runtime_s": 0.0016548290004720911
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.02680066889445558,
+                0.0,
+                2.6335415692863835,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.012060200501001674,
+                3.469446951953614e-18,
+                2.346435680357876,
+                0.10000000000000053
+              ],
+              "purchase_ac_mwh": 2.660342238180839,
+              "cost_eur": 2.9015482582309393,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.012060200501001674,
+                  3.469446951953614e-18,
+                  2.346435680357876,
+                  0.10000000000000053
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.032085792140533226,
+              "variables": 9,
+              "runtime_s": 0.0018272589950356632
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1287454320752301,
+                -2.220446049250313e-16,
+                1.2518622978675693,
+                1.2274658603796402
+              ],
+              "lower_violation_dc_mwh": 2.220446049250313e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1287454320752301,
+                1.1055740278702162,
+                2.3464356803578754,
+                0.10000000000000009
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.005182496010093018
+        },
+        "0.02": {
+          "status": "optimal",
+          "charge_mw": [
+            1.2909331813717198,
+            0.0,
+            1.4548122296582002,
+            0.0
+          ],
+          "cost_eur": 14.364144043375399,
+          "purchase_ac_mwh": 2.7457454110299198,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1364376061718298,
+              -2.220446049250313e-16,
+              1.2824636219702676,
+              1.2432082121341612
+            ],
+            [
+              0.0,
+              1.1364376061718298,
+              1.100073705180261,
+              2.3607544083276064,
+              0.10000000000000053
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2909331813717202,
+                0.0,
+                0.14591839416837712,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.13643760617183,
+                0.0,
+                0.11616107202140466,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.4368515755400972,
+              "cost_eur": 13.05525020788558,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.13643760617183,
+                  0.0,
+                  0.11616107202140466,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.04205530687497601,
+              "variables": 9,
+              "runtime_s": 0.0015529950032941997
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.03142535417819398,
+                0.0,
+                2.6649340485554287,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.014140938018729069,
+                0.0,
+                2.360754408327606,
+                0.10000000000000009
+              ],
+              "purchase_ac_mwh": 2.6963594027336226,
+              "cost_eur": 2.9791875903373684,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.014140938018729069,
+                  0.0,
+                  2.360754408327606,
+                  0.10000000000000009
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.06450124023803804,
+              "variables": 9,
+              "runtime_s": 0.001730093004880473
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                -2.220446049250313e-16,
+                1.2824636219702676,
+                1.2432082121341612
+              ],
+              "lower_violation_dc_mwh": 2.220446049250313e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                1.100073705180261,
+                2.3607544083276064,
+                0.10000000000000053
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.004984016006346792
+        },
+        "0.05": {
+          "status": "optimal",
+          "charge_mw": [
+            1.3434493532232008,
+            0.0,
+            1.5867100211587548,
+            0.0
+          ],
+          "cost_eur": 15.021203553390762,
+          "purchase_ac_mwh": 2.9301593743819554,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1598661357953886,
+              4.440892098500626e-16,
+              1.373417465683427,
+              1.286926875281561
+            ],
+            [
+              0.0,
+              1.1598661357953886,
+              1.0837905666508,
+              2.40435094267797,
+              0.10000000000000098
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.3434493532232006,
+                0.0,
+                0.1653362331941445,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.1598661357953883,
+                2.220446049250313e-16,
+                0.12563554818801223,
+                0.1000000000000002
+              ],
+              "purchase_ac_mwh": 1.5087855864173452,
+              "cost_eur": 13.59982976542615,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.1598661357953883,
+                  2.220446049250313e-16,
+                  0.12563554818801223,
+                  0.1000000000000002
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.10679591666449947,
+              "variables": 9,
+              "runtime_s": 0.0016178429941646755
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.04558380214168943,
+                0.0,
+                2.7610673353571666,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.02050843855040962,
+                3.469446951953614e-18,
+                2.4043509426779694,
+                0.10000000000000053
+              ],
+              "purchase_ac_mwh": 2.806651137498856,
+              "cost_eur": 3.216905356774061,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.02050843855040962,
+                  3.469446951953614e-18,
+                  2.4043509426779694,
+                  0.10000000000000053
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.1637638015267484,
+              "variables": 9,
+              "runtime_s": 0.0017152899963548407
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1598661357953886,
+                4.440892098500626e-16,
+                1.373417465683427,
+                1.286926875281561
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1598661357953886,
+                1.0837905666508,
+                2.40435094267797,
+                0.10000000000000098
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.005014651993406005
+        }
+      },
+      "auxiliary_dc_mw": {
+        "0": {
+          "status": "optimal",
+          "charge_mw": [
+            1.268486499815867,
+            0.0,
+            1.432365548102348,
+            0.0
+          ],
+          "cost_eur": 14.117230546261018,
+          "purchase_ac_mwh": 2.700852047918215,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1263369361584519,
+              0.0,
+              1.2723629519568904,
+              1.2432082121341617
+            ],
+            [
+              0.0,
+              1.1263369361584519,
+              1.100073705180261,
+              2.3506537383142287,
+              0.10000000000000053
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2684864998158671,
+                0.0,
+                0.12347171261252428,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.126336936158452,
+                2.220446049250313e-16,
+                0.10606040200802697,
+                0.1000000000000002
+              ],
+              "purchase_ac_mwh": 1.3919582124283914,
+              "cost_eur": 12.808336710771195,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.126336936158452,
+                  2.220446049250313e-16,
+                  0.10606040200802697,
+                  0.1000000000000002
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.0,
+              "standing_loss_dc_mwh": 0.041651280074440904,
+              "variables": 9,
+              "runtime_s": 0.0016001059993868694
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.008978672622341139,
+                0.0,
+                2.642487366999576,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.0040402680053511645,
+                1.734723475976807e-18,
+                2.3506537383142283,
+                0.10000000000000009
+              ],
+              "purchase_ac_mwh": 2.6514660396219174,
+              "cost_eur": 2.7322740932229874,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.0040402680053511645,
+                  1.734723475976807e-18,
+                  2.3506537383142283,
+                  0.10000000000000009
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.0,
+              "standing_loss_dc_mwh": 0.06409721343750291,
+              "variables": 9,
+              "runtime_s": 0.001518673001555726
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1263369361584519,
+                0.0,
+                1.2723629519568904,
+                1.2432082121341617
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1263369361584519,
+                1.100073705180261,
+                2.3506537383142287,
+                0.10000000000000053
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.004822811999474652
+        },
+        "0.01": {
+          "status": "optimal",
+          "charge_mw": [
+            1.2909331813717198,
+            0.0,
+            1.4548122296582002,
+            0.0
+          ],
+          "cost_eur": 14.364144043375399,
+          "purchase_ac_mwh": 2.7457454110299198,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1364376061718298,
+              -2.220446049250313e-16,
+              1.2824636219702676,
+              1.2432082121341612
+            ],
+            [
+              0.0,
+              1.1364376061718298,
+              1.100073705180261,
+              2.3607544083276064,
+              0.10000000000000053
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.2909331813717202,
+                0.0,
+                0.14591839416837712,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.13643760617183,
+                0.0,
+                0.11616107202140466,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.4368515755400972,
+              "cost_eur": 13.05525020788558,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.13643760617183,
+                  0.0,
+                  0.11616107202140466,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.04205530687497601,
+              "variables": 9,
+              "runtime_s": 0.0015331350004998967
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.03142535417819398,
+                0.0,
+                2.6649340485554287,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.014140938018729069,
+                0.0,
+                2.360754408327606,
+                0.10000000000000009
+              ],
+              "purchase_ac_mwh": 2.6963594027336226,
+              "cost_eur": 2.9791875903373684,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.014140938018729069,
+                  0.0,
+                  2.360754408327606,
+                  0.10000000000000009
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.04,
+              "standing_loss_dc_mwh": 0.06450124023803804,
+              "variables": 9,
+              "runtime_s": 0.0016413690027548
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                -2.220446049250313e-16,
+                1.2824636219702676,
+                1.2432082121341612
+              ],
+              "lower_violation_dc_mwh": 2.220446049250313e-16,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1364376061718298,
+                1.100073705180261,
+                2.3607544083276064,
+                0.10000000000000053
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.004849481993005611
+        },
+        "0.05": {
+          "status": "optimal",
+          "charge_mw": [
+            1.380719907595131,
+            0.0,
+            1.5445989558816116,
+            0.0
+          ],
+          "cost_eur": 15.35179803183292,
+          "purchase_ac_mwh": 2.9253188634767424,
+          "energy_dc_mwh": [
+            [
+              0.0,
+              1.1768402862253413,
+              0.0,
+              1.3228663020237794,
+              1.2432082121341614
+            ],
+            [
+              0.0,
+              1.1768402862253413,
+              1.1000737051802612,
+              2.401157088381118,
+              0.10000000000000053
+            ]
+          ],
+          "individual": [
+            {
+              "status": "optimal",
+              "charge_mw": [
+                1.380719907595131,
+                0.0,
+                0.23570512039178854,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                1.1768402862253413,
+                0.0,
+                0.1565637520749163,
+                0.1
+              ],
+              "purchase_ac_mwh": 1.6164250279869197,
+              "cost_eur": 14.042904196343098,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  1.1768402862253413,
+                  0.0,
+                  0.1565637520749163,
+                  0.1
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.2,
+              "standing_loss_dc_mwh": 0.04367141407711647,
+              "variables": 9,
+              "runtime_s": 0.001516900010756217
+            },
+            {
+              "status": "optimal",
+              "charge_mw": [
+                0.12121208040160537,
+                0.0,
+                2.75472077477884,
+                0.0
+              ],
+              "energy_dc_mwh": [
+                0.0,
+                0.05454361807224071,
+                1.3877787807814457e-17,
+                2.401157088381118,
+                0.10000000000000053
+              ],
+              "purchase_ac_mwh": 2.8759328551804453,
+              "cost_eur": 3.966841578794894,
+              "audit": {
+                "requested_usable_dc_mwh": [
+                  0.0,
+                  0.05454361807224071,
+                  1.3877787807814457e-17,
+                  2.401157088381118,
+                  0.10000000000000053
+                ],
+                "lower_violation_dc_mwh": 0.0,
+                "upper_violation_dc_mwh": 0.0
+              },
+              "auxiliary_dc_mwh": 0.2,
+              "standing_loss_dc_mwh": 0.0661173474401785,
+              "variables": 9,
+              "runtime_s": 0.001988932999665849
+            }
+          ],
+          "audits": [
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1768402862253413,
+                0.0,
+                1.3228663020237794,
+                1.2432082121341614
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            },
+            {
+              "requested_usable_dc_mwh": [
+                0.0,
+                1.1768402862253413,
+                1.1000737051802612,
+                2.401157088381118,
+                0.10000000000000053
+              ],
+              "lower_violation_dc_mwh": 0.0,
+              "upper_violation_dc_mwh": 0.0
+            }
+          ],
+          "variables": 14,
+          "runtime_s": 0.0051963860023533925
+        }
+      },
+      "limits": "Parameter sensitivity, not empirical coverage. All paths share known rates and auxiliaries.",
+      "scaling": {
+        "2x4": {
+          "status": "optimal",
+          "cost_eur": 0.029991111989980057,
+          "runtime_s": 0.005512353003723547,
+          "variables": 14
+        },
+        "4x24": {
+          "status": "optimal",
+          "cost_eur": 0.08104301956399619,
+          "runtime_s": 0.011199721004231833,
+          "variables": 124
+        },
+        "8x168": {
+          "status": "optimal",
+          "cost_eur": 0.30907384922272135,
+          "runtime_s": 0.07736261999525595,
+          "variables": 1520
+        },
+        "16x256": {
+          "status": "optimal",
+          "cost_eur": 0.5154936517083222,
+          "runtime_s": 0.23340538100455888,
+          "variables": 4368
+        }
+      }
+    },
+    "prepare_handoff": {
+      "quantum_used": false,
+      "hybrid_used": false,
+      "next_action": "Obtain operator-approved paths, commitment timing, import rights and measured auxiliary/loss profiles.",
+      "limits": "Finite-set open-loop guarantee only. No path probabilities, adaptive recourse, hydro head, thermal/ramp/current constraints, accreditation or operational authority."
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "e0e90803456b18cf2f632d1cbf504aaf33d6ca0ca20fdf5a78d6f5a33aa201a5",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.1",
+      "enerqit": "0.1.0"
+    }
+  },
+  "independent_test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "requested_revision": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "vcs": "git"
+    }
+  }
+}

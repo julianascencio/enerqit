@@ -1,0 +1,469 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT authored inputs; no observations",
+      "start_utc": "2026-12-25T00:00:00Z",
+      "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "request_ac_mw": [
+        1
+      ],
+      "hours": [
+        1
+      ],
+      "scenarios": [
+        {
+          "initial_usable_dc_mwh": 1,
+          "discharge_efficiency": 1,
+          "auxiliary_dc_mw": [
+            0
+          ],
+          "loss_rate_per_hour": [
+            0
+          ],
+          "discharge_limit_ac_mw": [
+            1
+          ]
+        },
+        {
+          "initial_usable_dc_mwh": 0.5,
+          "discharge_efficiency": 1,
+          "auxiliary_dc_mw": [
+            0
+          ],
+          "loss_rate_per_hour": [
+            0
+          ],
+          "discharge_limit_ac_mw": [
+            1
+          ]
+        },
+        {
+          "initial_usable_dc_mwh": 2,
+          "discharge_efficiency": 1,
+          "auxiliary_dc_mw": [
+            0
+          ],
+          "loss_rate_per_hour": [
+            0
+          ],
+          "discharge_limit_ac_mw": [
+            0.4
+          ]
+        }
+      ]
+    },
+    "benchmark_methods": {
+      "nominal": {
+        "scenarios": [
+          {
+            "capped_discharge_ac_mw": [
+              1.0
+            ],
+            "power_limited_unserved_ac_mwh": [
+              0.0
+            ],
+            "exhaustion_unserved_ac_mwh": [
+              0.0
+            ],
+            "total_power_limited_unserved_ac_mwh": 0.0,
+            "total_exhaustion_unserved_ac_mwh": 0.0,
+            "first_exhaustion_hours": 1.0,
+            "usable_boundary_dc_mwh": [
+              1.0,
+              0.0
+            ],
+            "delivered_ac_mwh": [
+              1.0
+            ],
+            "unserved_ac_mwh": [
+              0.0
+            ],
+            "total_requested_ac_mwh": 1.0,
+            "total_delivered_ac_mwh": 1.0,
+            "total_unserved_ac_mwh": 0.0,
+            "runtime_s": 0.00038680900070175994
+          }
+        ],
+        "worst_scenario_index": 0,
+        "worst_unserved_ac_mwh": 0.0,
+        "runtime_s": 0.0004025030011689523
+      },
+      "paired": {
+        "scenarios": [
+          {
+            "capped_discharge_ac_mw": [
+              1.0
+            ],
+            "power_limited_unserved_ac_mwh": [
+              0.0
+            ],
+            "exhaustion_unserved_ac_mwh": [
+              0.0
+            ],
+            "total_power_limited_unserved_ac_mwh": 0.0,
+            "total_exhaustion_unserved_ac_mwh": 0.0,
+            "first_exhaustion_hours": 1.0,
+            "usable_boundary_dc_mwh": [
+              1.0,
+              0.0
+            ],
+            "delivered_ac_mwh": [
+              1.0
+            ],
+            "unserved_ac_mwh": [
+              0.0
+            ],
+            "total_requested_ac_mwh": 1.0,
+            "total_delivered_ac_mwh": 1.0,
+            "total_unserved_ac_mwh": 0.0,
+            "runtime_s": 7.579299926874228e-05
+          },
+          {
+            "capped_discharge_ac_mw": [
+              1.0
+            ],
+            "power_limited_unserved_ac_mwh": [
+              0.0
+            ],
+            "exhaustion_unserved_ac_mwh": [
+              0.5
+            ],
+            "total_power_limited_unserved_ac_mwh": 0.0,
+            "total_exhaustion_unserved_ac_mwh": 0.5,
+            "first_exhaustion_hours": 0.5,
+            "usable_boundary_dc_mwh": [
+              0.5,
+              0.0
+            ],
+            "delivered_ac_mwh": [
+              0.5
+            ],
+            "unserved_ac_mwh": [
+              0.5
+            ],
+            "total_requested_ac_mwh": 1.0,
+            "total_delivered_ac_mwh": 0.5,
+            "total_unserved_ac_mwh": 0.5,
+            "runtime_s": 6.923300134076271e-05
+          },
+          {
+            "capped_discharge_ac_mw": [
+              0.4
+            ],
+            "power_limited_unserved_ac_mwh": [
+              0.6
+            ],
+            "exhaustion_unserved_ac_mwh": [
+              0.0
+            ],
+            "total_power_limited_unserved_ac_mwh": 0.6,
+            "total_exhaustion_unserved_ac_mwh": 0.0,
+            "first_exhaustion_hours": null,
+            "usable_boundary_dc_mwh": [
+              2.0,
+              1.6
+            ],
+            "delivered_ac_mwh": [
+              0.4
+            ],
+            "unserved_ac_mwh": [
+              0.6
+            ],
+            "total_requested_ac_mwh": 1.0,
+            "total_delivered_ac_mwh": 0.4,
+            "total_unserved_ac_mwh": 0.6,
+            "runtime_s": 0.00010129099973710254
+          }
+        ],
+        "worst_scenario_index": 2,
+        "worst_unserved_ac_mwh": 0.6,
+        "runtime_s": 0.00035981899964099284
+      },
+      "methods": "Classical finite scenario enumeration; no quantum-inspired or hybrid execution",
+      "economics": "Screen joint design assumptions before procurement; no realized savings"
+    },
+    "assess_sensitivity": {
+      "leave_one_out": {
+        "0": {
+          "scenarios": [
+            {
+              "capped_discharge_ac_mw": [
+                1.0
+              ],
+              "power_limited_unserved_ac_mwh": [
+                0.0
+              ],
+              "exhaustion_unserved_ac_mwh": [
+                0.5
+              ],
+              "total_power_limited_unserved_ac_mwh": 0.0,
+              "total_exhaustion_unserved_ac_mwh": 0.5,
+              "first_exhaustion_hours": 0.5,
+              "usable_boundary_dc_mwh": [
+                0.5,
+                0.0
+              ],
+              "delivered_ac_mwh": [
+                0.5
+              ],
+              "unserved_ac_mwh": [
+                0.5
+              ],
+              "total_requested_ac_mwh": 1.0,
+              "total_delivered_ac_mwh": 0.5,
+              "total_unserved_ac_mwh": 0.5,
+              "runtime_s": 0.00017621400002099108
+            },
+            {
+              "capped_discharge_ac_mw": [
+                0.4
+              ],
+              "power_limited_unserved_ac_mwh": [
+                0.6
+              ],
+              "exhaustion_unserved_ac_mwh": [
+                0.0
+              ],
+              "total_power_limited_unserved_ac_mwh": 0.6,
+              "total_exhaustion_unserved_ac_mwh": 0.0,
+              "first_exhaustion_hours": null,
+              "usable_boundary_dc_mwh": [
+                2.0,
+                1.6
+              ],
+              "delivered_ac_mwh": [
+                0.4
+              ],
+              "unserved_ac_mwh": [
+                0.6
+              ],
+              "total_requested_ac_mwh": 1.0,
+              "total_delivered_ac_mwh": 0.4,
+              "total_unserved_ac_mwh": 0.6,
+              "runtime_s": 0.0001010510004562093
+            }
+          ],
+          "worst_scenario_index": 1,
+          "worst_unserved_ac_mwh": 0.6,
+          "runtime_s": 0.00028628899963223375
+        },
+        "1": {
+          "scenarios": [
+            {
+              "capped_discharge_ac_mw": [
+                1.0
+              ],
+              "power_limited_unserved_ac_mwh": [
+                0.0
+              ],
+              "exhaustion_unserved_ac_mwh": [
+                0.0
+              ],
+              "total_power_limited_unserved_ac_mwh": 0.0,
+              "total_exhaustion_unserved_ac_mwh": 0.0,
+              "first_exhaustion_hours": 1.0,
+              "usable_boundary_dc_mwh": [
+                1.0,
+                0.0
+              ],
+              "delivered_ac_mwh": [
+                1.0
+              ],
+              "unserved_ac_mwh": [
+                0.0
+              ],
+              "total_requested_ac_mwh": 1.0,
+              "total_delivered_ac_mwh": 1.0,
+              "total_unserved_ac_mwh": 0.0,
+              "runtime_s": 7.701499998802319e-05
+            },
+            {
+              "capped_discharge_ac_mw": [
+                0.4
+              ],
+              "power_limited_unserved_ac_mwh": [
+                0.6
+              ],
+              "exhaustion_unserved_ac_mwh": [
+                0.0
+              ],
+              "total_power_limited_unserved_ac_mwh": 0.6,
+              "total_exhaustion_unserved_ac_mwh": 0.0,
+              "first_exhaustion_hours": null,
+              "usable_boundary_dc_mwh": [
+                2.0,
+                1.6
+              ],
+              "delivered_ac_mwh": [
+                0.4
+              ],
+              "unserved_ac_mwh": [
+                0.6
+              ],
+              "total_requested_ac_mwh": 1.0,
+              "total_delivered_ac_mwh": 0.4,
+              "total_unserved_ac_mwh": 0.6,
+              "runtime_s": 6.151200068416074e-05
+            }
+          ],
+          "worst_scenario_index": 1,
+          "worst_unserved_ac_mwh": 0.6,
+          "runtime_s": 0.000143864999699872
+        },
+        "2": {
+          "scenarios": [
+            {
+              "capped_discharge_ac_mw": [
+                1.0
+              ],
+              "power_limited_unserved_ac_mwh": [
+                0.0
+              ],
+              "exhaustion_unserved_ac_mwh": [
+                0.0
+              ],
+              "total_power_limited_unserved_ac_mwh": 0.0,
+              "total_exhaustion_unserved_ac_mwh": 0.0,
+              "first_exhaustion_hours": 1.0,
+              "usable_boundary_dc_mwh": [
+                1.0,
+                0.0
+              ],
+              "delivered_ac_mwh": [
+                1.0
+              ],
+              "unserved_ac_mwh": [
+                0.0
+              ],
+              "total_requested_ac_mwh": 1.0,
+              "total_delivered_ac_mwh": 1.0,
+              "total_unserved_ac_mwh": 0.0,
+              "runtime_s": 5.973000043013599e-05
+            },
+            {
+              "capped_discharge_ac_mw": [
+                1.0
+              ],
+              "power_limited_unserved_ac_mwh": [
+                0.0
+              ],
+              "exhaustion_unserved_ac_mwh": [
+                0.5
+              ],
+              "total_power_limited_unserved_ac_mwh": 0.0,
+              "total_exhaustion_unserved_ac_mwh": 0.5,
+              "first_exhaustion_hours": 0.5,
+              "usable_boundary_dc_mwh": [
+                0.5,
+                0.0
+              ],
+              "delivered_ac_mwh": [
+                0.5
+              ],
+              "unserved_ac_mwh": [
+                0.5
+              ],
+              "total_requested_ac_mwh": 1.0,
+              "total_delivered_ac_mwh": 0.5,
+              "total_unserved_ac_mwh": 0.5,
+              "runtime_s": 0.00017098600073950365
+            }
+          ],
+          "worst_scenario_index": 1,
+          "worst_unserved_ac_mwh": 0.5,
+          "runtime_s": 0.0002364449992455775
+        }
+      },
+      "scaling": {
+        "1": 7.590399945911486e-05,
+        "16": 0.0012617710017366335,
+        "64": 0.010584544999801437
+      }
+    },
+    "prepare_handoff": {
+      "next_action": "Calibrate usable capacity and convert BMS SOC into the declared usable-energy fraction, then validate synchronized AC/DC response; retain commercial and independent review.",
+      "execution_authorized": false
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "04eb69618506e0ce88efb71e3a4a530d10c9ac99f2a8c12a878f788132a1bcb1",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.2",
+      "enerqit": "0.1.0"
+    }
+  },
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "requested_revision": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+      "vcs": "git"
+    }
+  }
+}

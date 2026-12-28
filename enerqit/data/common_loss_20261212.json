@@ -1,0 +1,71 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored inputs; no third-party observations copied",
+  "start_utc": "2026-12-12T00:00:00Z",
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "edi_commit": "f4751cccf55ce444e965657841b8e10d517d6436",
+  "sources": [
+    {
+      "url": "https://www.neso.energy/first-energy-projects-hook-electricity-grid-major-reform-britains-connections-process-delivers",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "reviewed_utc": "2026-12-12",
+      "role": "Grid context only; not calibrated service paths",
+      "response_sha256": null
+    }
+  ],
+  "paths_mw": [
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "inputs": {
+    "charge_limit_mw": [
+      3,
+      0,
+      3,
+      0
+    ],
+    "hours": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "price_eur_mwh": [
+      10,
+      10,
+      1,
+      1
+    ],
+    "capacity_dc_mwh": 3,
+    "initial_dc_mwh": 0,
+    "discharge_limit_mw": 2,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "terminal_dc_mwh": 0.1,
+    "auxiliary_dc_mw": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "loss_rate_per_hour": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "reserved_dc_mwh": 0.2
+  },
+  "assumptions": "Declared finite alternatives, not simultaneous obligations. High 2%/hour decay is a numerical stress, not typical battery calibration. No probability distribution; identical known losses and auxiliaries across paths."
+}

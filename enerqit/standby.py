@@ -8,6 +8,22 @@ import numpy as np
 from enerqit.storage_envelope import ActivationWindow
 
 
+def _retention_and_exposure(hours, loss_rate_per_hour):
+    """Return exact constant-rate retention and forcing exposure in hours."""
+    h = np.asarray(hours, float)
+    rate = np.asarray(loss_rate_per_hour, float)
+    if (rate.shape != h.shape or not np.isfinite(rate).all()
+            or np.any(rate < 0) or np.any(rate > 1e6)):
+        raise ValueError("Need aligned finite nonnegative loss rates <=1e6/hour")
+    if np.any(h > 8760) or np.any(rate * h > 50):
+        raise ValueError("Interval hours <=8760 and rate*hours <=50 required")
+    retention = np.exp(-rate * h)
+    phi = h.copy()
+    nonzero = rate > 0
+    phi[nonzero] = -np.expm1(-rate[nonzero] * h[nonzero]) / rate[nonzero]
+    return retention, phi
+
+
 def _coefficients(case, auxiliary_dc_mw, loss_rate_per_hour, reserved_dc_mwh):
     n = len(case.hours)
     aux = np.asarray(auxiliary_dc_mw, float)
@@ -21,12 +37,7 @@ def _coefficients(case, auxiliary_dc_mw, loss_rate_per_hour, reserved_dc_mwh):
     if (isinstance(reserved_dc_mwh, (bool, np.bool_)) or not np.isscalar(reserved_dc_mwh)
             or not np.isfinite(reserved_dc_mwh) or not 0 <= reserved_dc_mwh <= 1e9):
         raise ValueError("Reserved physical DC energy must be finite and nonnegative")
-    if np.any(h > 8760) or np.any(rate * h > 50):
-        raise ValueError("Interval hours <=8760 and rate*hours <=50 required")
-    a = np.exp(-rate * h)
-    phi = h.copy()
-    nonzero = rate > 0
-    phi[nonzero] = -np.expm1(-rate[nonzero] * h[nonzero]) / rate[nonzero]
+    a, phi = _retention_and_exposure(h, rate)
 
     def increment(p):
         p = np.asarray(p)

@@ -1,0 +1,74 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored inputs; no third-party data copied",
+  "start_utc": "2026-12-13T00:00:00Z",
+  "source": "https://www.ercot.com/services/comm/mkt_notices/notices",
+  "source_role": "Operational context only, no calibration",
+  "source_reviewed_utc": "2026-12-13",
+  "source_response_sha256": null,
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "inputs": {
+    "assets": [
+      {
+        "discharge_mw": [
+          0,
+          0,
+          1
+        ],
+        "charge_limit_mw": [
+          3,
+          3,
+          0
+        ],
+        "capacity_dc_mwh": 3,
+        "initial_dc_mwh": 0,
+        "discharge_limit_mw": 1,
+        "charge_efficiency": 1,
+        "discharge_efficiency": 1,
+        "loss_rate_per_hour": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "discharge_mw": [
+          0,
+          0,
+          1
+        ],
+        "charge_limit_mw": [
+          3,
+          3,
+          0
+        ],
+        "capacity_dc_mwh": 3,
+        "initial_dc_mwh": 0,
+        "discharge_limit_mw": 1,
+        "charge_efficiency": 1,
+        "discharge_efficiency": 1,
+        "loss_rate_per_hour": [
+          0.01,
+          0.01,
+          0.01
+        ]
+      }
+    ],
+    "hours": [
+      1,
+      1,
+      1
+    ],
+    "price_eur_mwh": [
+      1,
+      1,
+      1
+    ],
+    "site_import_mw": [
+      3,
+      1,
+      0
+    ]
+  },
+  "assumptions": "High 10%/1% hourly continuous loss rates are deliberate numerical stress inputs, not typical battery values. Unit efficiencies isolate retention effects. Known simultaneous obligations, not scenario alternatives."
+}

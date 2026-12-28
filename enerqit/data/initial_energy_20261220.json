@@ -1,0 +1,24 @@
+{
+  "classification": "synthetic",
+  "license": "MIT authored inputs, no third-party observations",
+  "start_utc": "2026-12-20T00:00:00Z",
+  "agent_commit": "93aca7194007fde19afef86ab2a8c6f9b76568c4",
+  "inputs": {
+    "net_ac_mw": [
+      -0.8,
+      -0.8
+    ],
+    "hours": [
+      1
+    ],
+    "capacity_dc_mwh": 2,
+    "charge_efficiency_bounds": [
+      0.8,
+      1
+    ],
+    "discharge_efficiency_bounds": [
+      0.8,
+      1
+    ]
+  }
+}
