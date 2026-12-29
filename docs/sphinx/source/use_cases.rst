@@ -222,3 +222,12 @@ Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.
 Charging-plan restriction audit: :doc:`/gallery/plot_charge_audit`.
 
 Continuous charging-ramp audit: :doc:`/gallery/plot_charge_ramps`.
+
+Charging power uncertainty (29 December 2026)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``enerqit.charge_windows.audit_charge_envelope`` integrates ordered lower/upper
+linear envelopes. Positive-part monotonicity gives sharp excess-energy bounds
+under pointwise containment, which cannot be inferred from endpoint data alone.
+The offline gallery ``plot_charge_envelope.py`` executes the current QML role;
+nominal zero excess becomes an ambiguous [0, 1/60] AC MWh synthetic interval.
+This is a classical bound, not a probability, penalty or stability certificate.

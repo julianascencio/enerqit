@@ -209,3 +209,5 @@ Charging restrictions: `python -m enerqit.charge_windows_study`; see `docs/examp
 Charging-plan audit: `python -m enerqit.charge_audit_study`; see `docs/examples/plot_charge_audit.py`.
 
 Continuous charging-ramp audit: `python -m enerqit.charge_ramps_study`; see `docs/examples/plot_charge_ramps.py`.
+
+Charging uncertainty: `audit_charge_envelope` bounds excess AC MWh under declared pointwise linear envelopes. Run `python -m enerqit.charge_envelope_study`; gallery: `docs/examples/plot_charge_envelope.py`. Synthetic assumptions, no confidence or field certification.

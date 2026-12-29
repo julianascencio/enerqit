@@ -137,3 +137,34 @@ def audit_charge_ramps(boundary_charge_ac_mw: Sequence[float], hours: Sequence[f
         excess_ac_mwh=energy,total_excess_ac_mwh=float(sum(energy)),
         peak_excess_supremum_ac_mw=float(max(0,max(left),max(right))),
         excess_duration_hours=float(sum(duration)),first_excess_hour=first)
+
+
+def audit_charge_envelope(lower_boundary_ac_mw: Sequence[float],
+                          upper_boundary_ac_mw: Sequence[float],
+                          hours: Sequence[float], base_limit_ac_mw: Sequence[float],
+                          restrictions: Sequence[ChargeRestriction]) -> dict:
+    """Bound excess energy for a pointwise band between linear power envelopes.
+
+    Lower and upper arrays contain N+1 AC MW values, ordered at every boundary.
+    Both envelopes are linearly interpolated in elapsed UTC hours. The caller
+    must justify containment at ALL times: endpoint measurements alone do not
+    imply it. No probabilities, confidence coverage or sensor accuracy inferred.
+    Bounds are sharp over all measurable trajectories within this band because
+    positive-part excess is monotone and each envelope itself is admissible.
+    Correlation, energy budgets or other coupled constraints can make bounds loose.
+
+    Return lower/upper ramp audits and a cap-only screening outcome. A zero upper
+    energy bound means no excess of positive duration within the declared band;
+    it is not operational certification. Positive lower energy means unavoidable
+    excess; otherwise the result is indeterminate. No numerical tolerance applied.
+    Complexity and resource limits match two calls to audit_charge_ramps.
+    """
+    lower=audit_charge_ramps(lower_boundary_ac_mw,hours,base_limit_ac_mw,restrictions)
+    upper=audit_charge_ramps(upper_boundary_ac_mw,hours,base_limit_ac_mw,restrictions)
+    if np.any(np.asarray(lower_boundary_ac_mw)>np.asarray(upper_boundary_ac_mw)):
+        raise ValueError('Lower power envelope must not exceed upper envelope')
+    lo=lower['total_excess_ac_mwh']
+    hi=upper['total_excess_ac_mwh']
+    outcome=('no_positive_duration_excess' if hi==0 else
+             'unavoidable_excess' if lo>0 else 'indeterminate')
+    return dict(lower=lower,upper=upper,excess_ac_mwh_bounds=[lo,hi],outcome=outcome)

@@ -1183,5 +1183,16 @@
       "independent review"
     ],
     "publication_checkpoint": "provider result exact SHA and CI; unpublished items retained"
+  },
+  "charge_envelope_20261229": {
+    "status": "locally_validated_pending_publication",
+    "base_commit": "97fa034a2b89f6d9e66c9c1c979e319b47d98259",
+    "research": "research/charge-envelope-20261229.md",
+    "retained_gaps": [
+      "licensed observations",
+      "continuous band justification",
+      "independent review",
+      "integration claim"
+    ]
   }
 }

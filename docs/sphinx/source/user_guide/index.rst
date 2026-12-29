@@ -144,3 +144,7 @@ Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.
 Charging-plan restriction audit: :doc:`/gallery/plot_charge_audit`.
 
 Continuous charging-ramp audit: :doc:`/gallery/plot_charge_ramps`.
+
+Pointwise charging uncertainty: :doc:`/gallery/plot_charge_envelope`.
+The reusable ``audit_charge_envelope`` gives sharp cap-excess bounds only under
+caller-justified continuous containment; endpoint accuracy alone is insufficient.
