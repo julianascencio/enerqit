@@ -1194,5 +1194,16 @@
       "independent review",
       "integration claim"
     ]
+  },
+  "charge_envelope_retry_20261230": {
+    "status": "locally_validated_pending_publication_and_ci",
+    "prior_head": "bc99b5995c56de4c93a1a3f603727dcefc129ab2",
+    "research": "research/charge-envelope-retry-20261230.md",
+    "retained_gaps": [
+      "continuous containment evidence",
+      "licensed observations",
+      "independent review",
+      "integration claim"
+    ]
   }
 }
