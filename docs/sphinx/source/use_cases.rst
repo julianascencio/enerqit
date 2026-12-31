@@ -231,3 +231,7 @@ under pointwise containment, which cannot be inferred from endpoint data alone.
 The offline gallery ``plot_charge_envelope.py`` executes the current QML role;
 nominal zero excess becomes an ambiguous [0, 1/60] AC MWh synthetic interval.
 This is a classical bound, not a probability, penalty or stability certificate.
+
+Between-sample slew envelopes: :doc:`/gallery/plot_charge_slew`.
+``audit_charge_slew`` constructs attainable nonnegative rate-cone bounds from
+exact samples and a declared global slew limit; no calibration is inferred.

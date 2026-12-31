@@ -168,3 +168,52 @@ def audit_charge_envelope(lower_boundary_ac_mw: Sequence[float],
     outcome=('no_positive_duration_excess' if hi==0 else
              'unavoidable_excess' if lo>0 else 'indeterminate')
     return dict(lower=lower,upper=upper,excess_ac_mwh_bounds=[lo,hi],outcome=outcome)
+
+
+def audit_charge_slew(samples_ac_mw: Sequence[float], hours: Sequence[float],
+                      base_limit_ac_mw: Sequence[float],
+                      restrictions: Sequence[ChargeRestriction],
+                      max_slew_mw_per_hour: float) -> dict:
+    """Bound between-sample excess assuming exact samples and a global slew limit.
+
+    For endpoints a,b separated by h, upper power is min(a+rt,b+r(h-t));
+    lower is max(0,a-rt,b-r(h-t)). These are attainable Lipschitz envelopes,
+    unlike linear interpolation alone. Bounds are sharp for nonnegative paths
+    with ``abs(dP/dt)<=r`` almost everywhere and no other coupled constraints.
+    Caller must justify exact synchronized samples and the continuous rate limit.
+    No sensor accuracy, probability, ramp calibration or certification inferred.
+
+    Require <=512 source intervals, rate finite in [0,1e6] MW/hour and all
+    generated power<=1e6 MW. Inherit elapsed UTC grid/restriction bounds; reject
+    refined segments below 1e-6 hours. Complexity is the existing envelope audit
+    on at most five segments per original interval. No dispatch or repair.
+    """
+    audit_charge_ramps(samples_ac_mw,hours,base_limit_ac_mw,restrictions)
+    r=float(max_slew_mw_per_hour)
+    if not np.isfinite(r) or not 0<=r<=1e6 or len(hours)>512:
+        raise ValueError('Bounded slew rate and at most 512 intervals required')
+    p=np.asarray(samples_ac_mw,float)
+    h=np.asarray(hours,float)
+    if np.any(np.abs(np.diff(p))>r*h):
+        raise ValueError('Samples incompatible with declared slew limit')
+    durations=[]
+    caps=[]
+    lower=[]
+    upper=[]
+    for i,dt in enumerate(h):
+        a,b=p[i:i+2]
+        interior=[] if r==0 else [(b-a+r*dt)/(2*r),(a-b+r*dt)/(2*r),a/r,dt-b/r]
+        cuts=np.unique([0,dt]+[t for t in interior if 0<t<dt])
+        lo=np.maximum(0,np.maximum(a-r*cuts,b-r*(dt-cuts)))
+        hi=np.minimum(a+r*cuts,b+r*(dt-cuts))
+        lo[0],lo[-1],hi[0],hi[-1]=a,b,a,b
+        lower.extend(lo[:-1].tolist())
+        upper.extend(hi[:-1].tolist())
+        durations.extend(np.diff(cuts).tolist())
+        caps.extend([base_limit_ac_mw[i]]*(len(cuts)-1))
+    lower.append(float(p[-1]))
+    upper.append(float(p[-1]))
+    result=audit_charge_envelope(lower,upper,durations,caps,restrictions)
+    result['sample_interpolation']=audit_charge_ramps(samples_ac_mw,hours,base_limit_ac_mw,restrictions)
+    result['assumption']='Exact samples, nonnegative continuous paths, declared global Lipschitz rate'
+    return result

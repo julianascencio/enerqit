@@ -132,3 +132,5 @@ jobs:
       - run: python -m enerqit.charge_ramps_study
       - run: python -m pytest tests/test_charge_envelope.py
       - run: python -m enerqit.charge_envelope_study
+      - run: python -m pytest tests/test_charge_slew.py
+      - run: python -m enerqit.charge_slew_study

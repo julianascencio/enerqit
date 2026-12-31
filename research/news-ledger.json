@@ -1205,5 +1205,16 @@
       "independent review",
       "integration claim"
     ]
+  },
+  "charge_slew_20261231": {
+    "status": "locally_validated_pending_publication_ci",
+    "prior_head": "41d8bada60cb0b5422d6ea706648a670b0a4a5b3",
+    "research": "research/charge-slew-20261231.md",
+    "retained_gaps": [
+      "calibrated rate limits",
+      "sample accuracy",
+      "independent review",
+      "integration claim"
+    ]
   }
 }

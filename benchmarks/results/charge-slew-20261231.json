@@ -1,0 +1,682 @@
+{
+  "success": true,
+  "role": {
+    "id": "career_quantum_ml_engineer",
+    "title": "Quantum Machine Learning Engineer",
+    "mandate": "Design and evaluate classical, quantum-inspired and hybrid energy research workflows.",
+    "inputs": [
+      "load_case",
+      "experiment_budget",
+      "research_context"
+    ],
+    "tool": "prepare_data",
+    "output": "quantum_ml_research_handoff",
+    "acceptance": "Chronological held-out benchmarks, feasible schedules, provenance and limitations.",
+    "technology": "cross_technology",
+    "authority": "local_bounded_research_only"
+  },
+  "mode": "scripted_tool_workflow",
+  "classification": "synthetic",
+  "reports": {
+    "inspect_evidence": {
+      "classification": "synthetic",
+      "license": "MIT",
+      "utc_origin": "2026-12-31T00:00:00Z",
+      "hours": [
+        1
+      ],
+      "caps": [
+        1
+      ],
+      "agent_commit": "b2705fb8be6a5e22322d9f686eaa149e778f8916",
+      "samples": [
+        0.8,
+        0.8
+      ],
+      "rate": 1.2
+    },
+    "benchmark_methods": {
+      "slew": {
+        "lower": {
+          "grid": {
+            "hours": [
+              0.33333333333333326,
+              0.16666666666666674,
+              0.16666666666666674,
+              0.33333333333333326
+            ],
+            "parent_index": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.40000000000000013,
+            0.20000000000000007,
+            0.40000000000000013,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "upper": {
+          "grid": {
+            "hours": [
+              0.33333333333333326,
+              0.16666666666666674,
+              0.16666666666666674,
+              0.33333333333333326
+            ],
+            "parent_index": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            1.2,
+            1.4,
+            1.2,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.01666666666666666,
+            0.05000000000000001,
+            0.05000000000000001,
+            0.01666666666666666
+          ],
+          "total_excess_ac_mwh": 0.13333333333333333,
+          "peak_excess_supremum_ac_mw": 0.3999999999999999,
+          "excess_duration_hours": 0.6666666666666667,
+          "first_excess_hour": 0.16666666666666663
+        },
+        "excess_ac_mwh_bounds": [
+          0.0,
+          0.13333333333333333
+        ],
+        "outcome": "indeterminate",
+        "sample_interpolation": {
+          "grid": {
+            "hours": [
+              1.0
+            ],
+            "parent_index": [
+              0
+            ],
+            "charge_limit_mw": [
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "assumption": "Exact samples, nonnegative continuous paths, declared global Lipschitz rate"
+      },
+      "methods": "Classical cone envelopes and analytic positive-part integration",
+      "economics": "Unknown between-sample excess is not priced as actual penalty or revenue"
+    },
+    "assess_sensitivity": {
+      "0": {
+        "lower": {
+          "grid": {
+            "hours": [
+              1.0
+            ],
+            "parent_index": [
+              0
+            ],
+            "charge_limit_mw": [
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "upper": {
+          "grid": {
+            "hours": [
+              1.0
+            ],
+            "parent_index": [
+              0
+            ],
+            "charge_limit_mw": [
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "excess_ac_mwh_bounds": [
+          0.0,
+          0.0
+        ],
+        "outcome": "no_positive_duration_excess",
+        "sample_interpolation": {
+          "grid": {
+            "hours": [
+              1.0
+            ],
+            "parent_index": [
+              0
+            ],
+            "charge_limit_mw": [
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "assumption": "Exact samples, nonnegative continuous paths, declared global Lipschitz rate"
+      },
+      "0.4": {
+        "lower": {
+          "grid": {
+            "hours": [
+              0.5,
+              0.5
+            ],
+            "parent_index": [
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.6000000000000001,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0,
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "upper": {
+          "grid": {
+            "hours": [
+              0.5,
+              0.5
+            ],
+            "parent_index": [
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            1.0,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0,
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "excess_ac_mwh_bounds": [
+          0.0,
+          0.0
+        ],
+        "outcome": "no_positive_duration_excess",
+        "sample_interpolation": {
+          "grid": {
+            "hours": [
+              1.0
+            ],
+            "parent_index": [
+              0
+            ],
+            "charge_limit_mw": [
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "assumption": "Exact samples, nonnegative continuous paths, declared global Lipschitz rate"
+      },
+      "0.8": {
+        "lower": {
+          "grid": {
+            "hours": [
+              0.5,
+              0.5
+            ],
+            "parent_index": [
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.4,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0,
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "upper": {
+          "grid": {
+            "hours": [
+              0.5,
+              0.5
+            ],
+            "parent_index": [
+              0,
+              1
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            1.2000000000000002,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.025000000000000033,
+            0.025000000000000033
+          ],
+          "total_excess_ac_mwh": 0.050000000000000065,
+          "peak_excess_supremum_ac_mw": 0.20000000000000018,
+          "excess_duration_hours": 0.5000000000000002,
+          "first_excess_hour": 0.2499999999999999
+        },
+        "excess_ac_mwh_bounds": [
+          0.0,
+          0.050000000000000065
+        ],
+        "outcome": "indeterminate",
+        "sample_interpolation": {
+          "grid": {
+            "hours": [
+              1.0
+            ],
+            "parent_index": [
+              0
+            ],
+            "charge_limit_mw": [
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "assumption": "Exact samples, nonnegative continuous paths, declared global Lipschitz rate"
+      },
+      "1.2": {
+        "lower": {
+          "grid": {
+            "hours": [
+              0.33333333333333326,
+              0.16666666666666674,
+              0.16666666666666674,
+              0.33333333333333326
+            ],
+            "parent_index": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.40000000000000013,
+            0.20000000000000007,
+            0.40000000000000013,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "upper": {
+          "grid": {
+            "hours": [
+              0.33333333333333326,
+              0.16666666666666674,
+              0.16666666666666674,
+              0.33333333333333326
+            ],
+            "parent_index": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            1.2,
+            1.4,
+            1.2,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.01666666666666666,
+            0.05000000000000001,
+            0.05000000000000001,
+            0.01666666666666666
+          ],
+          "total_excess_ac_mwh": 0.13333333333333333,
+          "peak_excess_supremum_ac_mw": 0.3999999999999999,
+          "excess_duration_hours": 0.6666666666666667,
+          "first_excess_hour": 0.16666666666666663
+        },
+        "excess_ac_mwh_bounds": [
+          0.0,
+          0.13333333333333333
+        ],
+        "outcome": "indeterminate",
+        "sample_interpolation": {
+          "grid": {
+            "hours": [
+              1.0
+            ],
+            "parent_index": [
+              0
+            ],
+            "charge_limit_mw": [
+              1.0
+            ],
+            "conservative_charge_limit_mw": [
+              1.0
+            ],
+            "exact_headroom_ac_mwh": 1.0,
+            "conservative_headroom_ac_mwh": 1.0
+          },
+          "boundary_charge_ac_mw": [
+            0.8,
+            0.8
+          ],
+          "excess_ac_mwh": [
+            0.0
+          ],
+          "total_excess_ac_mwh": 0.0,
+          "peak_excess_supremum_ac_mw": 0.0,
+          "excess_duration_hours": 0.0,
+          "first_excess_hour": null
+        },
+        "assumption": "Exact samples, nonnegative continuous paths, declared global Lipschitz rate"
+      }
+    },
+    "prepare_handoff": {
+      "next_action": "Obtain licensed synchronized power samples and validate their accuracy plus continuous slew bounds; retain SOC, thermal, commercial and independent review.",
+      "execution_authorized": false
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "inspect_evidence",
+      "status": "completed"
+    },
+    {
+      "step": 1,
+      "tool": "benchmark_methods",
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "tool": "assess_sensitivity",
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "tool": "prepare_handoff",
+      "status": "completed"
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "status": "completed"
+    }
+  ],
+  "human_review_required": true,
+  "execution_authorized": false,
+  "validation": "registered_tool_execution_and_protocol_only",
+  "fixture_sha256": "1bb2613edbdb7d774db305535d9766681da053e409f81cee318ad3564729d87b",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "2.2.3",
+      "pvlib": "0.16.2",
+      "enerqit": "0.1.0"
+    }
+  },
+  "agent_commit": "b2705fb8be6a5e22322d9f686eaa149e778f8916",
+  "test_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_install": {
+    "url": "https://github.com/julianascencio/energy-agents.git",
+    "vcs_info": {
+      "commit_id": "b2705fb8be6a5e22322d9f686eaa149e778f8916",
+      "requested_revision": "b2705fb8be6a5e22322d9f686eaa149e778f8916",
+      "vcs": "git"
+    }
+  }
+}

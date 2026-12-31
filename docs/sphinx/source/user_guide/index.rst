@@ -148,3 +148,7 @@ Continuous charging-ramp audit: :doc:`/gallery/plot_charge_ramps`.
 Pointwise charging uncertainty: :doc:`/gallery/plot_charge_envelope`.
 The reusable ``audit_charge_envelope`` gives sharp cap-excess bounds only under
 caller-justified continuous containment; endpoint accuracy alone is insufficient.
+
+Between-sample slew envelopes: :doc:`/gallery/plot_charge_slew`.
+``audit_charge_slew`` constructs attainable nonnegative rate-cone bounds from
+exact samples and a declared global slew limit; no calibration is inferred.
