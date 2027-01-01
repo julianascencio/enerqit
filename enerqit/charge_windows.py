@@ -204,6 +204,10 @@ def audit_charge_slew(samples_ac_mw: Sequence[float], hours: Sequence[float],
         a,b=p[i:i+2]
         interior=[] if r==0 else [(b-a+r*dt)/(2*r),(a-b+r*dt)/(2*r),a/r,dt-b/r]
         cuts=np.unique([0,dt]+[t for t in interior if 0<t<dt])
+        # Coalesce only machine-roundoff duplicates, not genuine short segments.
+        eps=16*np.finfo(float).eps*dt
+        cuts=np.r_[0, cuts[(cuts>eps)&(cuts<dt-eps)], dt]
+        cuts=cuts[np.r_[True,np.diff(cuts)>eps]]
         lo=np.maximum(0,np.maximum(a-r*cuts,b-r*(dt-cuts)))
         hi=np.minimum(a+r*cuts,b+r*(dt-cuts))
         lo[0],lo[-1],hi[0],hi[-1]=a,b,a,b
@@ -217,3 +221,38 @@ def audit_charge_slew(samples_ac_mw: Sequence[float], hours: Sequence[float],
     result['sample_interpolation']=audit_charge_ramps(samples_ac_mw,hours,base_limit_ac_mw,restrictions)
     result['assumption']='Exact samples, nonnegative continuous paths, declared global Lipschitz rate'
     return result
+
+
+def audit_charge_bias(samples_ac_mw: Sequence[float], hours: Sequence[float],
+                      base_limit_ac_mw: Sequence[float],
+                      restrictions: Sequence[ChargeRestriction],
+                      max_slew_mw_per_hour: float,
+                      bias_lower_mw: float, bias_upper_mw: float) -> dict:
+    """Bound cap excess with a common constant additive calibration bias.
+
+    True sample power equals reported power plus b, where one common b lies in
+    [bias_lower_mw,bias_upper_mw] for the entire horizon. Constant shifts preserve
+    the declared global slew rate. Monotonicity gives sharp energy bounds from
+    the lower bias's minimum path and upper bias's maximum path. These bounds
+    do NOT describe independent sample noise, timing error or drifting bias.
+
+    Bias endpoints must be finite, ordered, within +/-1e6 MW. All reported and
+    shifted endpoint powers must remain in [0,1e6] MW; reject rather than clip.
+    Other resource and resolution limits inherit audit_charge_slew. The caller
+    must justify both calibration bias and continuous rate; no confidence or
+    probability, dispatch, penalty or physical certification is inferred.
+    """
+    bounds=np.asarray([bias_lower_mw,bias_upper_mw],float)
+    if (bounds.shape!=(2,) or not np.isfinite(bounds).all()
+            or bounds[0]>bounds[1] or np.any(np.abs(bounds)>1e6)):
+        raise ValueError('Finite ordered bounded common bias required')
+    p=np.asarray(samples_ac_mw,float)
+    reported=audit_charge_slew(p,hours,base_limit_ac_mw,restrictions,max_slew_mw_per_hour)
+    lower=audit_charge_slew(p+bounds[0],hours,base_limit_ac_mw,restrictions,max_slew_mw_per_hour)
+    upper=audit_charge_slew(p+bounds[1],hours,base_limit_ac_mw,restrictions,max_slew_mw_per_hour)
+    lo=lower['excess_ac_mwh_bounds'][0]
+    hi=upper['excess_ac_mwh_bounds'][1]
+    return dict(reported_reference=reported,lower_bias=lower,upper_bias=upper,
+                bias_mw=bounds.tolist(),excess_ac_mwh_bounds=[lo,hi],
+                outcome=('no_positive_duration_excess' if hi==0 else
+                         'unavoidable_excess' if lo>0 else 'indeterminate'))

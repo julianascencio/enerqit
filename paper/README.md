@@ -213,3 +213,5 @@ Continuous charging-ramp audit: `python -m enerqit.charge_ramps_study`; see `doc
 Charging uncertainty: `audit_charge_envelope` bounds excess AC MWh under declared pointwise linear envelopes. Run `python -m enerqit.charge_envelope_study`; gallery: `docs/examples/plot_charge_envelope.py`. Synthetic assumptions, no confidence or field certification.
 
 Between-sample excursions: `audit_charge_slew` and `docs/examples/plot_charge_slew.py` bound charging excess with exact samples and a declared rate limit. Synthetic, uncalibrated example; no dispatch.
+
+Common calibration bias: `audit_charge_bias`; run `python -m enerqit.charge_bias_study` and `docs/examples/plot_charge_bias.py`. Synthetic assumptions, no calibrated accuracy or dispatch.

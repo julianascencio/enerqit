@@ -266,3 +266,7 @@ caller-justified continuous containment; endpoint accuracy alone is insufficient
 Between-sample slew envelopes: :doc:`/gallery/plot_charge_slew`.
 ``audit_charge_slew`` constructs attainable nonnegative rate-cone bounds from
 exact samples and a declared global slew limit; no calibration is inferred.
+
+Common charging-sensor bias: :doc:`/gallery/plot_charge_bias`.
+``audit_charge_bias`` bounds excess under one constant additive bias interval
+and a declared slew limit. Independent noise and drifting bias are excluded.

@@ -1207,7 +1207,7 @@
     ]
   },
   "charge_slew_20261231": {
-    "status": "locally_validated_pending_publication_ci",
+    "status": "published_pr_ci_verified",
     "prior_head": "41d8bada60cb0b5422d6ea706648a670b0a4a5b3",
     "research": "research/charge-slew-20261231.md",
     "retained_gaps": [
@@ -1215,6 +1215,43 @@
       "sample accuracy",
       "independent review",
       "integration claim"
-    ]
+    ],
+    "published_head": "e96cd62c23d1c9444414b2a524386303c644e689",
+    "verified_ci_runs": [
+      52931229591,
+      52931234581,
+      52931234555
+    ],
+    "merged": false,
+    "deployed": false
+  },
+  "charge_bias_20270101": {
+    "status": "locally_validated_pending_publication_ci",
+    "prior_head": "e96cd62c23d1c9444414b2a524386303c644e689",
+    "research": "research/charge-bias-20270101.md",
+    "retained_gaps": [
+      "licensed observations",
+      "calibrated common bias and continuous rate",
+      "independent noise and timing error",
+      "ACER dataset inspection and licensing",
+      "primary verification of hybrid announcement",
+      "independent review",
+      "integration claim"
+    ],
+    "publication_checkpoint": "Provider result and PR metadata record exact published head and CI; retain unpublished items for retry",
+    "hashes_sha256": {
+      "enerqit/data/charge_bias_20270101.json": "400d8dcbeac8d1262420a95aba132f160a0666bd747f63505ff2367336186bef",
+      "benchmarks/results/charge-bias-20270101.json": "1f2addfeca7ee3aa800ad04e1297fa0cd284322752d041f891572ef6e0c32219"
+    },
+    "local_checks": {
+      "tests_passed": 957,
+      "tests_skipped": 0,
+      "examples_passed": 56,
+      "ruff": "passed",
+      "package": "passed",
+      "strict_docs": "passed"
+    },
+    "merged": false,
+    "deployed": false
   }
 }

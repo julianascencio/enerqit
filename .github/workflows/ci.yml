@@ -134,3 +134,5 @@ jobs:
       - run: python -m enerqit.charge_envelope_study
       - run: python -m pytest tests/test_charge_slew.py
       - run: python -m enerqit.charge_slew_study
+      - run: python -m pytest tests/test_charge_bias.py
+      - run: python -m enerqit.charge_bias_study
