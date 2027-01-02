@@ -418,3 +418,5 @@ Charging uncertainty: `audit_charge_envelope` bounds excess AC MWh under declare
 Between-sample excursions: `audit_charge_slew` and `docs/examples/plot_charge_slew.py` bound charging excess with exact samples and a declared rate limit. Synthetic, uncalibrated example; no dispatch.
 
 Common calibration bias: `audit_charge_bias`; run `python -m enerqit.charge_bias_study` and `docs/examples/plot_charge_bias.py`. Synthetic assumptions, no calibrated accuracy or dispatch.
+
+See the [interval-valued measurement study](docs/examples/plot_charge_sample_bands.py) for rate-consistent charging-cap bounds.

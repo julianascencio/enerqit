@@ -1,0 +1,25 @@
+{
+  "classification": "synthetic",
+  "license": "MIT",
+  "utc_origin": "2027-01-02T00:00:00Z",
+  "lower": [
+    0,
+    0,
+    0
+  ],
+  "upper": [
+    0.5,
+    2,
+    0.5
+  ],
+  "hours": [
+    1,
+    1
+  ],
+  "caps": [
+    0.5,
+    0.5
+  ],
+  "rate": 0.5,
+  "agent_commit": "b2705fb8be6a5e22322d9f686eaa149e778f8916"
+}

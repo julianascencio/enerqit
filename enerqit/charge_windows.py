@@ -256,3 +256,67 @@ def audit_charge_bias(samples_ac_mw: Sequence[float], hours: Sequence[float],
                 bias_mw=bounds.tolist(),excess_ac_mwh_bounds=[lo,hi],
                 outcome=('no_positive_duration_excess' if hi==0 else
                          'unavoidable_excess' if lo>0 else 'indeterminate'))
+
+
+def audit_charge_sample_bands(lower_samples_ac_mw: Sequence[float],
+                              upper_samples_ac_mw: Sequence[float],
+                              hours: Sequence[float], base_limit_ac_mw: Sequence[float],
+                              restrictions: Sequence[ChargeRestriction],
+                              max_slew_mw_per_hour: float) -> dict:
+    """Bound excess for interval-valued samples and a global slew limit.
+
+    Parameters
+    ----------
+    lower_samples_ac_mw, upper_samples_ac_mw : sequence of float
+        N+1 nonnegative AC MW sample bounds. All combinations consistent with
+        the slew limit are allowed; no constant-bias correlation is imposed.
+    hours : sequence of float
+        N elapsed UTC interval durations; origin is caller-recorded.
+    base_limit_ac_mw : sequence of float
+        N interval-constant AC charging caps.
+    restrictions : sequence of ChargeRestriction
+        Additional half-open UTC elapsed-hour restrictions.
+    max_slew_mw_per_hour : float
+        Justified continuous absolute rate bound, not inferred from readings.
+
+    Returns
+    -------
+    dict
+        Tightened sample bounds, extremal audits, sharp excess AC MWh bounds
+        and cap-only screening outcome. Forward/backward propagation is O(N);
+        integration uses two bounded existing slew audits (N <= 512).
+
+    Notes
+    -----
+    Lower cones are maximized across every sample, upper cones minimized.
+    Two directional passes propagate their endpoint constraints. Feasibility
+    requires tightened lower <= upper everywhere; the extremal Lipschitz paths
+    are attainable. This is set-membership uncertainty, not statistical
+    independence or confidence coverage. Inherits numerical resolution limits;
+    nearly infeasible floating-point inputs may be rejected conservatively.
+    No dispatch, SOC, thermal, price or stability certification.
+    """
+    audit_charge_ramps(lower_samples_ac_mw,hours,base_limit_ac_mw,restrictions)
+    audit_charge_ramps(upper_samples_ac_mw,hours,base_limit_ac_mw,restrictions)
+    low=np.asarray(lower_samples_ac_mw,float).copy()
+    high=np.asarray(upper_samples_ac_mw,float).copy()
+    rate=float(max_slew_mw_per_hour)
+    if (not np.isfinite(rate) or not 0<=rate<=1e6 or len(hours)>512
+            or np.any(low>high)):
+        raise ValueError('Ordered sample bands and bounded slew required')
+    for i,dt in enumerate(hours):
+        low[i+1]=max(low[i+1],low[i]-rate*dt)
+        high[i+1]=min(high[i+1],high[i]+rate*dt)
+    for i in range(len(hours)-1,-1,-1):
+        low[i]=max(low[i],low[i+1]-rate*hours[i])
+        high[i]=min(high[i],high[i+1]+rate*hours[i])
+    if np.any(low>high):
+        raise ValueError('No trajectory consistent with sample bands and slew')
+    lower=audit_charge_slew(low,hours,base_limit_ac_mw,restrictions,rate)
+    upper=audit_charge_slew(high,hours,base_limit_ac_mw,restrictions,rate)
+    lo=lower['excess_ac_mwh_bounds'][0]
+    hi=upper['excess_ac_mwh_bounds'][1]
+    return dict(tightened_lower_ac_mw=low.tolist(),tightened_upper_ac_mw=high.tolist(),
+                lower=lower,upper=upper,excess_ac_mwh_bounds=[lo,hi],
+                outcome=('no_positive_duration_excess' if hi==0 else
+                         'unavoidable_excess' if lo>0 else 'indeterminate'))

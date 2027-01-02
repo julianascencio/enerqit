@@ -1226,7 +1226,7 @@
     "deployed": false
   },
   "charge_bias_20270101": {
-    "status": "locally_validated_pending_publication_ci",
+    "status": "published_pr_ci_verified",
     "prior_head": "e96cd62c23d1c9444414b2a524386303c644e689",
     "research": "research/charge-bias-20270101.md",
     "retained_gaps": [
@@ -1252,6 +1252,38 @@
       "strict_docs": "passed"
     },
     "merged": false,
-    "deployed": false
+    "deployed": false,
+    "published_head": "498e122e74d11a6cf8e8e69e4293388ee5417f02",
+    "verified_ci_runs": [
+      53113466334,
+      53113471749,
+      53113471789
+    ]
+  },
+  "charge_sample_bands_20270102": {
+    "status": "locally_validated_pending_publication_ci",
+    "prior_head": "498e122e74d11a6cf8e8e69e4293388ee5417f02",
+    "research": "research/charge-sample-bands-20270102.md",
+    "retained_gaps": [
+      "licensed observations",
+      "calibrated interval accuracy and rate",
+      "timing uncertainty",
+      "ACER dataset inspection",
+      "independent review",
+      "integration claim"
+    ],
+    "resolved_evidence_gap": "Zelestra primary announcement verified; no calibration inferred",
+    "hashes_sha256": {
+      "enerqit/data/charge_sample_bands_20270102.json": "b6cfc6cfd1d3ac9ecbc75230c725972e0005bc5fbb960dc66b4a13ecebcec33d",
+      "benchmarks/results/charge-sample-bands-20270102.json": "06e7e4212f62239235641be3b580bda38769bd0d3a1119e01d035ab9d5df3d60"
+    },
+    "local_checks": {
+      "tests": 973,
+      "skips": 0,
+      "examples": 57,
+      "ruff": "passed",
+      "package": "passed",
+      "strict_docs": "passed"
+    }
   }
 }
