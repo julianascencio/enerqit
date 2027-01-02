@@ -222,3 +222,24 @@ Subinterval charging restrictions: :doc:`/gallery/plot_charge_windows`.
 Charging-plan restriction audit: :doc:`/gallery/plot_charge_audit`.
 
 Continuous charging-ramp audit: :doc:`/gallery/plot_charge_ramps`.
+
+Charging power uncertainty (29 December 2026)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``enerqit.charge_windows.audit_charge_envelope`` integrates ordered lower/upper
+linear envelopes. Positive-part monotonicity gives sharp excess-energy bounds
+under pointwise containment, which cannot be inferred from endpoint data alone.
+The offline gallery ``plot_charge_envelope.py`` executes the current QML role;
+nominal zero excess becomes an ambiguous [0, 1/60] AC MWh synthetic interval.
+This is a classical bound, not a probability, penalty or stability certificate.
+
+Between-sample slew envelopes: :doc:`/gallery/plot_charge_slew`.
+``audit_charge_slew`` constructs attainable nonnegative rate-cone bounds from
+exact samples and a declared global slew limit; no calibration is inferred.
+
+Common charging-sensor bias: :doc:`/gallery/plot_charge_bias`.
+``audit_charge_bias`` bounds excess under one constant additive bias interval
+and a declared slew limit. Independent noise and drifting bias are excluded.
+
+Interval-valued charging measurements: :doc:`/gallery/plot_charge_sample_bands`.
+``audit_charge_sample_bands`` propagates sample constraints through a global
+slew limit and rejects inconsistent evidence; no confidence coverage is inferred.

@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip install -e '.[dev]' -r requirements/agent-study.txt
       - run: python -m ruff check .
       - run: python -m pytest --cov=enerqit
   packaging-and-quantum-exports:
@@ -130,3 +130,11 @@ jobs:
       - run: python -m enerqit.charge_audit_study
       - run: python -m pytest tests/test_charge_ramps.py
       - run: python -m enerqit.charge_ramps_study
+      - run: python -m pytest tests/test_charge_envelope.py
+      - run: python -m enerqit.charge_envelope_study
+      - run: python -m pytest tests/test_charge_slew.py
+      - run: python -m enerqit.charge_slew_study
+      - run: python -m pytest tests/test_charge_bias.py
+      - run: python -m enerqit.charge_bias_study
+      - run: python -m pytest tests/test_charge_sample_bands.py
+      - run: python -m enerqit.charge_sample_bands_study
